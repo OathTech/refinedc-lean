@@ -1,0 +1,42 @@
+# The differential's witnesses (scripts/upstream/check-differential.sh): one program per verdict class the comparison can give,
+# `name<TAB>expected verdict` (scripts/upstream/differential.py's classes). A verdict other than the expected one FAILS the check.
+# w08: the pinned driver aborts with its own stack overflow on `while (1) {}` (rc 134 after ~25 s), not a fuel exhaustion nor a timeout:
+# under the outcome protocol (pin 1bb518576) a stop without a declared outcome — `decode_stop` reports its stderr as problems — so the
+# row is INVALID, filed in scripts/upstream/differential-filed.tsv with upstream's missing stack class as its mover. It is a finding
+# about the driver: printed as `DRIVER FINDING`, and the witness passes at this row like any other.
+# w20-w22: the three refusals of the pin (item G1, G2, U); since cerberus-lean 03c8b4451 (the quotation-hygiene stop-vocabulary
+# amendment) the driver attributes w20's and w21's to their boundary and site — `driver-refusal:memory:Concrete.memcpy`,
+# `driver-refusal:memory:Concrete.allocator` — where the previous pin's were the envelope-less `driver-refusal-legacy:<class>`;
+# w23: a typed kill (UPSTREAM_CRASH).
+# w24-w25: size_t against int in a comparison — AGREE/value since cerberus-lean 03c8b4451 carries the macro-type-rank fix
+# fc3961dc5 (the usual arithmetic conversions no longer narrow size_t against int; tray filing 05, the alignment charter's B9);
+# at the previous pin both were DISAGREE/value at the driver's narrowed value (docs/2026-11-09_repin-03c8b4451.md).
+# w26 stops on a poisoned branch operand whose origin is absent from the execution record.
+# w27 retains the observed agreement on a pure null-pointer shift (UB046).
+w01_return3	AGREE/value
+w02_return_neg1	AGREE/value
+w03_printf_string	NOT-RUN/port-not_impl
+w04_malloc	AGREE/value
+w05_main_args	NOT-RUN/main-args
+w06_unspecified	AGREE/unspecified
+w07_nested_increment_race	NOT-RUN/port-forbidden
+w08_loop_forever	INVALID/driver-stack-overflow
+w09_null_deref	AGREE/stuck:ub:UB043_indirection_invalid_value
+w10_unknown_procedure	AGREE/external:f
+w11_assert	AGREE/stuck:error:execution
+w12_nested_assignment_race	NOT-RUN/port-forbidden
+w13_unsequenced_call_two_values	DRIVER-MULTI/among:return
+w14_typing_error	NOT-RUN/port-frontend-error
+w15_no_main	NOT-RUN/auxiliary
+w16_main_empty_parens	AGREE/value
+w17_cast_out_of_range	DISAGREE/stepper-stuck:UnOpS:CastOp
+w18_negative_right_shift	AGREE/value
+w19_driver_oom	DRIVER-OOM/return
+w20_memcpy_overlap	NOT-COMPARABLE/driver-refusal:memory:Concrete.memcpy
+w21_invalid_alignment	NOT-COMPARABLE/driver-refusal:memory:Concrete.allocator
+w22_union_initializer	NOT-RUN/port-abort
+w23_memcmp_unspecified	UPSTREAM-CRASH/CerbMem.memcmpByte:stuck
+w24_size_t_int_equality	AGREE/value
+w25_size_t_int_inequality	AGREE/value
+w26_unspecified_if	NOT-COMPARABLE/stepper-poison-origin
+w27_null_shift	AGREE/stuck:ub:UB046_array_pointer_outside

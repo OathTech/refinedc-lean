@@ -1,0 +1,4 @@
+/.lake/
+# the modules the translator prints; the hand-written side files beside them are tracked
+proofs/**/generated_*.lean
+/src/missing.c

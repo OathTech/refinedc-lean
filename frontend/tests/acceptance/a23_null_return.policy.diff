@@ -1,0 +1,4 @@
+34c34
+<         Return (LocInfoE loc_3 (UnOp (CastOp $ PtrOp) (IntOp i32) (LocInfoE loc_3 (i2v 0 i32))))
+---
+>         Return (LocInfoE loc_3 (i2v 0 i32))

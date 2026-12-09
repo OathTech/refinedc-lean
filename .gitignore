@@ -1,0 +1,11 @@
+# Each checkout and worktree owns its build state and reference material.
+worktrees/
+deps
+.lake
+.tmp
+
+# Python bytecode caches the scripts and tests write
+__pycache__/
+
+# micromega's cache at the root
+.lia.cache

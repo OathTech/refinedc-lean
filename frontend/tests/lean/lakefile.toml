@@ -1,0 +1,34 @@
+# frontend/tests/lean — THE LEAN PRINTER'S TEST PACKAGE (charter docs/2026-10-21_charter-W2-lean.md, scope 1): the
+# home of the modules `refinedc-frontend --lean` prints for the 57 sources (`refinedc/<dir>/<base>/generated_code.lean`,
+# gitignored, written by scripts/upstream/check-frontend-lean.sh), of the check modules the map's quoter prints beside them
+# (`check_code.lean`, gitignored), of the check support `LeanCheck` (the `map_check` command: the kernel's verdict on
+# `impl_<f>` against the map's term) and of the one side file a source imports for code (`wrapping_def`, the
+# transcription of RefinedC's `examples/proofs/wrapping_add/wrapping_def.v`). The generated modules elaborate against
+# the port (`Caesium`) and the typing package's annotation payloads (`RefinedC.Typing.Annotations`); the printed specs'
+# generated-interface obligations (`TypeMono … := by solve_type_proper`) run the typing automation, whose primitive
+# counterparts are the experimental package `RefinedC.Tactics` (docs/2026-10-22_carriers-spec.md), so the package
+# requires it and registers nothing of its own — an extension consumer, like the derivations ([AGENT
+# 2026-10-24], the tactics extraction's final review, F2); the registration happens on import (`initialize`), so the
+# leg's script puts `import RefinedC.Tactics` at the head of each printed spec module (the proof modules import
+# it); the code modules import the port alone, so the kernel's verdicts on `impl_<f>` are the port's. A test package:
+# it proves nothing of the project's claims.
+name = "RefinedCFrontendLean"
+defaultTargets = ["LeanCheck"]
+moreLeanArgs = ["-DautoImplicit=false"]
+# ONE shared dependency directory for all root packages.
+packagesDir = "../../../.lake/packages"
+
+# the library: the printed modules elaborate against the Caesium syntax and the typing annotations, and the printed
+# specifications run the typing automation with the tactics registered and no proof search
+[[require]]
+name = "RefinedC"
+path = "../../.."
+
+[[lean_lib]]
+name = "LeanCheck"
+
+# The generated modules and their check modules, under the Coq path's root (`refinedc.examples.binary_search.generated_code`
+# is `refinedc/examples/binary_search/generated_code.lean`); built one module at a time by the speedbump script.
+[[lean_lib]]
+name = "refinedc"
+globs = ["refinedc.*"]

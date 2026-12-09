@@ -1,0 +1,46 @@
+# RefinedC for Lean: one package. `require` it and `import RefinedC`.
+name = "RefinedC"
+description = "An independent Lean 4 port of RefinedC (pre-alpha). Not written, reviewed or endorsed by the RefinedC authors."
+# No `license` field: the tree is under several licences by file (BSD-3-Clause for most of it, GPL-2.0-only, Apache-2.0
+# and MIT for parts of the examples), and NOTICE.md leaves one labelling question open, so a single SPDX expression
+# would say more than is settled. NOTICE.md is the statement.
+licenseFiles = ["LICENSE", "NOTICE.md"]
+# `lake check` vouches for the default targets: the library, its tests and the example proofs.
+defaultTargets = ["RefinedC", "RefinedCTest", "RefinedCExamples", "caesium-run"]
+testDriver = "RefinedCTest"
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "iris"
+git = "https://github.com/leanprover-community/iris-lean"
+rev = "8293092f09bd32ec60640f4267e7b7cd98bfe024"
+subDir = "Iris"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# The library: the Caesium language, its Iris program logic, Lithium, the type system, the proof search and the
+# tactics. `import RefinedC` brings in everything a generated proof needs; a layer is `RefinedC.Caesium`, and so on.
+[[lean_lib]]
+name = "RefinedC"
+globs = ["RefinedC.*"]
+
+# The regression proofs and the tests of the search, the tactics and Lithium: `lake test` builds them.
+[[lean_lib]]
+name = "RefinedCTest"
+globs = ["RefinedCTest.+"]
+
+# The executable stepper's self-test (`caesium-run --selftest`); it takes no program input.
+[[lean_exe]]
+name = "caesium-run"
+root = "CaesiumRun"
+srcDir = "scripts"
+
+# The example proofs: upstream RefinedC examples, tutorial and case studies, each C file beside its generated Lean.
+# The root module imports what is checked.
+[[lean_lib]]
+name = "RefinedCExamples"

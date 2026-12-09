@@ -1,0 +1,342 @@
+# One row per function theorem of upstream RefinedC's examples (every tests/upstream-reference/**/generated_proof_<f>.v
+# that states a theorem), and one per proof module here without an upstream theorem. Written by
+# scripts/reports/proof-table.py --write and compared with the tree by scripts/report.sh; never edited by hand.
+# source, function: the C file, relative to RefinedCExamples/ (to upstream's root for a source not ported), and the function.
+# upstream: yes when upstream states this theorem.
+# status: built (RefinedCExamples.lean imports the proof module, so `lake build` and `lake check` cover it); stored
+#   (built, but the frontend refuses the source, EXPECTED-REFUSALS, so the module cannot be regenerated); open (not
+#   imported; scripts/reports/corpus-open-stops.tsv gives the stop); absent (no proof module states the theorem);
+#   expected-stop (the one module that is meant to fail, extra/t01_stop).
+# route: how the proof script here relates to upstream's; the strongest departure, in this order:
+#   reverified: an annotation of kind parameters, args, requires, ensures, returns, exists, inv_vars, constraints,
+#     field, refined_by, ptr_type, size, typedef, global or let differs from upstream's C file for this function, or for
+#     a type or global of the source (then `types-differ`). Compared after: joining an annotation's strings, keeping
+#     only the name of a binder, emptying each `{...}` and `[...]` term, replacing `@@` by `@`, dropping a leading `_`
+#     of a name and all white space. A change inside a `{...}` or `[...]` term is therefore not seen: those are the
+#     Coq terms rewritten in Lean, and comparing them needs the dictionary (RefinedC/Caesium/COUNTERPART-DICTIONARY.md).
+#   addition: the source imports a side module for which upstream has no file of that path, or a ported side file
+#     declares an instance or an attributed declaration under a name upstream's file does not contain (both
+#     `source-level`: every function of the source), or one of the function's holes names a declaration upstream's
+#     file does not contain. An unregistered lemma that only other lemmas of the side file use is not an addition.
+#   manual: the function has rc::manual_proof. Notes say whether upstream's is manual too and whether upstream's
+#     side file states a theorem of the same name; whether the Lean proof follows upstream's is not checked.
+#   lean-support: the source imports a module of RefinedC.LeanSupport or RefinedC.Lithium.Multiset and SUPPORT-NEEDED.tsv
+#     lists the function as measured to need it; when no function of the source is listed for the module, every one
+#     is taken to need it (`unmeasured`). `support-imported` marks the other functions of a measured source.
+#   lean-hole: the function's rc::tactics and rc::lemmas items are not upstream's. They are upstream's when both have
+#     the same items and each pair has the same words, after dropping punctuation, `all:`/`liAllGoals`, `by`, `done`,
+#     `_`, `in`, `at`, `first`, `(liTry done)` (Coq's `//`), and reading Coq's and the port's spelling of a tactic as
+#     one (`try`/`liTry`, `apply`/`eapply`/`liApply`, `lia`/`liLia`/`liOmega`/`omega`, `rewrite`/`erewrite`/`liRw`/`rw`,
+#     `exists`, `split`, `repeat`, `unfold`, `constructor`, `exact`). A renamed lemma, a restructured item or a
+#     `FIXME` stand-in counts as different.
+#   upstream-script: none of the above: upstream's generated script with upstream's holes and contract.
+#   port-owned: upstream states no such theorem. `-`: no proof module here.
+# PROOFS-ALLOW.tsv withdraws one class from one function (or `*`, a whole source) with a reason; notes then say `allowed:`.
+# heartbeats: the raised maxHeartbeats of the directory's recipe.env, or the `set_option maxHeartbeats N in` beside a
+#   hand-written `theorem type_<f>` in a side file of the source; `budget-unmeasured` in notes when its reason
+#   gives no closing figure.
+# notes: the other classes that apply, then the qualifiers above.
+source	function	upstream	status	route	heartbeats	notes
+examples/VerifyThis2021/challenge1.c	next	yes	open	upstream-script		
+examples/VerifyThis2021/challenge1.c	permut	yes	open	lean-hole		
+examples/VerifyThis2021/challenge2.c	dll_to_bst	yes	built	upstream-script		
+examples/VerifyThis2021/challenge2.c	dll_to_bst_rec	yes	built	upstream-script	270000	
+examples/VerifyThis2021/challenge2.c	size_iter	yes	built	upstream-script		
+examples/VerifyThis2021/challenge2.c	size_rec	yes	built	upstream-script		
+examples/binary_search.c	binary_search	yes	open	lean-hole		
+examples/binary_search.c	compare_int	yes	built	upstream-script		
+examples/binary_search.c	safe_exit	yes	built	upstream-script		
+examples/binary_search.c	test	yes	open	lean-hole		
+examples/binary_search.c	xmalloc	yes	built	upstream-script		
+examples/btree.c	btree_member	yes	open	lean-hole		names list_insert_id; source-level (registers gmap_eq_empty_dec); stand-in; allowed: addition
+examples/btree.c	free_btree	yes	built	upstream-script		source-level (registers gmap_eq_empty_dec); allowed: addition
+examples/btree.c	key_index	yes	open	lean-hole		source-level (registers gmap_eq_empty_dec); stand-in; allowed: addition
+examples/btree.c	new_btree	yes	built	upstream-script		source-level (registers gmap_eq_empty_dec); allowed: addition
+examples/btree.c	safe_exit	yes	built	upstream-script		source-level (registers gmap_eq_empty_dec); allowed: addition
+examples/btree.c	xmalloc	yes	built	upstream-script		source-level (registers gmap_eq_empty_dec); allowed: addition
+examples/container_of.c	container_of_test	yes	built	upstream-script		
+examples/intptr.c	cast_NULL	yes	built	upstream-script		
+examples/intptr.c	int_ptr1	yes	built	upstream-script		
+examples/intptr.c	int_ptr2	yes	built	upstream-script		
+examples/intptr.c	int_ptr3	yes	built	upstream-script		
+examples/intptr.c	min_ptr_val1	yes	built	upstream-script		
+examples/intptr.c	min_ptr_val2	yes	built	upstream-script		
+examples/intptr.c	pointer_to_integer_comp_det	yes	built	upstream-script		
+examples/intptr.c	roundtrip1	yes	built	upstream-script		
+examples/intptr.c	roundtrip2	yes	built	upstream-script		
+examples/intptr.c	roundtrip3	yes	built	upstream-script		
+examples/intptr.c	roundtrip_and_read1	yes	built	upstream-script		
+examples/intptr.c	roundtrip_and_read2	yes	built	upstream-script		
+examples/intptr.c	roundtrip_and_read3	yes	built	upstream-script		
+examples/intptr.c	roundtrip_and_read4	yes	built	upstream-script		
+examples/intptr.c	roundtrip_and_read_past_the_end	yes	built	upstream-script		
+examples/intptr.c	roundtrip_and_read_past_the_end_copy_alloc_id	yes	built	upstream-script		
+examples/latch.c	latch_release	yes	built	upstream-script		
+examples/latch.c	latch_wait	yes	built	upstream-script		
+examples/lock.c	increment	yes	built	upstream-script	280000	
+examples/lock.c	init	yes	built	upstream-script		
+examples/lock.c	read_locked	yes	built	upstream-script		
+examples/lock.c	read_outside	yes	built	upstream-script		
+examples/lock.c	write_locked	yes	built	upstream-script		
+examples/lock.c	write_outside	yes	built	upstream-script		
+examples/malloc1.c	slab_alloc	yes	open	upstream-script		
+examples/malloc1.c	slab_free	yes	built	upstream-script		
+examples/malloc1.c	slab_init	yes	built	upstream-script		
+examples/mpool.c	mpool_add_chunk	yes	open	upstream-script		
+examples/mpool.c	mpool_alloc	yes	built	upstream-script		
+examples/mpool.c	mpool_alloc_contiguous	yes	built	upstream-script	260000	
+examples/mpool.c	mpool_alloc_contiguous_no_fallback	yes	open	lean-hole		
+examples/mpool.c	mpool_alloc_no_fallback	yes	open	lean-hole		
+examples/mpool.c	mpool_fini	yes	built	upstream-script	460000	
+examples/mpool.c	mpool_free	yes	built	upstream-script		
+examples/mpool.c	mpool_init	yes	built	upstream-script		
+examples/mpool.c	mpool_init_from	yes	built	upstream-script	280000	
+examples/mpool.c	mpool_init_with_fallback	yes	built	upstream-script		
+examples/mpool_simpl.c	main	yes	built	upstream-script		
+examples/mpool_simpl.c	mpool_get	yes	built	upstream-script		
+examples/mpool_simpl.c	mpool_init	yes	built	upstream-script		
+examples/mpool_simpl.c	mpool_put	yes	built	upstream-script		
+examples/mutable_map.c	compute_min_count	yes	built	addition		source-level (imports mutable_map_addition)
+examples/mutable_map.c	fsm_get	yes	built	addition	240000	source-level (imports mutable_map_addition)
+examples/mutable_map.c	fsm_init	yes	open	addition		lean-hole; source-level (imports mutable_map_addition)
+examples/mutable_map.c	fsm_insert	yes	built	addition	670000	lean-hole; source-level (imports mutable_map_addition)
+examples/mutable_map.c	fsm_probe	yes	open	addition		lean-hole; names lookup_lt_is_Some_2; source-level (imports mutable_map_addition); stand-in
+examples/mutable_map.c	fsm_realloc_if_necessary	yes	open	addition		lean-hole; source-level (imports mutable_map_addition); stand-in
+examples/mutable_map.c	fsm_remove	yes	built	addition	330000	lean-hole; source-level (imports mutable_map_addition)
+examples/mutable_map.c	fsm_slot_for_key	yes	built	addition		lean-hole; source-level (imports mutable_map_addition)
+examples/mutable_map.c	safe_exit	yes	built	addition		source-level (imports mutable_map_addition)
+examples/mutable_map.c	xmalloc	yes	built	addition		source-level (imports mutable_map_addition)
+examples/ocaml_runtime.c	client	yes	built	lean-hole		
+examples/paper_example_2_1.c	alloc	yes	built	upstream-script		
+examples/paper_example_2_1.c	alloc_from_start	yes	built	upstream-script		
+examples/paper_example_2_1.c	fork	yes	built	upstream-script		
+examples/paper_example_2_1.c	test_thread_safe_alloc	yes	built	upstream-script		
+examples/paper_example_2_1.c	test_thread_safe_alloc_fork_fn	yes	built	upstream-script		
+examples/paper_example_2_1.c	thread_safe_alloc	yes	built	upstream-script		
+examples/paper_example_2_2.c	free	yes	built	lean-support	280000	unmeasured: Multiset
+examples/pointers.c	local_vars	yes	built	upstream-script		
+examples/pointers.c	no_alias	yes	built	upstream-script		
+examples/pointers.c	ptr_id	yes	built	upstream-script		
+examples/pointers.c	ptr_id_test	yes	built	upstream-script		
+examples/pointers.c	ptrs	yes	built	upstream-script		
+examples/pointers.c	ptrs2	yes	built	upstream-script		
+examples/pointers.c	read_int	yes	built	upstream-script		
+examples/pointers.c	use_read_int	yes	built	upstream-script		
+examples/queue.c	dequeue	yes	built	upstream-script		
+examples/queue.c	enqueue	yes	built	upstream-script		
+examples/queue.c	init_queue	yes	built	upstream-script		
+examples/queue.c	is_empty	yes	built	upstream-script		
+examples/queue.c	safe_exit	yes	built	upstream-script		
+examples/queue.c	xmalloc	yes	built	upstream-script		
+examples/quick_sort.c	partition	yes	open	lean-hole		
+examples/quick_sort.c	qsort	yes	open	upstream-script		
+examples/reverse.c	forward	yes	built	upstream-script		support-imported
+examples/reverse.c	init	yes	built	upstream-script		support-imported
+examples/reverse.c	member	yes	built	upstream-script		support-imported
+examples/reverse.c	member_rec	yes	built	upstream-script		support-imported
+examples/reverse.c	pop	yes	built	upstream-script		support-imported
+examples/reverse.c	push	yes	built	upstream-script		support-imported
+examples/reverse.c	reverse	yes	built	lean-support		
+examples/reverse.c	test	yes	built	upstream-script		support-imported
+examples/scheduler/src/fdsched.c	check_channels	yes	stored	reverified	440000	addition; lean-hole; names checked_prefix; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	check_channels_until_empty	yes	stored	reverified		addition; lean-hole; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	fds_add_channel	yes	stored	reverified		addition; lean-hole; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	fds_init	yes	stored	reverified	520000	addition; lean-hole; names initial_callbacks, num_msg_types; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	fds_set_callback	yes	stored	reverified		addition; lean-hole; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	highest_pending_priority	yes	stored	reverified		addition; lean-support; lean-hole; types-differ; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data)
+examples/scheduler/src/fdsched.c	message_queue_add	yes	stored	reverified		addition; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	message_queue_empty	yes	stored	reverified		addition; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	message_queue_remove	yes	stored	reverified		addition; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	nop_callback	yes	stored	reverified		addition; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	npfp_dequeue	yes	stored	reverified		addition; lean-hole; names npfp_dequeue_bitmap_unchanged, npfp_dequeue_head_tail; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	npfp_enqueue	yes	stored	reverified		addition; lean-hole; names add_msg_to_q_lookup; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	prio_level_init	yes	stored	reverified		addition; lean-hole; types-differ; names cleared_words; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	priority_level_clear	yes	stored	reverified		addition; lean-support; lean-hole; types-differ; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data)
+examples/scheduler/src/fdsched.c	priority_level_set	yes	stored	reverified		addition; lean-support; lean-hole; types-differ; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data)
+examples/scheduler/src/fdsched.c	priority_search_none_found	yes	stored	reverified		addition; types-differ; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	receive_messages	yes	stored	reverified		addition; lean-hole; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	receive_one_message	yes	stored	reverified	250000	addition; lean-hole; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	safe_exit	yes	stored	reverified		addition; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/scheduler/src/fdsched.c	xmalloc	yes	stored	reverified		addition; types-differ; source-level (imports scheduler_interface, priority_proof, priority_addition, scheduler_addition, fdsched_proof; registers read_result, simpl_exist_message_data); support-imported
+examples/shift.c	div_two	yes	built	lean-hole		
+examples/shift.c	times_two	yes	built	upstream-script		
+examples/simple_union.c	test_item_modify_entry	yes	built	upstream-script		
+examples/simple_union.c	test_item_set_empty	yes	built	upstream-script		allowed: reverified
+examples/simple_union.c	test_item_set_entry	yes	built	upstream-script		
+examples/spinlock.c	sl_init	yes	built	manual		upstream-manual; upstream's side files state type_sl_init
+examples/spinlock.c	sl_lock	yes	built	upstream-script		
+examples/spinlock.c	sl_lock_both	yes	built	upstream-script		
+examples/spinlock.c	sl_lock_both_same_prov	yes	built	upstream-script		
+examples/spinlock.c	sl_unlock	yes	built	upstream-script		
+examples/tagged_ptr.c	is_aligned	yes	built	upstream-script		support-imported
+examples/tagged_ptr.c	tag	yes	built	lean-support		
+examples/tagged_ptr.c	tag_of	yes	built	lean-support		
+examples/tagged_ptr.c	test	yes	built	upstream-script		support-imported
+examples/tagged_ptr.c	untag	yes	built	upstream-script		support-imported
+examples/tagged_ptr.c	untag2	yes	built	upstream-script		support-imported
+examples/talk_demo1.c	safe_exit	yes	built	upstream-script		
+examples/talk_demo1.c	xmalloc	yes	built	upstream-script		
+examples/talk_demo2.c	append	yes	built	upstream-script		
+examples/talk_demo2.c	safe_exit	yes	built	upstream-script		
+examples/talk_demo2.c	xmalloc	yes	built	upstream-script		
+examples/talk_demo3.c	append	yes	built	upstream-script		
+examples/talk_demo3.c	safe_exit	yes	built	upstream-script		
+examples/talk_demo3.c	xmalloc	yes	built	upstream-script		
+examples/talk_demo_alloc.c	alloc	yes	open	upstream-script		
+examples/talk_demo_alloc.c	client	yes	built	upstream-script		
+examples/talk_demo_alloc_full.c	alloc_1	yes	open	upstream-script		
+examples/talk_demo_alloc_full.c	alloc_2	yes	built	upstream-script		
+examples/talk_demo_alloc_full.c	alloc_2_alt	yes	open	upstream-script		
+examples/talk_demo_alloc_full.c	alloc_3	yes	built	upstream-script		
+examples/talk_demo_alloc_full.c	alloc_from_start	yes	built	upstream-script		
+examples/talk_demo_alloc_full.c	alloc_full	yes	built	upstream-script		
+examples/talk_demo_alloc_full.c	client_2	yes	built	upstream-script		
+examples/talk_demo_alloc_full.c	client_full	yes	built	upstream-script		
+examples/tests.c	context_caller	yes	built	upstream-script		
+examples/tests.c	context_noop	yes	built	upstream-script		
+examples/tests.c	inline_global2	yes	built	upstream-script		
+examples/tests.c	main	yes	built	upstream-script		
+examples/tests.c	return1	yes	built	upstream-script		
+examples/tests.c	safe_exit	yes	built	upstream-script		
+examples/tests.c	test1	yes	built	upstream-script		
+examples/tests.c	test_assume	yes	built	upstream-script		
+examples/tests.c	test_bits	yes	built	upstream-script		
+examples/tests.c	test_comma	yes	built	upstream-script		
+examples/tests.c	test_conditional_annot	yes	built	upstream-script		
+examples/tests.c	test_f	yes	built	upstream-script		
+examples/tests.c	test_fn_params	yes	open	upstream-script		
+examples/tests.c	test_hof	yes	built	upstream-script		
+examples/tests.c	test_hof_client	yes	built	upstream-script		
+examples/tests.c	test_logical	yes	built	upstream-script		
+examples/tests.c	test_manual_exist_arg	yes	built	upstream-script		
+examples/tests.c	test_manual_exist_arg_client	yes	built	upstream-script		
+examples/tests.c	test_not_ptr	yes	built	upstream-script		
+examples/tests.c	test_rc_assert	yes	built	upstream-script		
+examples/tests.c	test_reduce	yes	built	upstream-script		
+examples/tests.c	test_struct2	yes	built	upstream-script		
+examples/tests.c	test_struct_return	yes	built	upstream-script		
+examples/tests.c	test_ternary	yes	built	upstream-script		
+examples/wrapping_add.c	wrapping_add	yes	built	upstream-script		
+extra/t01_side.c	first_below	no	built	port-owned		
+extra/t01_side.c	pick_smaller	no	built	port-owned		
+extra/t01_stop.c	int_id_stop	no	expected-stop	port-owned		
+libxml2/surface/buffer_core.c	xmlBufShrink	no	built	port-owned	6800000	
+libxml2/surface/dict_hash.c	xmlDictCombineHash	no	built	port-owned		
+libxml2/surface/dict_hash.c	xmlDictHashName	no	built	port-owned	7700000	
+libxml2/surface/dict_hash.c	xoroshiro64ss	no	built	port-owned	510000	
+linux/casestudies/early_alloc.c	hyp_early_alloc_init1	yes	built	upstream-script		
+linux/casestudies/early_alloc.c	hyp_early_alloc_page1	yes	open	upstream-script		
+linux/casestudies/page_alloc_find_buddy.c	__find_buddy	yes	open	lean-hole		
+linux/casestudies/pgtable.c	BIT	yes	built	lean-support		
+linux/casestudies/pgtable.c	FIELD_GET	yes	built	lean-support		lean-hole
+linux/casestudies/pgtable.c	FIELD_PREP	yes	built	lean-support		lean-hole
+linux/casestudies/pgtable.c	GENMASK	yes	built	lean-support		lean-hole
+linux/casestudies/pgtable.c	hyp_map_set_prot_attr	yes	open	upstream-script		support-imported
+linux/casestudies/pgtable.c	kvm_phys_to_pte	yes	open	upstream-script		support-imported
+linux/casestudies/pgtable.c	kvm_pte_table	yes	built	upstream-script		support-imported
+linux/casestudies/pgtable.c	kvm_pte_valid	yes	built	upstream-script		support-imported
+linux/casestudies/pgtable.c	kvm_set_invalid_pte	yes	built	upstream-script		support-imported
+linux/casestudies/pgtable.c	kvm_set_table_pte	yes	open	upstream-script		support-imported
+linux/casestudies/pgtable.c	kvm_set_valid_leaf_pte	yes	open	upstream-script		support-imported
+linux/pkvm/early_alloc.c	hyp_early_alloc_contig	yes	open	lean-hole		
+linux/pkvm/early_alloc.c	hyp_early_alloc_init	yes	built	lean-hole		
+linux/pkvm/early_alloc.c	hyp_early_alloc_nr_used_pages	yes	built	lean-hole		
+linux/pkvm/early_alloc.c	hyp_early_alloc_page	yes	built	upstream-script		
+linux/pkvm/spinlock.c	hyp_spin_lock	yes	open	addition		manual; source-level (imports spinlock_addition; registers spinlockGF_pre, owner_auth_timeless, owner_frag_timeless, ticket_aux_timeless, ticket_timeless, spinlock_token_timeless); upstream-manual; upstream's side files state type_hyp_spin_lock
+linux/pkvm/spinlock.c	hyp_spin_lock_init	yes	built	addition		manual; source-level (imports spinlock_addition; registers spinlockGF_pre, owner_auth_timeless, owner_frag_timeless, ticket_aux_timeless, ticket_timeless, spinlock_token_timeless); upstream-manual; upstream's side files state type_hyp_spin_lock_init
+linux/pkvm/spinlock.c	hyp_spin_unlock	yes	built	addition	330000	manual; source-level (imports spinlock_addition; registers spinlockGF_pre, owner_auth_timeless, owner_frag_timeless, ticket_aux_timeless, ticket_timeless, spinlock_token_timeless); upstream-manual; upstream's side files state type_hyp_spin_unlock
+tutorial/VerifyThis/t01_refinements.c	avg_3	yes	built	upstream-script		
+tutorial/VerifyThis/t01_refinements.c	avg_4	yes	built	upstream-script		
+tutorial/VerifyThis/t01_refinements.c	avg_5	yes	built	upstream-script		
+tutorial/VerifyThis/t02_ownership.c	append	yes	built	upstream-script		
+tutorial/VerifyThis/t02_ownership.c	append_2	yes	built	upstream-script		
+tutorial/VerifyThis/t02_ownership.c	test_2	yes	built	upstream-script		
+tutorial/VerifyThis/t03_ownership_and_refinements.c	append	yes	built	upstream-script		
+tutorial/VerifyThis/t03_ownership_and_refinements.c	test	yes	built	upstream-script		
+tutorial/VerifyThis/t04_loops.c	append	yes	built	upstream-script		support-imported
+tutorial/VerifyThis/t04_loops.c	append_loop_2	yes	built	upstream-script		support-imported
+tutorial/VerifyThis/t04_loops.c	reverse_2	yes	built	lean-support		
+tutorial/lithium.c	lithium_test	yes	absent	-		source not ported
+tutorial/quicksort_solution.c	append	yes	built	upstream-script		
+tutorial/quicksort_solution.c	partition	yes	built	upstream-script		allowed: lean-hole
+tutorial/quicksort_solution.c	quicksort	yes	built	addition		lean-hole; names Forall_perm_filter, Forall_perm_filter_mono
+tutorial/t00_intro.c	binary_search	yes	built	upstream-script	450000	allowed: lean-hole
+tutorial/t01_basic.c	add1	yes	built	upstream-script		
+tutorial/t01_basic.c	call_int_ptrs	yes	built	upstream-script		
+tutorial/t01_basic.c	init_int	yes	built	upstream-script		
+tutorial/t01_basic.c	init_int_test	yes	built	upstream-script		
+tutorial/t01_basic.c	int_id	yes	built	upstream-script		
+tutorial/t01_basic.c	int_id2	yes	built	upstream-script		
+tutorial/t01_basic.c	int_ptrs	yes	built	upstream-script		
+tutorial/t01_basic.c	looping_add	yes	built	upstream-script		
+tutorial/t01_basic.c	min	yes	built	upstream-script		
+tutorial/t01_basic.c	struct_test	yes	built	upstream-script		
+tutorial/t02_evars.c	evar_create_return_int	yes	built	upstream-script		
+tutorial/t02_evars.c	evar_create_sidecond	yes	built	upstream-script		
+tutorial/t02_evars.c	evar_instantiate_wrong	yes	built	upstream-script		
+tutorial/t02_evars.c	return_multiple_of_5	yes	built	upstream-script		
+tutorial/t02_evars.c	return_multiple_of_8	yes	built	upstream-script		
+tutorial/t03_list.c	append	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	init	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	is_empty	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	length	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	length_val	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	length_val_rec	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	member	yes	built	lean-hole		support-imported
+tutorial/t03_list.c	pop	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	push	yes	built	upstream-script		support-imported
+tutorial/t03_list.c	rev_append	yes	built	lean-support		
+tutorial/t03_list.c	reverse	yes	built	lean-support		
+tutorial/t03_list.c	test	yes	open	lean-hole		support-imported
+tutorial/t04_alloc.c	init_talloc	yes	built	upstream-script		
+tutorial/t04_alloc.c	talloc	yes	open	lean-hole		
+tutorial/t04_alloc.c	talloc_array	yes	built	lean-hole		
+tutorial/t04_alloc.c	tfree	yes	built	lean-hole		
+tutorial/t04_alloc.c	tfree_array	yes	built	lean-hole		
+tutorial/t05_main.c	main	yes	built	upstream-script		
+tutorial/t05_main.c	main2	yes	built	upstream-script		
+tutorial/t06_struct.c	argtest	yes	built	upstream-script		
+tutorial/t06_struct.c	blue	yes	built	upstream-script		
+tutorial/t06_struct.c	getblue	yes	built	upstream-script		
+tutorial/t06_struct.c	green	yes	built	upstream-script		
+tutorial/t06_struct.c	red	yes	built	upstream-script		
+tutorial/t06_struct.c	rgb	yes	built	upstream-script		
+tutorial/t06_struct.c	set_blue	yes	built	upstream-script		
+tutorial/t06_struct.c	set_green	yes	built	upstream-script		
+tutorial/t06_struct.c	set_red	yes	built	upstream-script		
+tutorial/t07_arrays.c	min_array	yes	built	lean-hole	220000	
+tutorial/t07_arrays.c	permute	yes	built	upstream-script		
+tutorial/t07_arrays.c	use_permute	yes	built	upstream-script		
+tutorial/t08_tree.c	empty	yes	built	upstream-script		
+tutorial/t08_tree.c	free_tree	yes	built	upstream-script		
+tutorial/t08_tree.c	init	yes	built	upstream-script		
+tutorial/t08_tree.c	insert	yes	built	upstream-script		
+tutorial/t08_tree.c	insert_rec	yes	built	upstream-script		
+tutorial/t08_tree.c	main	yes	open	upstream-script		
+tutorial/t08_tree.c	member	yes	built	upstream-script	460000	
+tutorial/t08_tree.c	member_rec	yes	built	upstream-script		
+tutorial/t08_tree.c	node	yes	built	upstream-script		
+tutorial/t08_tree.c	remove	yes	built	lean-hole	270000	
+tutorial/t08_tree.c	sempty	yes	built	upstream-script		
+tutorial/t08_tree.c	sfree_tree	yes	built	upstream-script		
+tutorial/t08_tree.c	sinit	yes	built	upstream-script		
+tutorial/t08_tree.c	sinsert	yes	built	upstream-script		
+tutorial/t08_tree.c	smember	yes	open	upstream-script		
+tutorial/t08_tree.c	sremove	yes	open	upstream-script		
+tutorial/t08_tree.c	tree_max	yes	built	upstream-script		
+tutorial/t09_switch.c	duffs_identity	yes	built	upstream-script	490000	
+tutorial/t09_switch.c	incr_less_than_5	yes	built	upstream-script		
+tutorial/t09_switch.c	test_switch	yes	built	upstream-script		
+tutorial/t09_switch.c	test_switch_default	yes	built	upstream-script		
+tutorial/t10_loops.c	loop_without_annot	yes	built	upstream-script		
+tutorial/t11_tree_set.c	empty	yes	built	upstream-script		
+tutorial/t11_tree_set.c	free_tree	yes	built	upstream-script		
+tutorial/t11_tree_set.c	init	yes	built	upstream-script		
+tutorial/t11_tree_set.c	insert	yes	open	upstream-script		
+tutorial/t11_tree_set.c	insert_rec	yes	open	upstream-script		
+tutorial/t11_tree_set.c	main	yes	built	upstream-script		
+tutorial/t11_tree_set.c	member	yes	open	upstream-script		
+tutorial/t11_tree_set.c	member_rec	yes	open	upstream-script		
+tutorial/t11_tree_set.c	node	yes	built	upstream-script		
+tutorial/t11_tree_set.c	remove	yes	open	lean-hole		
+tutorial/t11_tree_set.c	tree_max	yes	open	upstream-script		

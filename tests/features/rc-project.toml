@@ -1,0 +1,7 @@
+coq_root = "feature_suite"
+no_build = true
+
+[cpp]
+# as upstream RefinedC's preprocessor command, which the paired run uses
+define = ["DEBUG", "MAX_CPUS=4", "MAX_VMS=2", "HEAP_PAGES=10"]
+use_rc_include = false

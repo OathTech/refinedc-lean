@@ -1,0 +1,27 @@
+# The translator's settings for the examples (refinedc-frontend): the library `RefinedCExamples` of the
+# repository's one Lake package, whose lakefile is one directory up. A C file here generates its Lean modules
+# beside itself, in `<dir>/<base>/`, as modules `RefinedCExamples.<dir>.<base>.*`. `include/` directories hold
+# upstream's headers with their annotations in Lean. scripts/reports/corpus-drift.sh regenerates and
+# compares; `lake build` at the repository root builds what `RefinedCExamples.lean` imports.
+# Per-function resource budgets are in each directory's recipe.env. A source's `<name>_extra.lean` ports
+# upstream's side file; a lemma, hint or instance beyond upstream's goes in `<name>_addition.lean` beside it and
+# is reported apart from results obtained as upstream obtains them.
+
+module_root = "RefinedCExamples"
+# The upstream corpus is checked in the upstream-compatible mode: the upstream-compatible translation, and generated
+# specification modules that import `RefinedC.Compat`, the port without its extensions. A source that needs an extension names it.
+compat = true
+# Sources under other terms than the repository's licence: "<path prefix> <text>". The text is printed as a comment
+# line in every module generated from a source under the prefix, because the generated modules are checked in.
+# Each directory's LICENSE.md says which files and how that is known; NOTICE.md has the table.
+notice = [
+  "linux/ The source is under GPL-2.0 terms (Linux-derived; upstream RefinedC's linux/ folder): see RefinedCExamples/linux/LICENSE.md and docs/licenses/GPL-2.0.txt.",
+  "examples/mpool.c The source is under the Apache License 2.0 (Copyright 2018 The Hafnium Authors): see RefinedCExamples/examples/LICENSE.md and docs/licenses/Apache-2.0.txt.",
+  "libxml2/ The source is taken from libxml2 v2.15.4 and keeps libxml2's terms (MIT; dict.c's own notice): see RefinedCExamples/libxml2/LICENSE.md and docs/licenses/libxml2-Copyright.txt.",
+]
+
+[cpp]
+include = ["linux/pkvm/include", "examples/scheduler/include"]
+# The macros upstream RefinedC's preprocessor command defines for every source (its Hafnium defaults).
+define = ["DEBUG", "MAX_CPUS=4", "MAX_VMS=2", "HEAP_PAGES=10"]
+use_rc_include = true

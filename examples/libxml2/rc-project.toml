@@ -1,0 +1,7 @@
+# Settings of `lake exe refinedc-frontend` for this package: the include path and the macros of a libxml2 build.
+# `.gen/` holds xmlversion.h (gen-xmlversion.py), `config/` this case study's config.h, and the libxml2 tree is the
+# pinned checkout at deps/libxml2 of the repository.
+
+[cpp]
+include = [".gen", "config", "../../deps/libxml2/include", "../../deps/libxml2"]
+define = ["HAVE_CONFIG_H", "__cerb__", "__inline=inline"]

@@ -1,0 +1,18 @@
+# Functions measured to need an extension module (the corpus is a compat project, where a source names the
+# extensions it uses): the proof stops without the import and builds with it
+# (lake build --wfail of the package with the import removed, 2026-11-26; docs/RELEASE-REMEDIATION.md, D4).
+# Read by scripts/reports/proof-table.py. Fields: source, function, module.
+tutorial/t03_list.c	reverse	RefinedC.LeanSupport.List
+tutorial/t03_list.c	rev_append	RefinedC.LeanSupport.List
+examples/reverse.c	reverse	RefinedC.LeanSupport.List
+tutorial/VerifyThis/t04_loops.c	reverse_2	RefinedC.LeanSupport.List
+examples/tagged_ptr.c	tag_of	RefinedC.LeanSupport.GroundBounds
+examples/tagged_ptr.c	tag	RefinedC.LeanSupport.GroundBounds
+linux/casestudies/pgtable.c	BIT	RefinedC.LeanSupport.GroundBounds
+linux/casestudies/pgtable.c	GENMASK	RefinedC.LeanSupport.GroundBounds
+linux/casestudies/pgtable.c	FIELD_GET	RefinedC.LeanSupport.GroundBounds
+linux/casestudies/pgtable.c	FIELD_PREP	RefinedC.LeanSupport.GroundBounds
+examples/scheduler/src/fdsched.c	priority_level_set	RefinedC.LeanSupport.GroundBounds
+examples/scheduler/src/fdsched.c	priority_level_clear	RefinedC.LeanSupport.GroundBounds
+examples/scheduler/src/fdsched.c	highest_pending_priority	RefinedC.LeanSupport.GroundBounds
+libxml2/surface/dict_hash.c	xmlDictHashName	RefinedC.LeanSupport.GroundBounds

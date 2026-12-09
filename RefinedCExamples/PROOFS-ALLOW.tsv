@@ -1,0 +1,6 @@
+# Classes withdrawn by hand from a row of PROOFS.tsv, each with the reason. Read by scripts/reports/proof-table.py.
+# Fields: source, function (or * for every function of the source), class, reason.
+examples/simple_union.c	test_item_set_empty	reverified	upstream's bare constructor refinement `Empty` is written `{item_ref.Empty}`: the same refinement as a braced term
+examples/btree.c	*	addition	the declarations beyond upstream's btree_extra.v, gmap_eq_empty_dec and list_insert_id, are counterparts of stdpp's map_eq_dec_empty and list_insert_id, which upstream takes from its library
+tutorial/quicksort_solution.c	partition	lean-hole	the one difference is the lemma name: stdpp's filter_cons is Lean core's List.filter_cons
+tutorial/t00_intro.c	binary_search	lean-hole	the one difference is the lemma name: list_elem_of_lookup_2 is List.mem_of_getElem? (a row of COUNTERPART-DICTIONARY.md)

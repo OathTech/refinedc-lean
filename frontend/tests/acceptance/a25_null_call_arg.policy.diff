@@ -1,0 +1,4 @@
+53c53
+<         Return (LocInfoE loc_7 (Call (LocInfoE loc_9 (global_is_end)) [@{expr} LocInfoE loc_10 (UnOp (CastOp $ PtrOp) (IntOp i32) (LocInfoE loc_10 (i2v 0 i32))) ]))
+---
+>         Return (LocInfoE loc_7 (Call (LocInfoE loc_9 (global_is_end)) [@{expr} LocInfoE loc_10 (i2v 0 i32) ]))

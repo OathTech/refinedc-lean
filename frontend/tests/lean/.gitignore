@@ -1,0 +1,6 @@
+# the modules the speedbump prints (scripts/upstream/check-frontend-lean.sh); the side file wrapping_def.lean is committed
+refinedc/**/generated_*.lean
+refinedc/**/check_*.lean
+# the Lean-annotated corpus's library: printed modules, their check modules and every imported side file copied to its
+# destination (nothing under it is committed; the corpus's own files live in RefinedCExamples/)
+RefinedCExamples/

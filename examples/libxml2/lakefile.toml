@@ -1,0 +1,20 @@
+# An ordinary Lake package with one requirement: RefinedC for Lean, by path from the surrounding checkout.
+name = "libxml2"
+# the generated library also holds the negative controls, whose proof modules must not build
+defaultTargets = ["Theorems"]
+moreLeanArgs = ["-DautoImplicit=false"]
+
+# The translator (`lake exe refinedc-frontend`); it brings the library `RefinedC` with it.
+[[require]]
+name = "RefinedCFrontend"
+path = "../../frontend"
+
+# every generated module and side file under proofs/ (Lake names a module by its path)
+[[lean_lib]]
+name = "proofs"
+roots = []
+globs = ["proofs.*"]
+
+# the case study's theorem root (Theorems.lean): the checked proof modules and the theorem that joins them
+[[lean_lib]]
+name = "Theorems"

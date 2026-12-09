@@ -1,0 +1,4 @@
+37c37
+<           LocInfoE loc_6 (UnOp (CastOp $ PtrOp) (IntOp i32) (LocInfoE loc_6 (i2v 0 i32))) ;
+---
+>           LocInfoE loc_6 (i2v 0 i32) ;

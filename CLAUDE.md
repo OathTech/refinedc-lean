@@ -1,0 +1,52 @@
+# refinedc-lean working practices
+
+This is the standalone RefinedC port extracted from cerberus-caesium. Source provenance and the extraction scope are in docs/dev/EXTRACTION.md.
+
+- Keep the existing semantics, interfaces and dependency pins. Caesium departs from upstream in two rules: A1 (signed remainder requires a representable quotient) and B1 (right shift of a negative operand is arithmetic). Both are unconditional in the machine. The typing rule that uses B1 for a negative operand is an extension, `RefinedC/LeanSupport/ArithShift.lean`: present under `import RefinedC`, absent under `import RefinedC.Compat`. `RefinedCTest/Caesium/BinOpDepartures.lean` pins both. The design of the proof-search engine (`RefinedC/Search`, Lithium's interpreter) remains frozen pending its redesign; narrow corrective fixes without new machinery are allowed under AGENTS.md. A Lean counterpart of a tactic that upstream's proofs or annotations call (`set_solver`, `set_unfold`, a rule of `simpl`) may be added or extended when it is measured against `scripts/reports/corpus-open-stops.tsv`: say which proofs it closes and that none stops building. Discuss borderline cases with the owner before proceeding. No fidelity campaign.
+- This repository defines the Caesium machine. `cerberus-caesium` is a downstream consumer. Build, test, document and release this project independently of that repository, including any frontend extensions shipped here. The C frontend uses the separate pinned `cerberus-lean` dependency.
+- No machine-global changes or external writes. Publication requires explicit approval at the point of action.
+- The top-level checkout stays on `main`, always: never check out another branch there. Every branch, a release candidate or an integration branch included, lives in a worktree under `worktrees/`; landing on `main` is a fast-forward made from the top-level checkout. Follow AGENTS.md for worktrees, branches and owner approval before landing on main. Record actual decisions once, with [USER] or [AGENT] and date, in commit messages or project decision notes. Never copy private human messages verbatim.
+- Builds and Lean processes use the cap wrapper (capped when available). Check account-wide memory before starting a heavy job. Dependency sources and pins are read-only; build artifacts belong to this repository.
+- Fail closed and noisily. Fix warnings. A suppressed linter, a relaxed check or a raised limit is presumed to be drift: the default answer is no, the remedy is to remove its cause, and a new one needs the owner's approval. The ones that stand are listed below; do not broaden them.
+- The repository is one Lake package, `RefinedC`: the library, its tests (`RefinedCTest`) and the example proofs (`RefinedCExamples`). The C frontend is a separate tool package, `frontend/`. The trust check is Lake's own, at the repository root: `lake build`, `lake test` and `lake check`, which replays every default target through the kernel and accepts only propext, Classical.choice and Quot.sound. It covers function adequacy, stepper soundness, the regression proofs and every example proof that `RefinedCExamples.lean` imports, in one chain. `scripts/check.sh` runs those three commands under the memory cap, with warnings as errors, and adds nothing. It does not cover the `frontend/` tool package or the packages under `examples/`. The frontend decides which program a theorem is about, so it has its own blocking gate: `scripts/check-frontend.sh` (the frontend builds, the examples regenerate to the committed modules, the controls in `tests/cli/test_controls.py` pass: false contracts that must not build and sources that must be refused) must pass before a change to `frontend/` or `RefinedC/include` lands. No sorry, native_decide, unsafe proof shortcuts or kernel-check bypass. Do not add a script that rebuilds, replays or checks axioms on Lake's behalf. The translator is the executable `lake exe refinedc-frontend`: it translates C and writes modules, builds nothing, is light UX and gets no adversarial hardening. A user's flow is Lake's own commands; no user step may need a script of this repository. `examples/libxml2/check.sh` runs the translator on the case study and then `lake build` and `lake check` in that package; a claimed run is not available while the package takes the library by path (see `BACKLOG.md`). The tutorials under `examples/` have no script; their experiments are edits the reader makes. `lake check` needs its own sandbox: inside another sandbox use `scripts/check.sh --no-sandbox` as a quick check and claim nothing from it. `scripts/report.sh` holds separate non-blocking claim-point reports.
+- Proof counts come only from the per-proof table `RefinedCExamples/PROOFS.tsv` (`scripts/reports/proof-table.py`), which gives each of upstream's theorems its route; quote no other figure. Keep proofs built as upstream proves them, additions, refusals and manual proofs distinct.
+- Review independently with unrestricted scope; disposition every finding. Keep current claims and instructions short. Scratch/build evidence is ephemeral under .tmp; retain conclusions and reproduction commands.
+
+## Exceptions that stand
+
+Each has its reason beside it and is scoped to one declaration, except where a line says otherwise.
+
+- `linter.iris.style.nameCheck false in` on a declaration whose name carries `__`:
+  the name is upstream's (generated struct and function names; the library's
+  `type_of___builtin_ffsll`). Where a generated module imports Mathlib, the printer
+  adds Mathlib's `linter.style.nameCheck false in`; no module needs it today.
+- `linter.iris.dupNamespace false in` on a declaration named after a component of
+  its module path: four generated specs and the hand-written `spinlock_def.lean`
+  with its project copy. For a source whose own path repeats a component the printer
+  sets the option for that generated module; no committed module needs it.
+- `synthInstance.checkSynthOrder false in`: Lithium `into_wand_li_modal_args` (a
+  proof-mode instance, as iris-lean's own); Typing `struct_alloc_alive` and
+  `array_alloc_alive` (a `TCExists` premise assigns the argument); four engine
+  fixtures in `RefinedCTest/Search/Probes.lean` that Lean refuses by design.
+- `checkBinderAnnotations false in` on Lithium `TCExists` and `TCForall2`: a premise
+  whose head is a variable predicate.
+- `allowUnsafeReducibility true in`, twice in `RefinedCTest/Search/Probes.lean`: the
+  test changes an `abbrev`'s standing. Test code only.
+- `maxHeartbeats` raises stand on single example theorems only, each with a measured
+  reason in its `recipe.env` / `rc-project.toml` or beside a hand-written proof;
+  never in library or tactic code. A project's `recdepth` setting prints
+  `maxRecDepth` on its proofs the same way; no committed module uses it. Test code lowers the
+  limit (`maxHeartbeats 5000`, 14 declarations in `RefinedCTest`); a lowering is not an exception.
+
+No tactic linter is switched off on a generated theorem. A function's `rc::tactics`
+and `rc::lemmas` items are the hints of `generated_proof_script`; a hint that changes
+no goal, or a branch of one that never runs, is a build warning, and the remedy is to
+remove it from the C source.
+
+The pinned external frontend dependencies emit warnings: Menhir grammar conflicts,
+unused variables and unused termination clauses in generated Cerberus Lean, and
+unused variables in LemLib. Extraction preserves pinned source and generated
+bytes; fixes belong in the upstream grammars/generator/libraries, followed by a
+reviewed repin. Keep these diagnostics visible and report them as inherited
+frontend limitations; do not add warning suppression. The measured scope and
+reproduction are in docs/dev/history/UPSTREAM-FINDINGS.md.

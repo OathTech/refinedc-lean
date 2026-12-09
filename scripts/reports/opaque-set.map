@@ -1,0 +1,295 @@
+# Upstream's `typeclass_instances` opaque definitions (Print HintDb, the oracle's import) mapped to this tree:
+# upstream name <TAB> Lean name or `-` (no counterpart) <TAB> side (`lithium`: registered in RefinedC/Lithium/opacity.lean, `typing`: in RefinedC/Typing/Opacity.lean, which sees Caesium, RefinedC.Iris and RefinedC.Typing) <TAB> provenance. Read by scripts/reports/opaque-set.py; an upstream
+# definition absent here is drift. Classes are not listed: the table makes every class opaque by rule.
+AddrOf	RefinedC.Caesium.AddrOf	typing	the Caesium declaration of that name
+AnnotExpr	RefinedC.Caesium.AnnotExpr	typing	the Caesium declaration of that name
+AnnotStmt	RefinedC.Caesium.AnnotStmt	typing	the Caesium declaration of that name
+Assert	RefinedC.Caesium.Assert	typing	the Caesium declaration of that name
+CMorphisms.forall_relation	-	-	no counterpart on this tree
+CMorphisms.pointwise_relation	-	-	no counterpart on this tree
+CMorphisms.respectful	-	-	no counterpart on this tree
+CRelationClasses.arrow	-	-	no counterpart on this tree
+CRelationClasses.flip	-	-	no counterpart on this tree
+CRelationClasses.iffT	-	-	no counterpart on this tree
+CRelationClasses.relation_equivalence	-	-	no counterpart on this tree
+FindAllocAlive	RefinedC.Typing.FindAllocAlive	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+FindDirect	RefinedC.Lithium.FindDirect	lithium	the RefinedC.Lithium ledger's row
+FindInitialized	RefinedC.Typing.FindInitialized	typing	the RefinedC.Typing ledger's row
+FindLoc	RefinedC.Typing.FindLoc	typing	the RefinedC.Typing ledger's row
+FindLocInBounds	RefinedC.Typing.FindLocInBounds	typing	the RefinedC.Typing declaration of that name
+FindSepList	RefinedC.Lithium.FindSepList	lithium	the RefinedC.Lithium ledger's row
+FindVal	RefinedC.Typing.FindVal	typing	the RefinedC.Typing declaration of that name
+FindValOrLoc	RefinedC.Typing.FindValOrLoc	typing	the RefinedC.Typing declaration of that name
+FindValP	RefinedC.Typing.FindValP	typing	the RefinedC.Typing declaration of that name
+GetMember	RefinedC.Caesium.GetMember	typing	the Caesium declaration of that name
+GetMemberLoc	RefinedC.Caesium.GetMemberLoc	typing	the Caesium declaration of that name
+GetMemberUnion	RefinedC.Caesium.GetMemberUnion	typing	the Caesium declaration of that name
+GetMemberUnionLoc	RefinedC.Caesium.GetMemberUnionLoc	typing	the Caesium declaration of that name
+LValue	RefinedC.Caesium.LValue	typing	the Caesium declaration of that name
+LocInfo	RefinedC.Caesium.LocInfo	typing	the Caesium declaration of that name
+LogicalAnd	RefinedC.Caesium.LogicalAnd	typing	the Caesium declaration of that name
+LogicalOr	RefinedC.Caesium.LogicalOr	typing	the Caesium declaration of that name
+MacroE	RefinedC.Caesium.MacroE	typing	the Caesium declaration of that name
+N.le	Nat.le	lithium	dictionary
+N.lt	Nat.lt	lithium	dictionary
+NULL	RefinedC.Caesium.NULL	typing	the Caesium declaration of that name
+NULL_loc	RefinedC.Caesium.NULL_loc	typing	the Caesium declaration of that name
+N_lexico	-	-	no counterpart on this tree
+OffsetOf	RefinedC.Caesium.OffsetOf	typing	the Caesium declaration of that name
+OffsetOfUnion	RefinedC.Caesium.OffsetOfUnion	typing	the Caesium declaration of that name
+Pos.le	-	-	no counterpart on this tree
+Pos.lt	-	-	no counterpart on this tree
+Qcanon.Qcle	-	-	no counterpart on this tree
+Qcanon.Qclt	-	-	no counterpart on this tree
+Qp.div	Iris.Qp.div	lithium	iris-lean's `Qp.div` (Iris/Algebra/Frac.lean; no `rocq_alias`, the positive rationals' division)
+StructInit	RefinedC.Caesium.StructInit	typing	the Caesium declaration of that name
+Use	RefinedC.Caesium.Use	typing	the Caesium declaration of that name
+VOID	RefinedC.Caesium.VOID	typing	the Caesium declaration of that name
+Z.div	RefinedC.Caesium.Z.div	lithium	dictionary
+Z.divide	Dvd.dvd	lithium	dictionary: the `∣` notation's class projection, every type's
+Z.le	Int.le	lithium	dictionary
+Z.lt	Int.lt	lithium	dictionary
+Z.modulo	RefinedC.Caesium.Z.modulo	lithium	dictionary
+Z.shiftl	RefinedC.Caesium.Z.shiftl	lithium	dictionary
+Z.shiftr	RefinedC.Caesium.Z.shiftr	lithium	dictionary
+Z_lexico	-	-	no counterpart on this tree
+Z_lunot	RefinedC.Caesium.Z_lunot	lithium	the RefinedC.Lithium ledger's row
+accu	RefinedC.Lithium.accu	lithium	the RefinedC.Lithium ledger's row
+active_union	RefinedC.Typing.active_union	typing	the RefinedC.Typing ledger's row
+aligned_to	RefinedC.Caesium.aligned_to	typing	the Caesium declaration of that name
+alloc_alive	RefinedC.Iris.alloc_alive	typing	the RefinedC.Iris declaration of that name
+alloc_alive_loc	RefinedC.Iris.alloc_alive_loc	typing	the RefinedC.Iris declaration of that name
+alloc_global	RefinedC.Iris.alloc_global	typing	the RefinedC.Iris declaration of that name
+alloc_meta	RefinedC.Iris.alloc_meta	typing	the RefinedC.Iris declaration of that name
+array	RefinedC.Typing.array	typing	the RefinedC.Typing ledger's row
+array_ptr	RefinedC.Typing.array_ptr	typing	the RefinedC.Typing ledger's row
+arrow	-	-	no counterpart on this tree
+arrows	-	-	no counterpart on this tree
+at_value	RefinedC.Typing.at_value	typing	the RefinedC.Typing ledger's row
+atomic_bool	RefinedC.Typing.atomic_bool	typing	the RefinedC.Typing ledger's row
+auth_auth	Auth.auth	lithium	iris-lean's `rocq_alias auth_auth` (Iris/Algebra/Auth.lean)
+auth_frag	Auth.frag	lithium	iris-lean's `rocq_alias auth_frag` (Iris/Algebra/Auth.lean)
+bi_absorbingly	Iris.BI.BIBase.absorbingly	lithium	dictionary
+bi_absorbingly_if	Iris.BI.BIBase.absorbinglyIf	lithium	dictionary
+bi_affinely	Iris.BI.BIBase.affinely	lithium	dictionary
+bi_affinely_if	Iris.BI.BIBase.affinelyIf	lithium	dictionary
+bi_emp_valid	Iris.BI.BIBase.EmpValid	lithium	iris-lean's `rocq_alias bi_emp_valid` (Iris/BI/BIBase.lean)
+bi_except_0	Iris.BI.BIBase.except0	lithium	dictionary
+bi_intuitionistically	Iris.BI.BIBase.intuitionistically	lithium	dictionary
+bi_intuitionistically_if	Iris.BI.BIBase.intuitionisticallyIf	lithium	dictionary
+bi_only_0	Iris.BI.BIBase.only0	lithium	iris-lean's `rocq_alias bi_only_0` (Iris/BI/BIBase.lean)
+bi_persistently_if	Iris.BI.BIBase.persistentlyIf	lithium	dictionary
+big_opL	Iris.Std.bigOp	lithium	dictionary: the fold `bigSepL` abbreviates
+big_sepL2	Iris.BI.bigSepL2	lithium	dictionary
+bitfield	RefinedC.Typing.bitfield	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+bitfield_raw	RefinedC.Typing.bitfield_raw	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+bitfield_raw_type	RefinedC.Typing.bitfield_raw_type	typing	the RefinedC.Typing ledger's row
+bitfield_type	RefinedC.Typing.bitfield_type	typing	the RefinedC.Typing ledger's row
+bool_lexico	-	-	no counterpart on this tree
+bupd	Iris.BUpd.bupd	lithium	dictionary
+bytewise	RefinedC.Iris.bytewise	typing	the RefinedC.Typing ledger's row
+definitions.Z_to_bv	-	-	no counterpart on this tree
+definitions.bool_to_bv	-	-	no counterpart on this tree
+definitions.bv_0	-	-	no counterpart on this tree
+definitions.bv_add	-	-	no counterpart on this tree
+definitions.bv_add_Z	-	-	no counterpart on this tree
+definitions.bv_and	-	-	no counterpart on this tree
+definitions.bv_ashiftr	-	-	no counterpart on this tree
+definitions.bv_concat	-	-	no counterpart on this tree
+definitions.bv_divs	-	-	no counterpart on this tree
+definitions.bv_divu	-	-	no counterpart on this tree
+definitions.bv_extract	-	-	no counterpart on this tree
+definitions.bv_mods	-	-	no counterpart on this tree
+definitions.bv_modu	-	-	no counterpart on this tree
+definitions.bv_mul	-	-	no counterpart on this tree
+definitions.bv_mul_Z	-	-	no counterpart on this tree
+definitions.bv_not	-	-	no counterpart on this tree
+definitions.bv_opp	-	-	no counterpart on this tree
+definitions.bv_or	-	-	no counterpart on this tree
+definitions.bv_pred	-	-	no counterpart on this tree
+definitions.bv_quots	-	-	no counterpart on this tree
+definitions.bv_rems	-	-	no counterpart on this tree
+definitions.bv_shiftl	-	-	no counterpart on this tree
+definitions.bv_shiftr	-	-	no counterpart on this tree
+definitions.bv_sign_extend	-	-	no counterpart on this tree
+definitions.bv_sub	-	-	no counterpart on this tree
+definitions.bv_sub_Z	-	-	no counterpart on this tree
+definitions.bv_succ	-	-	no counterpart on this tree
+definitions.bv_to_bits	-	-	no counterpart on this tree
+definitions.bv_xor	-	-	no counterpart on this tree
+definitions.bv_zero_extend	-	-	no counterpart on this tree
+dfrac_agree.to_dfrac_agree	Iris.DFracAgree.mk	lithium	iris-lean's `rocq_alias to_dfrac_agree` (Iris/Algebra/Lib/DFracAgree.lean)
+disj_union_list	-	-	no counterpart on this tree
+embed	Iris.BI.Embed.embed	lithium	dictionary
+excl_auth.excl_auth_auth	Iris.ExclAuth.auth	lithium	iris-lean's `rocq_alias excl_auth_auth` (Iris/Algebra/Lib/ExclAuth.lean)
+excl_auth.excl_auth_frag	Iris.ExclAuth.frag	lithium	iris-lean's `rocq_alias excl_auth_frag` (Iris/Algebra/Lib/ExclAuth.lean)
+fn_loc	RefinedC.Caesium.fn_loc	typing	the Caesium declaration of that name
+fntbl_entry	RefinedC.Iris.fntbl_entry	typing	the RefinedC.Iris declaration of that name
+forall_relation	-	-	no counterpart on this tree
+frac_ptr	RefinedC.Typing.frac_ptr	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+frac_ptr_type	RefinedC.Typing.frac_ptr_type	typing	the RefinedC.Typing ledger's row
+freeable	RefinedC.Iris.freeable	typing	the RefinedC.Iris declaration of that name
+function_ptr	RefinedC.Typing.function_ptr	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+function_ptr_type	RefinedC.Typing.function_ptr_type	typing	the RefinedC.Typing ledger's row
+fupd	Iris.FUpd.fupd	lithium	dictionary
+generic_boolean	RefinedC.Typing.generic_boolean	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+generic_boolean_type	RefinedC.Typing.generic_boolean_type	typing	the RefinedC.Typing ledger's row
+global_with_type	RefinedC.Typing.global_with_type	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+gmap_view.gmap_view_auth	HeapView.Auth	lithium	iris-lean's `rocq_alias gmap_view_auth` (Iris/Algebra/HeapView.lean)
+gmap_view.gmap_view_frag	HeapView.Frag	lithium	iris-lean's `rocq_alias gmap_view_frag` (Iris/Algebra/HeapView.lean)
+gmultiset_difference	-	-	no counterpart on this tree
+gmultiset_dom	-	-	no counterpart on this tree
+gmultiset_elem_of	-	-	no counterpart on this tree
+gmultiset_elements	-	-	no counterpart on this tree
+gmultiset_empty	-	-	no counterpart on this tree
+gmultiset_map	-	-	no counterpart on this tree
+gmultiset_scalar_mul	-	-	no counterpart on this tree
+gmultiset_singleton	-	-	no counterpart on this tree
+gmultiset_size	-	-	no counterpart on this tree
+gmultiset_subseteq	-	-	no counterpart on this tree
+gmultiset_union	-	-	no counterpart on this tree
+gset	RefinedC.Caesium.gset	lithium	the Caesium declaration of that name
+has_layout_loc	RefinedC.Caesium.has_layout_loc	typing	the Caesium declaration of that name
+has_layout_val	RefinedC.Caesium.has_layout_val	typing	the Caesium declaration of that name
+heap_mapsto	RefinedC.Iris.heap_mapsto	typing	the RefinedC.Iris declaration of that name
+heap_mapsto_mbyte	RefinedC.Iris.heap_mapsto_mbyte	typing	the RefinedC.Iris declaration of that name
+i2v	RefinedC.Caesium.i2v	typing	the Caesium declaration of that name
+iff	Iff	lithium	dictionary
+immovable	RefinedC.Typing.immovable	typing	the RefinedC.Typing ledger's row
+impl	-	-	no counterpart on this tree
+initialized	RefinedC.Typing.initialized	typing	the RefinedC.Typing ledger's row
+inline_function_ptr	RefinedC.Typing.inline_function_ptr	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+inline_function_ptr_type	RefinedC.Typing.inline_function_ptr_type	typing	the RefinedC.Typing ledger's row
+int	RefinedC.Iris.int	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+int_elem_of_it	RefinedC.Caesium.int_elem_of_it	lithium	dictionary
+int_inner_type	RefinedC.Iris.int_inner_type	typing	the RefinedC.Typing ledger's row
+internal_cmra_valid	Iris.internalCmraValid	lithium	dictionary
+internal_eq	Iris.internalEq	lithium	dictionary
+internal_included	Iris.internalCmraIncluded	lithium	dictionary
+intptr	RefinedC.Typing.intptr	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+intptr_type	RefinedC.Typing.intptr_type	typing	the RefinedC.Typing ledger's row
+introduce_typed_stmt	RefinedC.Typing.introduce_typed_stmt	typing	the RefinedC.Typing ledger's row
+is_Some	RefinedC.Caesium.is_Some	lithium	dictionary
+is_power_of_two	RefinedC.Caesium.is_power_of_two	lithium	dictionary
+layout_le	RefinedC.Caesium.layout_le	lithium	dictionary
+li_modal	RefinedC.Lithium.LiModal.li_modal	lithium	dictionary
+li_tactic	RefinedC.Lithium.li_tactic	lithium	the RefinedC.Lithium ledger's row
+li_vm_compute	RefinedC.Lithium.li_vm_compute	lithium	the RefinedC.Lithium ledger's row
+list_Forall	RefinedC.Lithium.list_Forall	lithium	the RefinedC.Lithium ledger's row
+list_subequiv	RefinedC.Lithium.list_subequiv	lithium	the RefinedC.Lithium ledger's row
+loc_in_bounds	RefinedC.Iris.loc_in_bounds	typing	the RefinedC.Iris declaration of that name
+lock_token	RefinedC.Typing.lock_token	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+lt	Nat.lt	lithium	dictionary: Coq's `Peano.lt`
+ly_mult	RefinedC.Caesium.ly_mult	lithium	the Caesium declaration of that name
+ly_offset	RefinedC.Caesium.ly_offset	lithium	the Caesium declaration of that name
+ly_set_size	RefinedC.Caesium.ly_set_size	lithium	the Caesium declaration of that name
+ly_with_align	RefinedC.Caesium.ly_with_align	lithium	the Caesium declaration of that name
+malloced_gen	RefinedC.Typing.malloced_gen	typing	the RefinedC.Typing declaration of that name
+map_img	-	-	no counterpart on this tree
+map_lookup_total	-	-	no counterpart on this tree
+map_preimg	-	-	no counterpart on this tree
+max_list_with	-	-	no counterpart on this tree
+mem_cast_id	RefinedC.Caesium.mem_cast_id	typing	the Caesium declaration of that name
+minimal	-	-	no counterpart on this tree
+mk_array_layout	RefinedC.Caesium.mk_array_layout	lithium	the Caesium declaration of that name
+nat_lexico	-	-	no counterpart on this tree
+nonshr_constraint	RefinedC.Typing.nonshr_constraint	typing	the RefinedC.Typing ledger's row
+normalize_bitfield	RefinedC.Lithium.normalize_bitfield	lithium	the RefinedC.Lithium declaration of that name
+normalize_bitfield_eq	RefinedC.Caesium.normalize_bitfield_eq	lithium	the Caesium declaration of that name
+null	RefinedC.Typing.null	typing	the RefinedC.Typing ledger's row
+offset_loc	RefinedC.Caesium.offset_loc	typing	the Caesium declaration of that name
+offsetof	RefinedC.Typing.offsetof	typing	the RefinedC.Typing ledger's row
+option_dist	-	-	no counterpart on this tree
+option_equiv	-	-	no counterpart on this tree
+optional	RefinedC.Typing.optional	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+optionalO	RefinedC.Typing.optionalO	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+optionalO_type	RefinedC.Typing.optionalO_type	typing	the RefinedC.Typing ledger's row
+optional_type	RefinedC.Typing.optional_type	typing	the RefinedC.Typing ledger's row
+own_constrained	RefinedC.Typing.own_constrained	typing	the RefinedC.Typing ledger's row
+padded	RefinedC.Typing.padded	typing	the RefinedC.Typing ledger's row
+persistent_own_constraint	RefinedC.Typing.persistent_own_constraint	typing	the RefinedC.Typing ledger's row
+place	RefinedC.Typing.place	typing	the RefinedC.Typing ledger's row
+place'	RefinedC.Typing.place'	typing	the RefinedC.Typing ledger's row
+plainly	Iris.BI.BIBase.Plainly.plainly	lithium	dictionary
+plainly_if	Iris.BI.BIBase.Plainly.plainlyIf	lithium	iris-lean's `rocq_alias plainly_if` (Iris/BI/BIBase.lean)
+pointwise_lifting	-	-	no counterpart on this tree
+pointwise_relation	-	-	no counterpart on this tree
+pop_location_info	-	-	no counterpart on this tree
+predicate_equivalence	-	-	no counterpart on this tree
+predicate_implication	-	-	no counterpart on this tree
+prod_dist	-	-	no counterpart on this tree
+prod_equiv	-	-	no counterpart on this tree
+provs_in_bytes	RefinedC.Caesium.provs_in_bytes	typing	the Caesium declaration of that name
+ptr	RefinedC.Typing.ptr	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+ptr_type	RefinedC.Typing.ptr_type	typing	the RefinedC.Typing ledger's row
+relation_equivalence	-	-	no counterpart on this tree
+respectful	-	-	no counterpart on this tree
+sep_list	RefinedC.Lithium.sep_list	lithium	the RefinedC.Lithium ledger's row
+set_bind	-	-	no counterpart on this tree
+set_disjoint_instance	-	-	no counterpart on this tree
+set_equiv_instance	-	-	no counterpart on this tree
+set_filter	-	-	no counterpart on this tree
+set_fold	-	-	no counterpart on this tree
+set_fresh	-	-	no counterpart on this tree
+set_lvar	RefinedC.Lithium.set_lvar	lithium	the RefinedC.Lithium ledger's row
+set_map	-	-	no counterpart on this tree
+set_mfail	-	-	no counterpart on this tree
+set_omap	-	-	no counterpart on this tree
+set_size	-	-	no counterpart on this tree
+set_subseteq_instance	-	-	no counterpart on this tree
+shift_loc	RefinedC.Caesium.shift_loc	typing	the Caesium declaration of that name
+si_emp_valid	-	-	no counterpart on this tree
+si_pure	Iris.SiPure.siPure	lithium	dictionary
+sized_array	RefinedC.Typing.sized_array	typing	the RefinedC.Typing ledger's row
+step_fupdN	-	-	no counterpart on this tree
+struct	RefinedC.Typing.struct	typing	the RefinedC.Typing ledger's row
+sum_dist	-	-	no counterpart on this tree
+sum_equiv	-	-	no counterpart on this tree
+sum_list_with	-	-	no counterpart on this tree
+tagged_ptr	RefinedC.Typing.tagged_ptr	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+tagged_ptr_type	RefinedC.Typing.tagged_ptr_type	typing	the RefinedC.Typing ledger's row
+tc_opaque	-	-	no counterpart on this tree
+texist	Iris.BI.texist	lithium	dictionary
+tforall	Iris.BI.tforall	lithium	dictionary
+tunion	RefinedC.Typing.tunion	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+tunion_tag	RefinedC.Typing.tunion_tag	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+ty_of_rty	RefinedC.Typing.ty_of_rty	typing	the RefinedC.Typing declaration of that name
+ty_own	RefinedC.Iris.RefinedType.ty_own	typing	dictionary
+ty_own_val	RefinedC.Iris.RefinedType.ty_own_val	typing	dictionary
+tyexists	RefinedC.Typing.tyexists	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+tyexists_type	RefinedC.Typing.tyexists_type	typing	the RefinedC.Typing ledger's row
+tyfold	RefinedC.Typing.tyfold	typing	the port's wrapper of that name (the `RType` over the `_type`; engine run 32's finding: the row had sent the wrapper to its `_type` alone, leaving it transparent)
+tyfold_type	RefinedC.Typing.tyfold_type	typing	the RefinedC.Typing ledger's row
+tylocked_ex	RefinedC.Typing.tylocked_ex	typing	the RefinedC.Typing ledger's row
+tylocked_ex_token	RefinedC.Typing.tylocked_ex_token	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+tyown_constraint	RefinedC.Typing.tyown_constraint	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+type_alive	RefinedC.Typing.type_alive	typing	the RefinedC.Typing ledger's row
+type_fixpoint	RefinedC.Typing.type_fixpoint	typing	the RefinedC.Typing declaration of that name
+typed_block	RefinedC.Typing.typed_block	typing	the RefinedC.Typing ledger's row
+typed_function	RefinedC.Typing.typed_function	typing	the RefinedC.Typing ledger's row
+typed_read_end	RefinedC.Typing.typed_read_end	typing	the RefinedC.Typing ledger's row
+typed_write_end	RefinedC.Typing.typed_write_end	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+union_list	-	-	no counterpart on this tree
+val_of_Z	RefinedC.Caesium.val_of_Z	typing	the Caesium declaration of that name
+val_of_bool	RefinedC.Caesium.val_of_bool	typing	the Caesium declaration of that name
+val_of_loc	RefinedC.Caesium.val_of_loc	typing	the Caesium declaration of that name
+val_of_loc_n	RefinedC.Caesium.val_of_loc_n	typing	the Caesium declaration of that name
+val_to_Z	RefinedC.Caesium.val_to_Z	typing	the Caesium declaration of that name
+val_to_bool	RefinedC.Caesium.val_to_bool	typing	the Caesium declaration of that name
+val_to_byte_prov	RefinedC.Caesium.val_to_byte_prov	typing	the Caesium declaration of that name
+val_to_bytes	RefinedC.Caesium.val_to_bytes	typing	the Caesium declaration of that name
+val_to_loc	RefinedC.Caesium.val_to_loc	typing	the Caesium declaration of that name
+val_to_loc_n	RefinedC.Caesium.val_to_loc_n	typing	the Caesium declaration of that name
+value	RefinedC.Typing.value	typing	the RefinedC.Typing ledger's row
+variant	RefinedC.Typing.variant	typing	the RefinedC.Typing declaration of that name (checkpoint 22: the row collapsed two upstream names onto one)
+view_auth	View.Auth	lithium	iris-lean's `rocq_alias view_auth` (Iris/Algebra/View.lean)
+view_frag	View.Frag	lithium	iris-lean's `rocq_alias view_frag` (Iris/Algebra/View.lean)
+wand_ex	RefinedC.Typing.wand_ex	typing	the RefinedC.Typing ledger's row
+wand_val_ex	RefinedC.Typing.wand_val_ex	typing	the RefinedC.Typing ledger's row
+with_refinement	RefinedC.Iris.with_refinement	typing	the RefinedC.Iris declaration of that name
+wsat.ownD	Iris.ownD	lithium	iris-lean's `rocq_alias ownD` (Iris/Instances/Lib/WSat.lean)
+wsat.ownE	Iris.ownE	lithium	iris-lean's `rocq_alias ownE` (Iris/Instances/Lib/WSat.lean)
+wsat.ownI	Iris.ownI	lithium	iris-lean's `rocq_alias ownI` (Iris/Instances/Lib/WSat.lean)
+not	Not	lithium	dictionary
+all	-	-	no counterpart on this tree (the standard library's `all`, a universal quantifier)
+coPset	CoPset	lithium	iris-lean's `CoPset` (Iris/Std/CoPset.lean; stdpp's coPset, no `rocq_alias` on the type)

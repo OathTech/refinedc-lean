@@ -1,0 +1,4 @@
+.gen/
+.lake/
+# the modules the checker prints; the hand-written side files beside them are tracked
+proofs/**/generated_*.lean

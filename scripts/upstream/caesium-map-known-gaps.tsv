@@ -1,0 +1,5 @@
+# Functions of upstream's sources that the syntax map does not print, so that nothing is compared for them
+# (scripts/upstream/check-caesium-map.sh and check-frontend-lean.sh): source, function, reason. Tab-separated.
+# Each stays in the denominator and is counted as a known gap. A gap that is not listed here is red, and so is a
+# listed one that the map now prints (remove the line).
+examples/wrapping_add.c	wrapping_add	the body is provided by a macro expansion (rc::macro) that the map does not see

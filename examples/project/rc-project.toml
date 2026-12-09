@@ -1,0 +1,8 @@
+# Optional settings of `lake exe refinedc-frontend` for the sources of this package: what would otherwise be repeated
+# on each command line (-I include, --heartbeats "free 270000 …").
+
+[cpp]
+include = ["include"]
+
+[lean]
+heartbeats = ["ordered_free.c:free 270000 the complete ordered-multiset insertion proof closes at about 220000 heartbeats (that rung closed three times) and stops at 210000 (bisection to about 5%, 2026-12-01); 270000 is 29% above the highest stop seen"]

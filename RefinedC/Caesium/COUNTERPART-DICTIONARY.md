@@ -1,0 +1,136 @@
+# Counterpart dictionary: upstream's dependencies and their Lean counterparts
+
+[Upstream's design is kept. Upstream's
+dependencies — Coq's standard library (`Corelib`/`Stdlib`), stdpp, and the helpers of `lithium/base.v` the statements
+mention — are not ported; they map to Lean core and to iris-lean's `Iris.Std` (the pinned revision of `RefinedC/Iris/`'s
+manifest). The dependency's operation NAMES stay as `abbrev`s or notations over the Lean core / iris-lean operations
+(`RefinedC/Caesium/base.lean`), so the port's statements read as upstream's; no dependency class, decider or datatype is
+ported. A local definition exists only where the counterpart is missing or differs observably, and this file names the
+reason beside it. The port's own items are the ledger's (`RefinedC/Caesium/CORRESPONDENCE.md`); this file has no statuses.
+stdpp's sources are readable at `deps/refinedc/_opam/lib/coq/user-contrib/stdpp/*.v`.]
+
+## Syntactic rows (the conventions every module uses)
+
+| Coq | Lean | Note |
+|---|---|---|
+| `Z`, `nat`, `bool`, `string`, `option`, `list` | `Int`, `Nat`, `Bool`, `String`, `Option`, `List` | |
+| `Z.of_nat n`, the `nat → Z` coercion (Iris's `iris/prelude/prelude.v:4`) | `(n : Int)` | |
+| `S n`, `O` | `n + 1`, `0` | |
+| `bool_decide P`, `Decision P`, `EqDecision A` | `decide P`, `Decidable P`, `DecidableEq A` | `solve_decision` ↦ `deriving DecidableEq` (the same instance, under the Coq name by an `abbrev`) |
+| `Is_true b` | `b = true` | |
+| `a ≠ b` (Coq's notation for `not (a = b)`, `Init/Logic.v:392`, stdpp `base.v:274`) | `a ≠ b` (Lean's `Ne a b`, the definition `¬ (a = b)`) | the convention, not a shim: a step upstream opens by `unfold not` opens `Ne` too at the port — `refined_solver`'s `unfold iff, not in *` as `liUnfoldInAllCore #[``Not, ``Ne]` (`RefinedC/Lithium/solvers.lean`; the `unfold` counterpart iterates to a fixpoint, so the order is immaterial), as the counterparts' `done` reads `Ne` as `Not` (`RefinedC/Tactics/Closing.lean`); the frozen `naive_solver` counterpart's transcription of stdpp `tactics.v:880` still opens `Not` alone (its STATUS row) — `[AGENT 2026-10-31]`, the breadth survey's batch 3 at its review (F3) |
+| `a ≤ b < c` | `a ≤ b ∧ b < c` | |
+| `(a \| b)` (divisibility) | `a ∣ b` | Lean's `Dvd`: `∃ c, b = a * c`; Coq's: `∃ z, b = z * a` |
+| `x.(f)`, `l.1`/`l.2`, `{\| f := v \|}`, `Build_R`, `$` | `x.f`, `l.1`/`l.2`, `{ f := v }`, `R.mk`, `<\|` | |
+| `prod A B`, `(a, b)`, `fst p`, `snd p` | `Prod A B` (`A × B`), `(a, b)`, `Prod.fst p` (`p.1`), `Prod.snd p` (`p.2`) | Coq's `fst`/`snd` are definitions by a `match` on the pair (`Init/Datatypes.v`), elimination constants under `simpl` once the argument is a pair; the host's structure projections take the same rules through `liCoreRecordCounterparts` (the tactics spec's 3.50) |
+| `x ← o; e`, `guard P;; e`, `f <$> o`, `default d o` | `o >>= fun x => e`, `guard P *> e`, `f <$> o`, `o.getD d` | Coq's `;;` is right-associative: a chain is `guard P *> (guard Q *> e)` |
+| `if x is pat then a else b` | `if let pat := x then a else b` | |
+| `if b then l else r` with `b : bool` (a `match` on `bool`), so `if bool_decide P then l else r` | `bif b then l else r` (`cond`), so `bif decide P then l else r` | the counterparts' `bif` rule reduces it on a constructor scrutinee as Coq's `simpl` reduces the `match`; Lean's Prop `if P then l else r` (`ite`, `dreduceIte`) is the spelling of Coq's `if decide P then l else r` — the two are not interchangeable in a hole: `[AGENT 2026-10-29]` (the breadth survey's batch 1 and its review F7) the Lean-annotated copies spell upstream's `bool` `if` as `bif decide …` |
+| `length l`, `repeat x n`, `f <$> l` (lists), `Nat.iter n f x` | `l.length`, `replicate n x`, `List.map f l`, `Nat.repeat f n x` | |
+| `` a `div` b ``, `` a `mod` b ``, `` a `quot` b ``, `` a `rem` b `` | `Z.div a b`, `Z.modulo a b`, `Z.quot a b`, `Z.rem a b` | the operator table below |
+| `2 ^ k` with `k : Z` / with `k : nat` | `Z.pow 2 k` / `2 ^ k` | |
+| `A → B ↔ C`, `f <$> x ≫= g`, `f <$> m !! k` | parenthesised | precedence hazards (Lean's `↔` binds looser than `→`; `<$>` tighter than `>>=`) |
+| `Empty_set`, `populate x`, `inhabitant` | `Empty`, `⟨x⟩`, `default` | |
+| `positive`, `xH`/`xO`/`xI`, `p~0`/`p~1`, `Pos.of_succ_nat`, `Pos.to_nat` | iris-lean `Pos`, `Pos.xH`/`.xO`/`.xI`, `p~0`/`p~1`, `Pos.ofNat`, `Pos.toNat` | `Iris.Std.Positives`; the positive numeral `1` is `xH` — iris-lean's `(1 : Pos)` is `Pos.ofNat 1 = xO xH`, so positive literals are written with the constructors |
+| `Z.pos p` (the constructor) | `Z.pos p := (p.toNat : Int)` (a named counterpart of the operator table) | `builtins_specs.lean`'s three positive-digit lemmas are stated over it as upstream states them |
+
+## The primitive-operator table (`RefinedC.Caesium.Z`, Coq's `Z` operations on `Int`)
+
+Each counterpart agrees with its Coq original on every input; the boundary tests are `RefinedCTest/Caesium/OperatorTable.lean`
+(generated by `scripts/upstream/gen-operator-table.py` from the switch's `coqc`, kernel-checked by `decide +kernel`). Lean core
+has `Int`'s arithmetic (`Int.fdiv`/`fmod`/`tdiv`/`tmod`, `^` with a `Nat` exponent) and `Int.not`; iris-lean's
+`Iris.Std.BitOp` at the pin has Mathlib's `Int` bitwise operations (`FromMathlib.Int.land`/`lor`/`xor`, the `ShiftLeft Int`
+and `ShiftRight Int` instances, `FromMathlib.Nat.ldiff`), each the same case analysis as Coq's (`Corelib/BinNums/IntDef.v`,
+`Stdlib/ZArith/BinIntDef.v`) and the same function on every input, so the bitwise counterparts are `abbrev`s over them (the
+exit review's finding 1, dispatch bbc07a6: the earlier reason, no counterpart, was false). Local, each with its reason on
+the row: `Z.testbit`, `Z.ones`, `Z.log2`, `Z.pow`, `Z.pos`. The bit-level proof tooling of `base.lean` is proven over
+the counterparts. A re-pin re-checks `BitOp` with the other iris-lean rows.
+
+| Coq | Lean | Note |
+|---|---|---|
+| `Z.div`, `Z.modulo` | `Int.fdiv`, `Int.fmod` (`Z.div`, `Z.modulo`) | floor division; `a / 0 = 0`, `a mod 0 = a` |
+| `Z.quot`, `Z.rem` | `Int.tdiv`, `Int.tmod` (`Z.quot`, `Z.rem`) | truncation toward zero |
+| `Z.pow a b` | `if b < 0 then 0 else a ^ b.toNat` (`Z.pow`) | local definition: core's `^` takes a `Nat` exponent; Coq: `0` for a negative exponent |
+| `Z.mul`, `Z.add`, `Z.sub` (Coq's `*`, `+`, `-` on `Z`) | Lean core's `Int.mul`, `Int.add`, `Int.sub` (`*`, `+`, `-`) | the same functions on every input; a departure established as observable (`[AGENT 2026-10-30]`, the breadth survey's batch 2 at its review, F2 — O4.22): Coq's `Z.mul` matches on its first argument, so `Z.mul 0 x ≡ 0` by conversion for a variable `x` (likewise `Z.quot 0 x ≡ 0`, `Z.to_nat 0 ≡ 0`), where core's `Int.mul` recurses on its second — `0 * e` with `e` a variable is stuck at every transparency, so a rewrite upstream's `rewrite` applies by conversion (`Nat.add_0_r` on `n + Z.to_nat ((0 * e) `quot` e)`) has no match here; witness `examples/mpool.c`'s `mpool_add_chunk`, its probe `scripts/probes/breadth_batch2_mpool.v`; no shim yet (a normalisation of such ground-zero shapes is a ruling's) |
+| `Z.succ`, `Z.pred`, `Z.of_nat`, `Z.to_nat` | `a + 1`, `a - 1`, `(n : Int)`, `Int.toNat` | named counterparts |
+| `Z.min`, `Z.max` (stdpp's `` `min` ``, `` `max` ``) | core's `min`, `max` over `Int` (`Min Int`, `Max Int`) | `lithium/simpl_instances.v:144–151`'s `simpl_min_glb`/`simpl_max_glb` ported at `RefinedC/Lithium/simpl_instances.lean:201–210`; stdpp's `Arguments Z.min, Z.max : simpl never` (`numbers.v:529–530`) hold through the `simpl` counterpart's projection rule — a class projection it never reduces, no simproc computing it — with nothing to register (Ltac checkpoint 42's second fix-up) |
+| `Z.testbit a n` | `def Z.testbit` | local definition: no `Int` test-bit in core or iris-lean at the pin; `false` for `n < 0`, two's complement on `Int.negSucc` |
+| `Z.land`, `Z.lor`, `Z.lxor` | iris-lean `FromMathlib.Int.land`, `.lor`, `.xor` (`Iris.Std.BitOp`; the `abbrev`s `Z.land`, `Z.lor`, `Z.lxor`) | Mathlib's definitions, copied into iris-lean: Coq's case split on the signs over `Int.ofNat`/`Int.negSucc` with `Nat`'s `&&&`/`\|\|\|`/`^^^`/`ldiff`, the same function on every input (the exit review's finding 1; the operator table's 1,022 values unchanged). The mixed-sign cases go through `Nat.bitwise` (well-founded), which the kernel evaluates (`decide +kernel`, the table's tactic) and the elaborator's `decide` does not; a departure established as observable (`[AGENT 2026-10-30]`, the breadth survey's batch 3, O4.22's family): Coq's `Z.lor` matches on its first argument, so `Z.lor 0 l ≡ l` by conversion for a variable `l` (RefinedC's `bf_cons 0 1 0 l = l` closes by `done`, the probe `scripts/probes/breadth_batch3_pgtable.v` p8/p9), where Mathlib's `Int.lor` matches on both — `Z.lor 0 l = l` is not `rfl` in Lean (`Z.lor 0 5 = 5` is), met past the folded projections of `linux/casestudies/pgtable.c`'s `kvm_phys_to_pte` |
+| `N.ldiff a b` | iris-lean `FromMathlib.Nat.ldiff` (the `abbrev` `Z.ldiffN`) | Mathlib's `Nat.bitwise (fun a b => a && !b)` |
+| `Z.land_lor_distr_l` (`BinInt`: `Z.land (Z.lor a b) c = Z.lor (Z.land a c) (Z.land b c)`) | `RefinedC.Caesium.Z.land_lor_distr_l` (`RefinedC/Caesium/base.lean`) | the lemma over the counterparts, by `testbit_ext` with `testbit_land`/`testbit_lor`; ported for the libxml2 Lean port's `bc_error_pure` (O5.6d, Ltac checkpoint 44) |
+| `Z.lnot a` | Lean core `Int.not` (the `abbrev` `Z.lnot`) | the same function: `ofNat n ↦ negSucc n`, `negSucc n ↦ ofNat n`, i.e. `-a - 1` (`Z.pred (-a)`) |
+| `Z.shiftl`, `Z.shiftr` | iris-lean's `ShiftLeft Int` and `ShiftRight Int` instances (`Iris.Std.BitOp`; the `abbrev`s `Z.shiftl a n := a <<< n`, `Z.shiftr a n := a >>> n`) | Mathlib's: a shift by a negative amount is the floor shift the other way, as Coq's `Pos.iter Z.div2`; `a >>> n := a <<< (-n)` as Coq's `Z.shiftr a n = Z.shiftl a (-n)` |
+| `Z.ones`, `Z.log2` | `def Z.ones`, `def Z.log2` | local definitions: no counterpart in core or iris-lean at the pin; `Z.ones n = Z.pred (Z.shiftl 1 n)` over the counterparts, `Z.log2` the floor logarithm (`0` for `a ≤ 0`) |
+| `a ≪ n`, `a ≫ n` (stdpp's `Z_scope` notations) | `a ≪ n`, `a ≫ n` | `infixl:75`, tighter than `+`/`-` as in Coq |
+
+## Generic operations (stdpp `base.v`, `fin_maps.v`, `sets.v`, `countable.v`; Coq `RelationClasses`)
+
+| Coq | Lean | Note |
+|---|---|---|
+| `Lookup`, `lookup`, `m !! k` | Lean core `GetElem?`, `m[k]?`; `Lookup.lookup k m` is the `abbrev`, `!!` the notation | stdpp infers the key type from the map (`Hint Mode Lookup - - !`); core's `GetElem?` does not, so a key bound without a type or a numeral key is annotated (`∀ (a : addr)`, `!! (1 : alloc_id)`) |
+| `list_lookup` (`l !! i` on lists) | core's `l[i]?` through the same `abbrev` | |
+| `Insert`, `insert`, `<[k:=v]> m` | Lean core `Insert (K × V) M` (`Std.ExtTreeMap`'s instance); `MapInsert.insert k v m` is the `abbrev`, `<[k := v]>` the notation | the core instance unfolds by `Std.ExtTreeMap.insert_eq_insert`; this insertion and `list_to_map`'s (`PartialMap.ofList`, by `alter`) are definitionally different and extensionally the same (the run-1 review's finding 6): unobservable, visible only inside consumer proofs; to be mapped onto one insertion if the typing port keeps meeting the seam |
+| `list_insert` (`<[i:=x]> l` on lists) | `instance : Insert (Nat × A) (List A) := ⟨fun (i, x) l => l.set i x⟩` | the mapping of stdpp's instance (replace the `i`-th element when it exists); `<[i:=x]> l` and `l.set i x` are the same term up to δ (`list_insert_fold` is `rfl`) — a statement is spelled `<[i:=x]> l`, the form a goal carries after the normalisation set folds `List.set` (`length_insert`, `length_filter_insert`; R5's first feature) |
+| `Delete`, `delete k m` | `Std.ExtTreeMap.erase` (`MapDelete.delete`, exported as `delete`) | |
+| `PartialAlter`, `partial_alter f k m` | `Std.ExtTreeMap.alter` (`MapPartialAlter.partial_alter`, exported) | |
+| `alter f k m` (stdpp `fin_maps.v`: `partial_alter (fmap f) k`) | `partial_alter (Option.map f) k m` — the definition's unfolding, spelled out (stdpp's `alter` closes by `reflexivity` to it: the R5 review's F7) | the examples' holes and side files write the unfolded form (`mutable_map.c`, `mutable_map_extra.lean`'s `fsm_invariant_alter`, `simpl_and_fsm_invariant_alter`); `insert` and `delete` are `partial_alter (fun _ => some v)` / `partial_alter (fun _ => none)` up to extensionality (`insert_eq_partial_alter`, `delete_eq_partial_alter` there) |
+| `Empty`, `∅` | core's `EmptyCollection` instance of `Std.ExtTreeMap` | |
+| `ElemOf`, `x ∈ X` | `Membership` | |
+| `Disjoint`, `X ## Y` | iris-lean `Iris.Std.Disjoint`, `##` (`Iris.Std.Classes`) | |
+| `set_disjoint_instance` (`Disjoint C` for any `ElemOf A C`: `∀ x, x ∈ X → x ∈ Y → False`) | `instance (priority := low) set_disjoint_instance [Membership A C] : Iris.Std.Disjoint C` | the same instance; stdpp declares it at priority `\| 20` (sets.v:17), below the default, so that a set type's own instance wins, and `low` is that priority (Coq's low number first is Lean's high number first): iris-lean's own instance for its `Set` class keeps winning on `gset` (the same proposition); it serves `allocation` (heap.lean) |
+| `SqSubsetEq`, `⊑` | local class `SqSubsetEq`, `infix:50 " ⊑ "` | local definition: no counterpart in Lean core or iris-lean (core's `LE` is `≤`, a different relation); observed by `layout_le`'s instance type and `layout_le_po`'s statement |
+| `PreOrder R` (Coq `RelationClasses`) | `abbrev PreOrder R := @Std.IsPreorder A ⟨R⟩` (Lean core, at the `LE` instance `R`) | fields `le_refl`/`le_trans` are `PreOrder_Reflexive`/`PreOrder_Transitive`; an instance is built with `@Std.IsPreorder.mk A ⟨R⟩ …` (the anonymous constructor would synthesise `LE A`) |
+| `Inj R S f` | Lean core `Function.Injective f` | upstream's five instances (`shift_loc_inj2`, `val_of_loc_inj`, `val_inj`, `to_rtexpr_inj`, `fill_item_inj`) are all at `(=)`/`(=)`; core's is a definition, not a class, so they are theorems (their ledger rows: Lean-forced) |
+| `Inj2 R1 R2 S f` | local class `Inj2` | local definition: no counterpart in Lean core or iris-lean (`Function.Injective` of the uncurried function would not let `to_rtstmt_inj`'s uses infer the pair); observed by `to_rtstmt_inj`'s statement |
+| `Countable A`, `encode`, `decode`, `decode_encode` | iris-lean `Pos.Countable A` (`Iris.Std.Positives`: `encode : A → Pos`, `decode : Pos → Option A`, `decode_encode`) | the same class (the run-1 review's disposition 2, dispatch f56f888). Its instances at the pin: `Pos`, `Nat`, `Int`, `Bool`, `Char`, `String`, `List A`; stdpp's `inj_countable'`, `prod_countable`, `sum_countable`, `option_countable` and `unit_countable` have no counterpart, so the port's two instances — Coq's `layout_countable` through `nat * nat`, `prov_countable` through `(unit + option alloc_id) + unit` — encode through the `List Nat` / `List Int` instance in `inj_countable`'s shape (`encode ∘ f`, `decode` then `g`). The codes differ from upstream's and are unobservable; the observer candidates checked (the run-1 review, confirmed here): no `encode`/`decode`/`map_to_list`/`elements` use in upstream's Caesium files; no map or set keyed by `layout` or `prov` (`gmap` is `Std.ExtTreeMap` under `compare`, keyed by `addr`, `label`, `Z`, `string`); the map check canonicalises orderings |
+
+## Finite maps and sets (stdpp `gmap.v`, `fin_maps.v`, `fin_map_dom.v`)
+
+| Coq | Lean | Note |
+|---|---|---|
+| `gmap K V` | `abbrev gmap K V := Std.ExtTreeMap K V compare` (needs `Ord K`) | extensional equality, as `gmap`'s |
+| `gset K` | `abbrev gset K := Std.ExtTreeSet K compare` | |
+| `set_Forall P X` (stdpp `sets.v`: `∀ x, x ∈ X → P x`) | `abbrev set_Forall P X := ∀ x, x ∈ X → P x` over core's `Membership` (`RefinedC/Caesium/base.lean`) | local definition, as `Forall` over lists: no counterpart in core or iris-lean; stated by the examples' annotations alone (`tutorial/t11_tree_set.c`), by none of the theories — `[AGENT 2026-10-30]`, the breadth survey's batch 2. The Lithium port's `hide_set_Forall` and `trigger_foralls` (`solvers.lean`) were transcribed over the absent term (their three `set_Forall` loops matching nothing); with the counterpart the term can stand in a goal, and the loops are reached only behind the parked `set_unfold` (`set_unfold_trigger` fails closed first): a Lithium-port finding on their rows, not a change here |
+| stdpp `s ∖ t`, `{[k]}`, `s ∪ t` on `gset` | core's `s \\ t` (`Std.ExtTreeSet.instSDiffOfTransCmp`), `{k}` (`Singleton`/`Insert`), `s ∪ t` (`Union`) | the holes spell the difference `\\` (Lean core's `SDiff` notation; stdpp's `∖` is not a Lean token) and the singleton `{k}` |
+| `FMap gmap`, `f <$> m` | `instance : Functor (gmap K)` over `Std.ExtTreeMap.map` | iris-lean's `PartialMap` has `map` but no `Functor` instance |
+| `dom m : gset K` | `def dom (m : gmap K V) : gset K := Std.ExtTreeSet.ofList m.keys` | the set of the keys over core's operations; iris-lean's `FiniteMap.dom_set` is the same set built by a fold |
+| `list_to_map l` (`fold_right (λ p, <[p.1:=p.2]>) ∅`) | `abbrev list_to_map l := Iris.Std.PartialMap.ofList l` (`Iris.Std.HeapInstances`' `PartialMap` instance of `Std.ExtTreeMap`) | the same `foldr` of inserts into `∅`, so the FIRST occurrence of a key wins; needs `Std.TransOrd K`, `Std.LawfulEqOrd K`; iris-lean's instance inserts by `alter` (its docstring says the opposite of what the fold does: an upstream note, not ours to fix); see the `Insert` row: that `alter`-based insert and core's `insert` are two definitionally different insertions, unobservable, to be unified if the typing port keeps meeting the seam |
+
+## Lists (Coq `Lists.List`, stdpp `list.v`, `list_misc.v`, `list_monad.v`)
+
+| Coq | Lean | Note |
+|---|---|---|
+| `StronglySorted R l` (Coq `Sorted.v`) | Lean core `List.Pairwise R l` | the same inductive (`SSorted_cons : StronglySorted R l → Forall (R a) l → StronglySorted R (a :: l)` is `Pairwise.cons`); the examples' annotations and side files state it (`examples/binary_search.c`, `tutorial/t00_intro.c`'s `StronglySorted (≤) ls`), the theories do not — `[AGENT 2026-10-30]`, the breadth survey's batch 2 |
+| `Sorted R l` (Coq `Sorted.v`: adjacent elements related) | Batteries' `List.IsChain R l` (`abbrev Sorted`, `RefinedC/Caesium/base.lean`) | the same inductive with Coq's `HdRel` inlined (`nil`, `singleton`, `cons_cons`); stated by `tutorial/quicksort_solution.c` alone — `[AGENT 2026-10-30]`, batch 2 (a local recursion at first; the review's F4 named the counterpart, reached through iris-lean's dependency as `Forall2`'s is) |
+| `Permutation l1 l2`, `l1 ≡ₚ l2` | Lean core `List.Perm l1 l2`, `l1 ~ l2` | the same inductive |
+| `Transitive R` (Coq `RelationClasses`, a definitional class) | `abbrev Transitive R := ∀ x y z, R x y → R y z → R x z` (`RefinedC/Caesium/base.lean`) | local definition: the proposition the class unfolds to; no counterpart in core (`Trans` is the `calc` class, `Type`-valued) or iris-lean at the pin; stated by `examples/binary_search.c` alone — `[AGENT 2026-10-30]`, batch 2 |
+| `list_elem_of_lookup_2 : l !! i = Some x → x ∈ l` (stdpp `list.v`) | Lean core `List.mem_of_getElem?` | named by `tutorial/t00_intro.c`'s `rc::lemmas` |
+| `Forall P l` | `abbrev Forall P l := ∀ x ∈ l, P x` (core's bounded quantifier; decidable by `List.decidableBAll`) | the constructors `Forall_nil`/`Forall_cons` are `List.forall_mem_nil`/`List.forall_mem_cons.mpr` |
+| `Forall2 R l1 l2` | `abbrev Forall2 R l1 l2 := List.Forall₂ R l1 l2` (Batteries) | the same inductive; constructors `nil`/`cons` with the elements and tails implicit (`@cons a b l₁ l₂ h hs` names them) |
+| `omap f l`, `mjoin l`, `mapM f l` | `List.filterMap`, `List.flatten`, `List.mapM` (named `abbrev`s) | |
+| `sum_list l` | Lean core `List.sum` (the same `foldr (· + ·) 0`; `abbrev`) | |
+| `max_list l` | `def max_list l := List.foldr max 0 l` | local definition: core has `List.max?` (an `Option`), not stdpp's fold with `0` |
+| `replicate n x`, `seq start len`, `rev`, `take`, `drop`, `head`, `tail`, `zip`, `zip_with`, `NoDup`, `mapM` | `List.replicate`, `List.range'`, `List.reverse`, `List.take`, `List.drop`, `List.head?`, `List.tail`, `List.zip`, `List.zipWith`, `List.Nodup`, `List.mapM` (named `abbrev`s) | |
+| `seqZ m len` (stdpp `list_numbers.v`: `(λ i : nat, Z.of_nat i + m) <$> seq 0 (Z.to_nat len)`, `simpl never`) | `def seqZ m len := (seq 0 len.toNat).map (fun i => (i : Int) + m)` (`RefinedC/Caesium/base.lean`; `simpl_never RefinedC.Caesium.seqZ` in `RefinedC/Lithium/proof_state.lean`) | the same function over the dictionary's `seq`; stated by `linux/pkvm/spinlock.c`'s side file alone (`spinlock_def.v`'s `range k n := seqZ k (n - k)`), by none of the theories — `[AGENT 2026-10-30]`, the breadth survey's batch 3 |
+| `resize n y l` | Batteries' `List.takeD n l y` (`abbrev`) | the same function (the first `n` elements, padded with `y`) |
+| `reshape szs l` | `def reshape` (stdpp's recursion over `take`/`drop`) | local definition: core has no variable-size chunking |
+| `list_find P l` | `def list_find` (stdpp's recursion) | local definition: core's `List.findIdx?`/`findFinIdx?` return the index only; stdpp returns `(index, element)` |
+| `l.*1`, `l.*2` | `List.map Prod.fst l`, `List.map Prod.snd l` (notations) | |
+
+## Options (stdpp `option.v`)
+
+| Coq | Lean | Note |
+|---|---|---|
+| `is_Some mx` | `def is_Some x := ∃ y, x = some y` | stdpp's definition (core's `Option.isSome` is a `Bool`; the statements use the proposition) |
+| `is_Some_dec` | `instance is_Some_dec : Decidable (is_Some x)` | the instance stdpp declares, by cases on `x` |
+
+## `lithium/base.v` helpers (a recorded Lean-forced layering: the port does not import Lithium)
+
+| Coq | Lean | Note |
+|---|---|---|
+| `bool_to_Z b` | `def bool_to_Z` | |
+| `Z_lunot bits n` | `def Z_lunot` (`Z.modulo (Z.lnot n) (Z.pow 2 bits)`) | |
+| `is_power_of_two n` | `def is_power_of_two` | |
+| `Pos_factor2 p` (base.v:703) | `def Pos_factor2 : Pos → Nat` by recursion on the binary digits (`xO p ↦ Pos_factor2 p + 1 \| _ ↦ 0`) | upstream's recursion over iris-lean's `Pos` (restored 2026-10-21) |
+| `factor2' n` (`match N.of_nat n with N0 => None \| Npos p => Some (Pos_factor2 p)`) | `def factor2' : 0 ↦ none \| n + 1 ↦ some (Pos_factor2 (Pos.ofNat n))` | `N.of_nat (S n) = Npos (Pos.of_succ_nat n)`, and `Pos.ofNat` is `Pos.of_succ_nat` |
+| `factor2 n def`, `keep_factor2 n def` | `(factor2' n).getD def`, `((factor2' n).map (2 ^ ·)).getD def` | |

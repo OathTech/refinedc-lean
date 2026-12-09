@@ -1,0 +1,17 @@
+# An ordinary Lake package, as `lake new` makes one, with one requirement: RefinedC for Lean, here by path from the
+# surrounding checkout (a project elsewhere requires it by git: docs/SETUP.md, "Your own project").
+name = "ExampleProject"
+defaultTargets = ["ExampleProject"]
+
+[leanOptions]
+autoImplicit = false
+
+# The translator (`lake exe refinedc-frontend`); it brings the library `RefinedC` with it.
+[[require]]
+name = "RefinedCFrontend"
+path = "../../frontend"
+
+# The generated modules are under ExampleProject/. ExampleProject.lean imports the ones that build: one proof here is
+# expected to be stuck. A project whose proofs should all build says `globs = ["ExampleProject.*"]` instead.
+[[lean_lib]]
+name = "ExampleProject"

@@ -1,0 +1,17 @@
+# An ordinary Lake package with one requirement: RefinedC for Lean, by path from the surrounding checkout
+# (a package elsewhere writes its own path or a git URL: docs/SETUP.md, "Your own project").
+name = "tree-model"
+defaultTargets = ["proofs"]
+
+[leanOptions]
+autoImplicit = false
+
+# The translator (`lake exe refinedc-frontend`); it brings the library `RefinedC` with it.
+[[require]]
+name = "RefinedCFrontend"
+path = "../../frontend"
+
+# Every module under proofs/ is built: the generated modules and the hand-written ones beside them.
+[[lean_lib]]
+name = "proofs"
+globs = ["proofs.+"]

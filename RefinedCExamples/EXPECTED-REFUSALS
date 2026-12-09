@@ -1,0 +1,5 @@
+# Sources of the corpus the frontend is expected to refuse: the source relative to this directory, a text its refusal
+# must contain, and why the refusal is accepted. Tab-separated. Read by scripts/reports/corpus-drift.sh and, for the
+# sources that are also upstream's, by the comparisons scripts/upstream/check-frontend.sh, check-frontend-lean.sh
+# and check-caesium-map.sh. A listed source that is not refused with its text makes them red.
+examples/scheduler/src/fdsched.c	Not implemented: source sizeof without a translated layout	the folded array bound of include/fdsched/message.h; the twenty stored proofs still replay (docs/dev/SCHEDULER-CHARTER.md) [USER accepted the refusal]

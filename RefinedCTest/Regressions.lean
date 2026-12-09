@@ -1,0 +1,9 @@
+import RefinedCTest.Regressions.ExternTests
+import RefinedCTest.Regressions.UpstreamOrderTests
+import RefinedCTest.Regressions.FindDirectTests
+import RefinedCTest.Regressions.AutomationTests
+import RefinedCTest.Regressions.PlaceContextTests
+import RefinedCTest.Regressions.LeanSupportTests
+import RefinedCTest.Regressions.BoolArithTests
+import RefinedCTest.Regressions.CompatExtensionsOff
+import RefinedCTest.Regressions.DefaultExtensionsOn

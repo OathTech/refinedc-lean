@@ -1,0 +1,27 @@
+# name                      verdict           what the verdict means (the harness checks RefinedC's own frontend agrees where it is present)
+a01_invvars_ident           uncaught          both die on an uncaught exception (RefinedC: exit 125 with Cmdliner's report; the port: the same), nothing written
+a02_invvars_colon           refuse-annotation
+a03_invvars_comma           refuse-annotation
+a04_invvars_comma_blanks    refuse-annotation
+a05_invvars_at              refuse-annotation
+a06_invvars_brace_at        refuse-annotation
+a07_invvars_empty           uncaught
+a08_invvars_ident_blanks    refuse-annotation
+a09_invvars_plus            refuse-annotation
+a10_invvars_blanks          refuse-annotation
+a11_manual_proof_assert     uncaught
+a12_char_case               accept            identical since the plain-char fix (the port desugars under the Hafnium profile, NORMALISATION.md); was accept-differs until the comparison was rerun on 2026-11-26
+a13_char_array              accept
+a14_nested_assign           panic             both reject with Panic.panic (exit 1), nothing written
+a15_generic                 panic
+a16_bitfield                panic
+a17_loop_annot_ok           accept
+a18_ambiguous_chain         refuse-ambiguous  RefinedC writes (one derivation per span); the port refuses with a finding (exit 1) unless --lenient-locs
+a19_spec_ok                 accept
+a20_unknown_size_array      accept            an unknown-size global array with an initialiser (the pinned desugarer sizes it); identical output
+a21_wide_string_init        panic             both reject at the Cerberus frontend (a constraint violation); the port names the C standard's clause where RefinedC prints Pp_errors' table entry (TEXT differs, recorded)
+a22_ptr_compound_sub        accept-policy     the port writes under NORMALISATION.md D1; RefinedC's frontend dies on the construct (uncaught) — the recorded departure
+a23_null_return             accept-policy-differs  both write; generated_code.v differs by NORMALISATION.md D2's conversion alone (the port's cast against upstream's bare integer), the diff pinned line by line in a23_null_return.policy.diff; the spec identical
+a24_null_assign             accept-policy-differs
+a25_null_call_arg           accept-policy-differs
+a26_null_fnptr_arg          accept-policy-differs
