@@ -211,14 +211,14 @@ name = "RefinedCFrontend"
 path = "/path/to/refinedc-lean/frontend"
 ```
 
-or by git, once you have a URL the repository can be fetched from (Lake then keeps its own copy under
-`.lake/packages` and builds the library there, which takes a while):
+or by git (Lake then keeps its own copy under `.lake/packages` and builds the library there, which takes a
+while):
 
 ```toml
 [[require]]
 name = "RefinedCFrontend"
-git = "<URL of refinedc-lean>"
-rev = "<tag or full commit hash>"
+git = "https://github.com/OathTech/refinedc-lean"
+rev = "v0.0.1"
 subDir = "frontend"
 ```
 

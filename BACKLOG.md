@@ -33,11 +33,10 @@ Each item says what, why it matters, and what would make it the next thing to do
    package is to be presented as verified.
 
 4. **The libxml2 executable contract.** A contract a client can use, with the
-   library's functions proved against it, is being built on
-   `libxml2/executable-contract`, a long-running integration branch of the
-   development history (not published) that its own worker keeps rebased on `main`; it replaces the present `examples/libxml2` and
-   is not ready for the alpha; the earlier branch `wip/libxml2-return-accounting`
-   is kept as a possible source of proofs. Next when the owner says the branch is ready to land.
+   library's functions proved against it, is being built on an integration
+   branch that is not published and that its own worker keeps rebased on
+   `main`; it replaces the present `examples/libxml2` and is not ready to be
+   public. Next when the owner says a piece of it is ready to land.
 
 5. **Show what a built theorem assumed.** The translator lists assumed contracts
    per source, but a built theorem is not linked to the contracts its proof relied

@@ -31,6 +31,9 @@
 - Create a worktree with `scripts/new-worktree.sh <branch> [base-ref]`; see
   [docs/SETUP.md](docs/SETUP.md) for its independent setup and cleanup.
 - Landing changes on `main` requires explicit approval from the repository owner.
+  `main` is the public line: what lands there is published at the next
+  release. Work that is not ready to be public stays on branches that are not
+  published.
 - Publication also requires explicit approval of the destination and refs.
 
 ## Project direction
