@@ -11,7 +11,8 @@ struct node { int value; struct node *next; unsigned char *data; };
 struct node *clear(struct node *p) { return NULL; }
 ```
 
-`refinedc check` on this file (an empty `rc-project.toml` with `no_build = true` suffices).
+`refinedc check` on this file, in a project made by `refinedc init` (adding `no_build = true` to its
+`rc-project.toml` skips the Coq build, which is not needed to see the generated code).
 
 ## What the frontend emits
 
@@ -43,6 +44,7 @@ return type:
 ```ocaml
 (* ail_to_coq.ml:1086–1095 *)
 | AilSreturn(e)       ->
+    let blocks = snd (trans extra_attrs swstk ks stmts blocks) in
     let goal_ty =
       match ret_ty with
       | Some(OpInt(_)) -> ret_ty
