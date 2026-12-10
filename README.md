@@ -46,13 +46,74 @@ module; the ported automation tries to close the proof, and Lean's kernel
 checks it. For more involved data structures you supply a model and reusable
 lemmas in Lean.
 
-A checked theorem is about the *generated* program and specification, under
-their stated assumptions. The known cases of a dropped postcondition and of
-false results involving plain `char`, layout and name capture are fixed or
-refused.
+## What a checked theorem says
 
-**Refused, in both modes of the frontend.** No false result of this kind is
-known to remain open:
+A checked theorem is about the *generated* program and specification, under
+their stated assumptions. What is machine-checked is what `lake check` replays
+through Lean's kernel, accepting only the axioms `propext`, `Classical.choice`
+and `Quot.sound`; the frontend, the host C preprocessor and Cerberus decide
+which program a theorem is about, and they are not verified. The known cases
+of a dropped postcondition and of false results involving plain `char`, layout
+and name capture are fixed or refused, and more such cases may remain. The
+known limits are in
+[What is refused, and where the model differs from C](#what-is-refused-and-where-the-model-differs-from-c)
+and [Checks and current limits](#checks-and-current-limits).
+
+## Check your first function
+
+Everything is a Lake command; no script of this repository is needed. Install
+the [requirements](docs/SETUP.md#requirements): Lean through elan, a C compiler,
+and OCaml with Lem through opam (the C parser is an OCaml program). All of it
+can be installed before the first Lake command. Then,
+[with the opam switch current](docs/SETUP.md#requirements), try the upstream
+introductory example. It is an ordinary Lake
+package that requires this repository by path. From an empty machine to its
+proof took about 25 minutes on a 10-core laptop, and the package fetches its
+own 8.4 GiB of dependencies. It has run on Linux (x86-64) and on
+macOS (arm64): the guide's
+[Where it has run](docs/SETUP.md#where-it-has-run) says which steps.
+
+```sh
+# needs the opam switch current: docs/SETUP.md#requirements has the opam commands
+cd examples/project
+lake exe cache get                          # Mathlib's compiled cache
+lake exe refinedc-frontend src/example.c    # translate; the first run builds the translator
+lake build                                  # check the proofs
+```
+
+`add3` adds three unsigned integers. Its contract requires both intermediate
+sums to fit and promises the exact result. Its caller, `main`, checks two concrete
+calls. The translator prints one row per function: look for **two theorems**,
+`type_add3` and `type_main`. They are proved when `lake build` succeeds; a
+proof the automation cannot finish is a Lean error naming the function, the
+place in the C file and the goal. Compare the C with `generated_code.lean` and
+`generated_spec.lean` under `ExampleProject/src/example/`.
+[Annotated C source](examples/project/src/example.c) ·
+[How the C input is selected](docs/SETUP.md#which-c-program-is-checked)
+
+The translator proves nothing. What is proved is what Lake says: `lake build`
+builds the proof modules, and `lake check` replays the package through the
+kernel and accepts only the axioms `propext`, `Classical.choice` and
+`Quot.sound`. `lake check` sandboxes what it checks and can do that on Linux
+only; [the setup guide](docs/SETUP.md#what-lake-check-says) says what can be
+claimed on macOS and for a package that takes the library by path.
+
+To verify **your own C file**, follow the setup guide's walk-through, which starts
+from `lake new`.
+For a recursive data structure, the tree tutorial shows where the author puts
+constructor rules and how to tell when a side lemma is missing.
+[Your own project](docs/SETUP.md#your-own-project) ·
+[Tree model tutorial](examples/tree-model/README.md)
+
+## What is refused, and where the model differs from C
+
+This section is reference material for the claim above: what the frontend
+refuses, how it treats attributes, and where Caesium, the model a theorem is
+about, differs from C.
+
+**Refused, in both modes of the frontend.** No false result of the kinds
+named in [What a checked theorem says](#what-a-checked-theorem-says) is known
+to remain open:
 
 - A preprocessor condition on a name the preprocessor cannot evaluate. With
   the tool's headers the limits (`INT_MAX`, `UINT_MAX`, `CHAR_BIT`,
@@ -127,59 +188,6 @@ More such cases may remain. Inspect
 the preprocessed C, generated definitions, checked theorem names and callee
 contracts before relying on a result. Releases are pre-alpha.
 [Known counterexample and release punch list](docs/PUBLIC-ALPHA.md)
-
-**Status and support.** This is pre-alpha research software. Interfaces,
-annotations and generated output can change without notice. The dependency
-pins (the Lean toolchain, Iris, Mathlib, Cerberus) are exact: build with the
-committed pins, and expect other versions not to work. Report problems on the
-repository's issue tracker, with the C source, the command and its output.
-There is no support commitment.
-
-Commit hashes of this repository that the documents here cite (for example `2c24a081`) are of the development history before the first public commit, which is not published: they are kept as a record and cannot be looked up in the public repository. Hashes of other projects (RefinedC `2e89846b`, the pinned cerberus-lean `3d07098b`, Lem, Iris, Mathlib) are those projects' own and are public.
-
-## Check your first function
-
-Everything is a Lake command; no script of this repository is needed. Install
-the [requirements](docs/SETUP.md#requirements): Lean through elan, a C compiler,
-and OCaml with Lem through opam (the C parser is an OCaml program). All of it
-can be installed before the first Lake command. Then, with the opam switch
-current, try the upstream introductory example. It is an ordinary Lake
-package that requires this repository by path. From an empty machine to its
-proof took about 25 minutes on a 10-core laptop, and the package fetches its
-own 8.4 GiB of dependencies. It has run on Linux (x86-64) and on
-macOS (arm64): the guide's
-[Where it has run](docs/SETUP.md#where-it-has-run) says which steps.
-
-```sh
-cd examples/project
-lake exe cache get                          # Mathlib's compiled cache
-lake exe refinedc-frontend src/example.c    # translate; the first run builds the translator
-lake build                                  # check the proofs
-```
-
-`add3` adds three unsigned integers. Its contract requires both intermediate
-sums to fit and promises the exact result. Its caller, `main`, checks two concrete
-calls. The translator prints one row per function: look for **two theorems**,
-`type_add3` and `type_main`. They are proved when `lake build` succeeds; a
-proof the automation cannot finish is a Lean error naming the function, the
-place in the C file and the goal. Compare the C with `generated_code.lean` and
-`generated_spec.lean` under `ExampleProject/src/example/`.
-[Annotated C source](examples/project/src/example.c) ·
-[How the C input is selected](docs/SETUP.md#which-c-program-is-checked)
-
-The translator proves nothing. What is proved is what Lake says: `lake build`
-builds the proof modules, and `lake check` replays the package through the
-kernel and accepts only the axioms `propext`, `Classical.choice` and
-`Quot.sound`. `lake check` sandboxes what it checks and can do that on Linux
-only; [the setup guide](docs/SETUP.md#what-lake-check-says) says what can be
-claimed on macOS and for a package that takes the library by path.
-
-To verify **your own C file**, follow the setup guide's walk-through, which starts
-from `lake new`.
-For a recursive data structure, the tree tutorial shows where the author puts
-constructor rules and how to tell when a side lemma is missing.
-[Your own project](docs/SETUP.md#your-own-project) ·
-[Tree model tutorial](examples/tree-model/README.md)
 
 ## Checks and current limits
 
@@ -270,3 +278,14 @@ Each directory with something to add to has a README saying how.
   - `frontend/RefinedCFrontend/OCaml/`: `Format.lean` and `Hashtbl.lean` transcribe parts of OCaml's standard library and are under its terms, LGPL-2.1 with the OCaml linking exception. They belong to the frontend tool; the `RefinedC` library does not import them.
 
   A checked-in Lean module generated from such a source says so in the comment line after its "Generated from" line. `NOTICE.md` has the full table, including the dependencies (Mathlib, iris-lean and others: Apache-2.0, fetched, not copied), and `docs/licenses/` the licence texts.
+
+## Status and support
+
+This is pre-alpha research software. Interfaces,
+annotations and generated output can change without notice. The dependency
+pins (the Lean toolchain, Iris, Mathlib, Cerberus) are exact: build with the
+committed pins, and expect other versions not to work. Report problems on the
+repository's issue tracker, with the C source, the command and its output.
+There is no support commitment.
+
+Commit hashes of this repository that the documents here cite (for example `2c24a081`) are of the development history before the first public commit, which is not published: they are kept as a record and cannot be looked up in the public repository. Hashes of other projects (RefinedC `2e89846b`, the pinned cerberus-lean `3d07098b`, Lem, Iris, Mathlib) are those projects' own and are public.
