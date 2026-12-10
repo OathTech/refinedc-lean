@@ -65,8 +65,8 @@ through Lean's `solve_by_elim`.
 
 ## Checked scheduler bodies and call chains
 
-All twenty annotated scheduler bodies appear in the consumer theorem root,
-bringing the recorded count to 247 of the 296 intended upstream body theorems.
+All twenty annotated scheduler bodies appear in the consumer theorem root
+(`RefinedCExamples/PROOFS.tsv` lists them among upstream's 296 theorems).
 Main, since the layout fixes reviewed as `4572443`, refuses the folded sizes in the message buffer array bound,
 so the stored Lean proofs replay but the C source cannot regenerate them.
 [Current source status](../PUBLIC-ALPHA.md#2-match-the-program-presented-to-the-verifier)

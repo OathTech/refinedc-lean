@@ -329,8 +329,12 @@ and as one commit of their own: the charter and the other current documents
 state the decision in neutral words, the decision unchanged, and the two
 records, both under `history/`, each have one dated note.
 
+W50 was done on 2026-12-10: the current documents point to
+`RefinedCExamples/PROOFS.tsv` and quote no figure; the plan and the tactics
+record that had the others are under `history/`.
+
 Not done: W6 (not now [USER 2026-12-09]); W15, W21, W35, W44,
-W47–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
+W47–W49, W51–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 `BACKLOG.md` has one item for these.
 
 **Owner decisions**

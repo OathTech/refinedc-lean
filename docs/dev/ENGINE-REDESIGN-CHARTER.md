@@ -12,8 +12,8 @@ The current automation reproduces Coq so that upstream's proofs transfer
 function by function: Coq's typeclass search (`RefinedC.Search`), Coq's
 tactics (`RefinedC.Tactics`), Ltac's control flow and upstream's
 registration order (`RefinedC/Lithium/proof_state.lean`, `interpreter.lean`,
-`RefinedC/Typing/UpstreamOrder.lean`). That bought 247 of 296 theorems. Its
-limits are structural:
+`RefinedC/Typing/UpstreamOrder.lean`). That bought most of upstream's 296 theorems (the count is in
+`RefinedCExamples/PROOFS.tsv`). Its limits are structural:
 
 - Solver and search overrides are process-global references, so two libraries
   that each customise them cannot be used together.
