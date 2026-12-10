@@ -56,8 +56,8 @@ which program a theorem is about, and they are not verified. The known cases
 of a dropped postcondition and of false results involving plain `char`, layout
 and name capture are fixed or refused, and more such cases may remain. The
 known limits are in
-[What is refused, and where the model differs from C](#what-is-refused-and-where-the-model-differs-from-c)
-and [Checks and current limits](#checks-and-current-limits).
+[What is refused](#what-is-refused) and
+[Checks and current limits](#checks-and-current-limits).
 
 ## Check your first function
 
@@ -105,86 +105,18 @@ constructor rules and how to tell when a side lemma is missing.
 [Your own project](docs/SETUP.md#your-own-project) ·
 [Tree model tutorial](examples/tree-model/README.md)
 
-## What is refused, and where the model differs from C
+## What is refused
 
-This section is reference material for the claim above: what the frontend
-refuses, how it treats attributes, and where Caesium, the model a theorem is
-about, differs from C.
+The translator refuses C it would translate wrongly, in both modes, with a
+message naming the construct. The default mode also refuses the programs its
+analyses detect where the Caesium model is known to differ from C (evaluation
+order, block-scoped variables, `const`, `_Noreturn`); `--compat` translates
+those as upstream RefinedC does and prints upstream's warnings. The rules are
+in the setup guide:
+[What C is accepted](docs/SETUP.md#what-c-is-accepted) ·
+[Two modes](docs/SETUP.md#two-modes)
 
-**Refused, in both modes of the frontend.** No false result of the kinds
-named in [What a checked theorem says](#what-a-checked-theorem-says) is known
-to remain open:
-
-- A preprocessor condition on a name the preprocessor cannot evaluate. With
-  the tool's headers the limits (`INT_MAX`, `UINT_MAX`, `CHAR_BIT`,
-  `SIZE_MAX`) are identifiers, not macros, and would read as zero in `#if`;
-  a test of a macro by which a compiler describes its target (`__LP64__`,
-  `__CHAR_BIT__`, `__SIZEOF_LONG__`, `__BYTE_ORDER__`, `__CHAR_UNSIGNED__`)
-  would select the branch for no target. Both are refused; define the name
-  yourself (`-D NAME=VALUE`, or `define` in `rc-project.toml`) to decide the
-  condition. A macro by which a compiler names itself (`__GNUC__`) reads as 0.
-- A scalar compound literal (`&(int){3}`) and a `case` label after the
-  `default` label of its `switch`, which upstream's frontend at `2e89846b`
-  does not handle: the first is translated as its initialiser (the line is
-  marked `FIXME?` in upstream's source), and the second ends the frontend at
-  an internal assertion. Neither has been reported to RefinedC yet.
-
-An attribute in a namespace the tool does not read, such as a misspelt
-`[[rd::ensures(...)]]`, is ignored as C ignores it, with a warning that names
-it: the function is then checked against the weaker contract.
-
-GNU attributes reach the tool only in the `[[gnu::name]]` spelling, with no
-argument or with string arguments. `__attribute__((...))` and an attribute
-with any other argument (`mode(DI)`, `vector_size(16)`, `cleanup(f)`,
-`aligned(8)`, `format(printf, 1, 2)`, `nonnull(1)`) are refused by the C
-parser. The default mode refuses GNU and Clang attributes except a short list
-of diagnostics and optimisation hints (`unused`, `used`, `always_inline`,
-`noinline`, `cold`, `hot`, `format`, `format_arg`, `warn_unused_result`,
-`deprecated`, `fallthrough`, `visibility`); the refusal names the attribute.
-`packed` and `aligned` are refused in both modes; `--compat` ignores the
-others as upstream does. The warning is this port's: upstream prints none.
-
-**Where the Caesium model differs from C.** These are properties of the model,
-which upstream RefinedC has too. The frontend has two modes
-([setup](docs/SETUP.md#two-modes)). The default mode refuses the programs its
-analyses detect, so that a theorem is not about behaviour C does not give. The
-upstream-compatible mode (`--compat`) translates what it accepts as upstream
-RefinedC does, except two corrections that apply in both modes (a null
-pointer constant written as an integer is converted to the pointer type, and
-`p -= n` on a pointer is translated), and prints upstream's two analysis
-warnings; it refuses some
-inputs that upstream accepts and adds warnings of its own
-([setup](docs/SETUP.md#two-modes)). Upstream documents the first two
-differences below itself, and its warnings are about them (`refinedc check
---help`, under `--no-extra-analysis`).
-
-- **Evaluation order.** Operands and call arguments are evaluated left to
-  right; C leaves the order unspecified. The default mode refuses operands
-  that may interfere (one modifies an object another reads or modifies),
-  including some that do not: two calls to functions defined elsewhere are
-  refused. The upstream-compatible mode warns at binary operators only.
-- **Block-scoped variables.** A variable declared in a block lives until its
-  function returns. The default mode refuses a pointer to a nested block's
-  variable that is stored where it outlives the block, a jump into a
-  variable's scope past its declaration, a declaration without an
-  initialiser between a label and a backward `goto`, and a declaration
-  without an initialiser in a loop body when the loop's annotations carry the
-  variable's value into the next iteration (`rc::inv_vars` names it, or the
-  loop is annotated `rc::block` and is a `do` loop or is entered by a jump
-  into its body). It does not detect an address that leaves through a call or
-  inside a struct value. The upstream-compatible mode warns about the
-  escaping pointer only.
-- **`const`.** `const` is not modelled: a write to a `const` object through a
-  pointer that lost the qualifier is an ordinary write. The default mode
-  refuses a cast that removes `const` from the pointed-to type. It does not
-  detect a pointer laundered through an integer, a union or `memcpy`. The
-  upstream-compatible mode translates the cast without a warning.
-- **`_Noreturn`.** `_Noreturn` is not modelled: a `_Noreturn` function that
-  returns is undefined in C and returns here. The default mode refuses a
-  function defined with the keyword or with `[[noreturn]]`; the
-  upstream-compatible mode translates it.
-
-More such cases may remain. Inspect
+Inspect
 the preprocessed C, generated definitions, checked theorem names and callee
 contracts before relying on a result. Releases are pre-alpha.
 [Known counterexample and release punch list](docs/PUBLIC-ALPHA.md)

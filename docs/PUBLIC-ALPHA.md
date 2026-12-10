@@ -305,7 +305,7 @@ Still open:
   proved to return 8. The default mode refuses a cast that removes `const`
   from the pointed-to type; the corpus has none. **Open:** not detected are a
   qualifier at a deeper level of the type and a pointer laundered through an
-  integer, a union or `memcpy`; the README says so. The compat mode
+  integer, a union or `memcpy`; the setup guide says so. The compat mode
   translates the cast.
 - **Open, Decision. The compiler the tool stands for.** *Reported; the
   preprocessor behaviour was confirmed.* `-undef` leaves `__GNUC__` and the
@@ -317,8 +317,8 @@ Still open:
   contains. Feature tests survive `-undef` and answer for the host compiler:
   `__has_attribute(packed)`, `__has_builtin(...)` and `__has_include` select
   their true branches. No `-std` is passed, so `__STDC_VERSION__` is the host
-  compiler's. The README states the target and says that a macro by which a
-  compiler names itself reads as 0; it does not give the consequence for a
+  compiler's. The README states the target and the setup guide says that a
+  macro by which a compiler names itself reads as 0; neither gives the consequence for a
   guarded `packed`, and the tool prints nothing. Pin `-std`, and either
   define or refuse the identification macros.
 - **A difference between the model and C. Block-scope lifetime.** *Reported
@@ -347,7 +347,7 @@ Still open:
   loop) is not detected, as in upstream's analysis. Counting a
   pointer-returning call as returning any pointer argument was tried and
   refuses two corpus sources (`examples/btree.c`,
-  `examples/VerifyThis2021/challenge2.c`). The README says the call and the
+  `examples/VerifyThis2021/challenge2.c`). The setup guide says the call and the
   struct are not detected.
   [Rules and options](../frontend/NORMALISATION.md#model-differences-and-refusals-in-force)
 - **A difference between the model and C, refused in the default mode.
@@ -375,7 +375,7 @@ Still open:
   (`frontend/RefinedCFrontend/Pipeline.lean`, `harmlessGnuAttributes`; the
   table is in `frontend/NORMALISATION.md`; two lines of the refusal table and
   the feature cases `frontend.gnu_weak`, `frontend.gnu_noreturn`,
-  `frontend.gnu_unused`). The README names the rule. **Remainder:** the
+  `frontend.gnu_unused`). The setup guide names the rule. **Remainder:** the
   namespace is read as `gnu`, `__gnu__` or `clang` only (Clang's `__clang__`
   and `_Clang` get the unknown-namespace warning), and an attribute without a
   namespace other than `noreturn` on a definition is passed over.
@@ -579,10 +579,12 @@ Claims:
   rules in the trust check.
 - **Fixed. The README's limits.** The README states the target, that the
   frontend, the host preprocessor and Cerberus are trusted, and what adequacy
-  covers, and it names the refusals and the four differences between the
-  model and C with what the default mode does not detect. It says that
+  covers. It says that
   function adequacy ranges over the steps of a single thread and says nothing
-  about interleaving, and it gives the rule for GNU attributes.
+  about interleaving. The setup guide names the refusals and the four
+  differences between the model and C with what the default mode does not
+  detect, and gives the rule for GNU attributes; the README summarises them
+  and links there.
 - **Open. Library proof quality (D12).** Not for the alpha. Some library
   proofs are several times longer than their Coq originals
   (`find_place_ctx_correct`, `find_expr_fill_correct`, `wp_deref`), a few

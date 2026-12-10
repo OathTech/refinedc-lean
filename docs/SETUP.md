@@ -467,14 +467,22 @@ literals, a local array with an initialiser, a scalar compound literal
 `_Alignof`, a variable that shadows another (including a loop variable under
 an outer one), nested `offsetof`, bit-fields, `#pragma pack`, a `case` label
 after the `default` label of its `switch`, and a preprocessor condition on a
-name the preprocessor cannot evaluate (below). The default mode also refuses
+name the preprocessor cannot evaluate
+([Which C program is checked?](#which-c-program-is-checked)). These are
+refused in both modes. Upstream's frontend at `2e89846b` does not handle the
+scalar compound literal or the `case` label after `default`: the first is
+translated as its initialiser (the line is marked `FIXME?` in upstream's
+source), and the second ends the frontend at an internal assertion. Neither
+has been reported to RefinedC yet. The default mode also refuses
 what its analyses find where the model differs from C; the
 upstream-compatible mode refuses unary `+`, `-` and `~` on an operand
 narrower than `int` ([Two modes](#two-modes)). Some true contracts do not
 prove with the present automation, such as the value of `offsetof`, a struct
 copy across padding, anything about a `static` local, or a conversion of a
 negative value to an unsigned type. `~` or `-` applied to a `_Bool` proves
-in the default mode with the extension `BoolArith` (above). The [punch list](PUBLIC-ALPHA.md)
+in the default mode with the extension `BoolArith` (above). No false result
+involving a dropped postcondition, plain `char`, layout or name capture is
+known to remain open. The [punch list](PUBLIC-ALPHA.md)
 has the current lists, and the known cases where a false contract is accepted.
 [`tests/features/cases.tsv`](../tests/features/cases.tsv) records, for about
 300 single-feature programs, what this port and upstream RefinedC each do.
@@ -493,10 +501,16 @@ library root together; the Caesium model is the same in both modes.
 
 The upstream example corpus (`RefinedCExamples/`) is translated with `compat = true`.
 
-Caesium differs from C in four ways a proof does not see: expressions are
-evaluated left to right, a block's variable lives until its function returns,
-`const` is not modelled, and `_Noreturn` is not modelled. Upstream RefinedC translates such programs and
-warns about some of them.
+Caesium differs from C in four ways a proof does not see: operands and call
+arguments are evaluated left to right, where C leaves the order unspecified;
+a block's variable lives until its function returns; `const` is not modelled,
+so a write to a `const` object through a pointer that lost the qualifier is
+an ordinary write; and `_Noreturn` is not modelled, so a `_Noreturn` function
+that returns, which is undefined in C, returns here. These are properties of
+the model, which upstream RefinedC has too. Upstream RefinedC translates such
+programs and warns about some of them: it documents the first two differences
+itself, and its warnings are about them (`refinedc check --help`, under
+`--no-extra-analysis`).
 
 The **default mode** does not prove what is false for C where it can tell. It
 refuses, with the location:
@@ -518,10 +532,8 @@ refuses, with the location:
 These analyses are approximations in both directions. They refuse some
 programs whose result does not depend on the order (two calls to functions
 defined in another file). They do not see an address that leaves through a
-call or a struct value, or a `const` pointer laundered through an integer.
-`_Noreturn` is not modelled: a `_Noreturn` function that returns is undefined
-in C and returns here, so the default mode refuses a function defined with
-the keyword or with `[[noreturn]]`; a declaration is accepted. The
+call or a struct value, or a `const` pointer laundered through an integer, a
+union or `memcpy`. A declaration of a `_Noreturn` function is accepted. The
 default mode also translates the integer promotion of the operand of unary
 `+`, `-` and `~` (`~a` for an `unsigned char a` is the `int` `-1 - a`), which
 upstream omits. Its proofs run with the extensions of `RefinedC.LeanSupport`
@@ -531,7 +543,8 @@ The **upstream-compatible mode** is this port's Lean counterpart of upstream
 RefinedC's translation, rules and automation, without the extensions. The
 tactics and the proof search are reimplementations in Lean, and the mode
 refuses some inputs that upstream accepts (below). It translates
-all of the above as upstream does and prints the warnings of upstream's two
+all of the above as upstream does, the cast that removes `const` and the
+`_Noreturn` definition without a warning, and prints the warnings of upstream's two
 extra analyses, one line each on stderr, `[file:line:columns] Warning: …`:
 "the address of a block-scoped variable may be escaping", at an assignment,
 and "a function call potentially introduces non-determinism", at a binary
@@ -550,13 +563,21 @@ typing rules and the counterparts of upstream's tactics alone, unless a
 source names an extension.
 
 In both modes, an attribute in a namespace other than `rc`, `gnu` and `clang`
-is ignored, as C ignores it, with a warning: `[[rd::ensures(...)]]` is such an
-attribute, and the function is checked without it.
+is ignored, as C ignores it, with a warning that names it: a misspelt
+`[[rd::ensures(...)]]` is such an attribute, and the function is then checked
+against the weaker contract.
 
-A `gnu::` or `clang::` attribute outside the list of harmless ones in the
-[README](../README.md) is refused in the default mode, with a message naming
-it. The upstream-compatible mode ignores it, as upstream does, and prints a
-warning; `packed` and `aligned` are refused in both modes.
+GNU attributes reach the tool only in the `[[gnu::name]]` spelling, with no
+argument or with string arguments. `__attribute__((...))` and an attribute
+with any other argument (`mode(DI)`, `vector_size(16)`, `cleanup(f)`,
+`aligned(8)`, `format(printf, 1, 2)`, `nonnull(1)`) are refused by the C
+parser. The default mode refuses a `gnu::` or `clang::` attribute, with a
+message naming it, except a short list of diagnostics and optimisation hints
+(`unused`, `used`, `always_inline`, `noinline`, `cold`, `hot`, `format`,
+`format_arg`, `warn_unused_result`, `deprecated`, `fallthrough`,
+`visibility`). The upstream-compatible mode ignores the others, as upstream
+does, and prints a warning, which is this port's: upstream prints none.
+`packed` and `aligned` are refused in both modes.
 
 Both modes are proved over the same Caesium: it is upstream's, with the
 signed-remainder correction and with a result for the right shift of a
@@ -577,10 +598,10 @@ define: with `-D`, or per project with `define = ["NAME", "NAME=VALUE"]` under `
 `rc-project.toml`. A `#if` or `#elif` that evaluates a
 name which is not a macro is refused, because the name would read as 0: the
 tool's headers declare the limits of `<limits.h>` and `<stdint.h>`
-(`INT_MAX`, `CHAR_BIT`, `SIZE_MAX`) as placeholders the translation resolves,
+(`INT_MAX`, `UINT_MAX`, `CHAR_BIT`, `SIZE_MAX`) as placeholders the translation resolves,
 not as numbers, so `#if INT_MAX >= 2147483647` would take the branch no
 compiler takes. A test of a macro by which a compiler describes its target
-(`__LP64__`, `__SIZEOF_LONG__`, `__BYTE_ORDER__`, `__CHAR_UNSIGNED__`), with
+(`__LP64__`, `__CHAR_BIT__`, `__SIZEOF_LONG__`, `__BYTE_ORDER__`, `__CHAR_UNSIGNED__`), with
 `#if`, `#ifdef` or `defined`, is refused for the same reason. To proceed,
 decide the condition yourself: `-D NAME=VALUE` on the command line or
 `define = ["NAME=VALUE"]` under `[cpp]`, or use the limit as a C expression
