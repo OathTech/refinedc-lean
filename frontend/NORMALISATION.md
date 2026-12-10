@@ -330,7 +330,7 @@ below are refusals there. [AGENT 2026-11-28] Whether a finding of the default
 mode refuses or warns is one definition, `ExtraAnalysis.defaultModeRefuses`.
 The option is one half of a project's switch: the driver (`RefinedCFrontend/Driver.lean`) passes
 it for a project with `compat = true` and makes that project's generated
-specification modules import `RefinedC.Compat`, the port of upstream alone,
+specification modules import `RefinedC.Compat`, this port's counterparts of upstream's rules with no extension,
 where a default-mode project's import `RefinedC`, which adds the extensions.
 The frontend itself prints neither import line. Caesium is the same in both
 modes (`docs/SETUP.md`, "Two modes").

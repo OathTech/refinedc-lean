@@ -324,8 +324,13 @@ for). The text above and the tables below are as they were written.
   negated branch has no case of its own.
 - W56–W62.
 
-Not done: W5 and W6 (not now [USER 2026-12-09]); W15, W21, W35, W44,
-W46–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
+W5 and W46 were done on 2026-12-10, at an outside reader's recommendation
+and as one commit of their own: the charter and the other current documents
+state the decision in neutral words, the decision unchanged, and the two
+records, both under `history/`, each have one dated note.
+
+Not done: W6 (not now [USER 2026-12-09]); W15, W21, W35, W44,
+W47–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 `BACKLOG.md` has one item for these.
 
 **Owner decisions**

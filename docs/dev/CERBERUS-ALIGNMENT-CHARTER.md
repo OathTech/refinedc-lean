@@ -31,9 +31,10 @@ These two names are the charter's intent. Neither exists as a mode.
 
 What exists [USER 2026-11-28]: one project switch. `compat = true` in a
 project's `rc-project.toml` (or `--compat`) selects upstream's translation
-in the frontend and the library root `RefinedC.Compat`, the port of upstream
-alone; the default is this port's translation, which refuses what the model
-gets wrong, and the root `RefinedC`, which adds the extensions. There is one
+in the frontend and the library root `RefinedC.Compat`, this port's
+counterparts of upstream's rules with no extension; the default is this
+port's translation, which refuses the programs it detects where the model
+differs from C, and the root `RefinedC`, which adds the extensions. There is one
 Caesium in both modes: A1 and B1 are unconditional and are members of no
 mode. The configuration field for the arithmetic right shift
 [USER 2026-11-26] no longer exists: B1 adds behaviour where upstream is
@@ -110,5 +111,5 @@ of C; say so in its correspondence row.
 
 [USER 2026-11-28] The default mode aims at reasoning that is faithful to C; only the upstream-compatible mode is bound to upstream RefinedC's behaviour. Where the Caesium model differs from C (evaluation order fixed left to right, a block's variable living until the function returns, `const` and `_Noreturn` not modelled), the default mode refuses the programs its frontend analyses detect, and the intended remedy is a Cerberus-like treatment of those situations in the model, not more refusals. The first concrete instance of the two modes is the project switch `compat`, which selects the frontend's `--compat` translation and the library root `RefinedC.Compat` together. (The Caesium configuration field for the arithmetic right shift, first named here as a second instance, was removed the same day: Caesium is the same in both modes.)
 
-[USER 2026-11-28] Caesium is upstream's Caesium, perfected: obvious bug fixes and behaviour-adding extensions only, agreeing with upstream on everything upstream deliberately defines. A change that alters or removes such a behaviour is a new model, stated explicitly as one and related to Caesium by theorems; it is not a flag on Caesium.
+[USER 2026-11-28] Caesium is upstream's Caesium with two changed rules (A1, a side condition that upstream's own source marks as a TODO, and B1, which adds a defined behaviour): corrections that upstream's Caesium plainly intends and behaviour-adding extensions only, agreeing with upstream on everything upstream deliberately defines. A change that alters or removes such a behaviour is a new model, stated explicitly as one and related to Caesium by theorems; it is not a flag on Caesium. (Reworded on 2026-12-10; the decision is unchanged.)
 

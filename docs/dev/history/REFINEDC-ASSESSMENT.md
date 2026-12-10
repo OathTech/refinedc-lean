@@ -181,7 +181,10 @@ Choose new language support from real consumer code and publish a compact
 supported-C matrix: accepted syntax, semantic assumptions, verification support
 and known diagnostics. Preserve the documented [normalization policies](../../AilToCaesium/NORMALISATION.md)
 and [A1/B1 semantics](../../Caesium/CORRESPONDENCE.md); blind agreement with a donor
-bug is not progress.
+bug is not progress. [Note, 2026-12-10: "donor" is this record's word for
+upstream RefinedC. The cases meant are A1 and B1: A1 adds a side condition
+that upstream's own source marks as a TODO, and B1 adds a behaviour where
+upstream defines none.]
 
 ## User-facing improvements
 

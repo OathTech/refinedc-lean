@@ -546,7 +546,8 @@ Claims:
   `tests/features/cases.tsv`. Still stale: the summary table of
   `tests/features/COVERAGE.md` is the assessment of 2026-11-18 and says so.
 - **Fixed. One switch for the extensions.** [USER 2026-11-28] The library
-  has two roots: `RefinedC.Compat` is the port of upstream alone, and
+  has two roots: `RefinedC.Compat` holds this port's counterparts of upstream's
+  rules, with no extension, and
   `RefinedC` adds the extensions of `RefinedC.LeanSupport` (ground bounds,
   the list rewrite, pointer comparison, liveness of owned bytes, boolean arithmetic, the typing rule
   for a negative shift). A project in the default mode imports `RefinedC`,

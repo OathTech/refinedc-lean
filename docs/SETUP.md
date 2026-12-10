@@ -487,7 +487,7 @@ library root together; the Caesium model is the same in both modes.
 
 | | default | `--compat` |
 | --- | --- | --- |
-| Translation | refuses what the model gets wrong; translates the promotion of a unary operand | upstream RefinedC's except two corrections, with upstream's warnings |
+| Translation | refuses the programs it detects where the model differs from C; translates the promotion of a unary operand | upstream RefinedC's except two corrections, with upstream's warnings |
 | Generated modules import | `RefinedC`: the port and the extensions | `RefinedC.Compat`: the port alone |
 | Extensions | on | off; a source names one with `rc::import` |
 
