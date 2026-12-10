@@ -2,7 +2,7 @@
 
 The working practices of this repository, for people and for agents. `CLAUDE.md` is a link to this file.
 
-This is the standalone RefinedC port extracted from cerberus-caesium. Source provenance and the extraction scope are in docs/dev/EXTRACTION.md.
+This is a standalone port of RefinedC to Lean 4. Its source was extracted from an earlier repository that is not published; provenance and the extraction scope are in docs/dev/EXTRACTION.md.
 
 ## Upstream fidelity and examples
 
@@ -39,7 +39,7 @@ This is the standalone RefinedC port extracted from cerberus-caesium. Source pro
 - Landing changes on `main` requires explicit approval from the repository owner, and so does publication, of the
   destination and the refs, at the point of action.
 - No machine-global changes or external writes.
-- This repository defines the Caesium machine. `cerberus-caesium` is a downstream consumer. Build, test, document and release this project independently of that repository, including any frontend extensions shipped here. The C frontend uses the separate pinned `cerberus-lean` dependency.
+- This repository defines the Caesium machine. Other developments, published or not, are downstream consumers of it: build, test, document and release this project independently of any of them, including any frontend extensions shipped here. The C frontend uses the separate pinned `cerberus-lean` dependency.
 - Builds and Lean processes use the cap wrapper (capped when available). Check account-wide memory before starting a heavy job. Dependency sources and pins are read-only; build artifacts belong to this repository.
 - Review independently with unrestricted scope; disposition every finding. Keep current claims and instructions short. Scratch/build evidence is ephemeral under .tmp; retain conclusions and reproduction commands.
 
