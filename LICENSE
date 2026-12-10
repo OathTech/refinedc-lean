@@ -4,11 +4,6 @@ Copyright: RefinedC developers and contributors
 Copyright (c) 2026, Oath Technologies
 All rights reserved.
 
-This repository is a port of RefinedC, and most of it is derived from RefinedC,
-which is copyright the RefinedC developers and contributors and distributed
-under the same licence; see docs/licenses/RefinedC-BSD.txt. Material from other
-sources keeps its own licence and notices; see NOTICE.md.
-
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
 
