@@ -18,9 +18,10 @@ the reasoning behind the longer-term plan.
 ## Next delivery sequence
 
 1. **Make the alpha usable and sound on its stated inputs.** Done for the pre-alpha: the annotation and layout
-   corrections are integrated and the false plain-`char` theorem is closed (plain `char` is fixed). There is no
-   `--require` option: the translator lists, for each function, whether a theorem is stated. The rehearsal from a
-   fresh checkout has run, and source refusals are reported. What remains open is
+   corrections are integrated and the false plain-`char` theorem is closed (plain `char` is fixed). The earlier
+   `--require` option went with the checker script; the translator lists, for each function, whether a theorem is
+   stated. The rehearsal from a fresh checkout has run, source refusals are reported, and the comparisons with
+   upstream are qualified. What remains open is
    tracked in the [public alpha punch list](../PUBLIC-ALPHA.md).
 2. **Advance whole upstream proof families.** The tree and tree-set tutorials
    exercise recursive models, constructor views and reusable side proofs.
