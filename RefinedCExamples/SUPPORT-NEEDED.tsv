@@ -1,6 +1,6 @@
 # Functions measured to need an extension module (the corpus is a compat project, where a source names the
 # extensions it uses): the proof stops without the import and builds with it
-# (lake build --wfail of the package with the import removed, 2026-11-26; docs/dev/RELEASE-REMEDIATION.md, D4).
+# (lake build --wfail of the package with the import removed, 2026-11-26; docs/dev/history/RELEASE-REMEDIATION.md, D4).
 # Read by scripts/reports/proof-table.py. Fields: source, function, module.
 tutorial/t03_list.c	reverse	RefinedC.LeanSupport.List
 tutorial/t03_list.c	rev_append	RefinedC.LeanSupport.List
