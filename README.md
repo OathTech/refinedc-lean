@@ -125,7 +125,7 @@ differences below itself, and its warnings are about them (`refinedc check
 
 More such cases may remain. Inspect
 the preprocessed C, generated definitions, checked theorem names and callee
-contracts before relying on a result. `v0.0.1` is a pre-alpha release.
+contracts before relying on a result. Releases are pre-alpha.
 [Known counterexample and release punch list](docs/PUBLIC-ALPHA.md)
 
 **Status and support.** This is pre-alpha research software. Interfaces,
