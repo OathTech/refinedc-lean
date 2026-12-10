@@ -4,7 +4,7 @@
 | --- | --- |
 | [SETUP.md](SETUP.md) | How to build the library and the C frontend, check a first function in a project of your own, and inspect which C program was checked. |
 | [WRITING-LEAN.md](WRITING-LEAN.md) | How to write a type, a typing rule, a function, its specification and its proof by hand in Lean, around one checked file. |
-| [PUBLIC-ALPHA.md](PUBLIC-ALPHA.md) | What is open before the public alpha: known wrong results, limits and missing pieces. Read it before relying on a result. |
+| [PUBLIC-ALPHA.md](PUBLIC-ALPHA.md) | Known limits and open items: known wrong results, limits and missing pieces. Read it before relying on a result. |
 | [UPSTREAM-REPORTS.md](UPSTREAM-REPORTS.md) | The upstream RefinedC revision this port follows, and how to run the comparisons with it. |
 | [upstream-baseline.md](upstream-baseline.md) | Upstream RefinedC's own outcome on each of its example sources, with this port's outcome beside it as first measured. |
 | [PACKAGING-DESIGN.md](PACKAGING-DESIGN.md) | The design of the packaging: who uses the project, and why it is one Lake package that a project requires. |

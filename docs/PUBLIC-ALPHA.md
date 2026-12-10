@@ -1,21 +1,19 @@
 # Public research alpha punch list
 
-**The state on 2026-12-09.** A release is one tagged commit with a fresh
-history (section 4), and its claimed trust check is recorded in the tag's
-message, by tree hash: the tree that is checked is the tree that is released.
-`scripts/check.sh`, run in Lake's sandbox on Linux, prints
-`TRUST: GREEN (tree <hash>; …)`; `git rev-parse '<tag>^{tree}'` gives the hash
-to compare, and an untagged commit carries no claim. No release is tagged yet:
-running the check on the release tree and putting its verdict line in the
-tag's message is the first owner action below. The first-project rehearsal has run twice on macOS,
+**Releases and what is claimed.** A release is an annotated tag on `main`,
+and its claimed trust check is recorded in the tag's message, by tree hash:
+the tree that is checked is the tree that is released. `scripts/check.sh`,
+run in Lake's sandbox on Linux, prints `TRUST: GREEN (tree <hash>; …)`;
+`git rev-parse '<tag>^{tree}'` gives the hash to compare. What has been
+checked is what the message of the latest release tag states, for that tag's
+tree; an untagged commit, on `main` between releases included, carries no
+claim. The first release is `v0.0.1` (pre-alpha), tagged on 2026-12-09 on a
+fresh history (section 4). The first-project rehearsal has run twice on macOS,
 reaching goals 3 to 10 on 2026-12-03 and goals 1 and 2 on 2026-12-09 at the
-Cerberus revision now pinned; and the frontend gate
+Cerberus revision pinned in `v0.0.1` (`3d07098b`); and the frontend gate
 (`scripts/check-frontend.sh`) passed on Linux at that pin. No work item is
-listed as blocking, the reports run on 2026-12-09 are green, and what remains
-is the owner's: the claimed trust check of the release tree, and the release
-decision (the tree, the tag `v0.0.1`, the approval of the claims and the
-publication). The known limits and open items below are the
-conditions a pre-alpha user should read.
+listed as blocking, and the reports run on 2026-12-09 are green. The known
+limits and open items below are the conditions a pre-alpha user should read.
 
 Commit hashes of this repository that this document cites (for example `2c24a081`) are of the development history before the first public commit, which is not published: they are kept as a record and cannot be looked up in the public repository. Hashes of other projects (RefinedC `2e89846b`, the pinned cerberus-lean `3d07098b`, Lem, Iris, Mathlib) are those projects' own and are public.
 
@@ -45,8 +43,9 @@ again for this revision.
 
 **Owner actions.**
 
-1. **Open.** Run `scripts/check.sh` in its own sandbox on the release tree
-   and put the verdict line, `TRUST: GREEN (tree <hash>; …)`, in the tag's
+1. Done for `v0.0.1` on 2026-12-09, and to be done for each release:
+   `scripts/check.sh` is run in its own sandbox on the release tree and the
+   verdict line, `TRUST: GREEN (tree <hash>; …)`, is put in the tag's
    message. Nothing is recorded in the tree: a commit made after the check to
    record it would change the tree that was checked.
 2. Done on 2026-12-07: the pin is a Cerberus revision (`3d07098b`) that
@@ -64,12 +63,12 @@ again for this revision.
    ([record](dev/history/REHEARSAL-2026-12-09-MACOS.md)). The root
    `lake build`, `lake test` and kernel check were not run again there; on
    macOS they rest on the run of 2026-12-03 at `2c24a081`.
-4. Approve the claims; make the release; push. Publication is with a fresh
-   history: the release tree as one initial commit on `main`, the default
+4. Done on 2026-12-09: the first release is made on a fresh history: the
+   release tree as one initial commit on `main`, the default
    branch, with the annotated tag `v0.0.1` (pre-alpha), whose message carries
    the verdict line of item 1 (section 4). The development history and its
-   branches are not published. After
-   publication, a clone made without credentials confirms that the pinned
+   branches are not published. **Open:** once the repository is public, a
+   clone made without credentials confirms that the pinned
    dependency repositories are fetchable.
 
 **Work that blocks.**
@@ -102,7 +101,7 @@ again for this revision.
 - Section 4 (B3): on macOS the library is compiled again when the build
   moves between workspaces that take it by path; the cause is not
   established.
-- Section 5: `examples/libxml2` has no claimed `lake check` (its package takes
+- Section 5: no package under `examples/` has a claimed `lake check` (each takes
   the library by path); `lake check` cannot be sandboxed on macOS; the corpus has not been regenerated under clang; the
   frontend's build writes into the fetched Cerberus package; an `instance` without `li_instance` is ignored without a
   message; hints must run in both modes of a shared source; Mathlib's name
@@ -116,11 +115,11 @@ again for this revision.
    contracts are listed per run (section 1).
 2. Done: the per-proof table exists and the published figures are computed
    from it (section 2).
-3. Licence labels and notices are in place, and what becomes public is
-   decided, with the tag's name, `v0.0.1`; making the release remains (section 4).
+3. Done: licence labels and notices are in place, what becomes public is
+   decided, and the first release, `v0.0.1`, is tagged (2026-12-09; section 4).
 4. Done on macOS: the first-project rehearsal, the requirements written
    from what it recorded, and goals 1 and 2 again at the new Cerberus pin
-   (2026-12-09). Left: the approval of the release (section 4).
+   (2026-12-09).
 
 ## 1. Preserve what the author asked to verify
 
@@ -488,7 +487,7 @@ Claims:
   (`RefinedCExamples/linux/pkvm/spinlock/spinlock_proof.lean`), which the
   proof table now shows as well (18 of upstream's 257 built theorems carry a
   figure there). No library, tactic or test code raises the
-  limit. The README gives the count for upstream's theorems and `CLAUDE.md`
+  limit. The README gives the count for upstream's theorems and `AGENTS.md`
   lists the raises among the exceptions that stand. **Open:** 12 of the 38
   open proofs stop first on the heartbeat limit and 3 on the recursion limit
   (`scripts/reports/corpus-open-stops.tsv`), and no record says whether a
@@ -503,7 +502,7 @@ Claims:
   `rc::lemmas` items are the tactic's hints. A hint that changes no goal, or
   a branch of a hint that never runs, is a build warning (`029035bc`,
   `3571fb93`), and warnings fail the build. The options that remain are
-  listed, each with its reason, under "Exceptions that stand" in `CLAUDE.md`.
+  listed, each with its reason, under "Exceptions that stand" in `AGENTS.md`.
   **Open:** a source shared between a default-mode project and a `--compat`
   project needs hints that run in both, since a hint that runs in only one is
   a warning in the other ([writing Lean](WRITING-LEAN.md)).
@@ -687,10 +686,9 @@ Claims:
   cannot be looked up in the public repository.
   Documents and sources on `main` no longer cite the two branches of earlier
   libxml2 material, which are not published; each place says what the
-  material was and that it is not part of this repository. The owner's
-  remaining action: run the trust check on the release tree, make the
-  initial commit and the tag with the verdict line in its message, approve
-  the claims, push.
+  material was and that it is not part of this repository. The initial
+  commit and the tag `v0.0.1`, with the verdict line of the trust check in
+  its message, were made on 2026-12-09.
 - **Fixed, with a remainder. The first-project path, run from outside
   (B3).**
   [USER 2026-12-03] After a first attempt on a MacBook the path was redesigned
@@ -857,9 +855,10 @@ Claims:
   for the old codes finds none, which is a search and not a reading of every
   message. Still carrying process codes and references to things outside the
   tree: the rows of the `CORRESPONDENCE.md` ledgers and of
-  `frontend/LEAN-PRINTER.md` (scripts parse the ledgers).
+  `frontend/LEAN-PRINTER.md` (scripts parse the ledgers), and script and
+  lakefile header comments.
   The search for the old codes was not made again on 2026-12-09.
-  `CLAUDE.md`'s list of exceptions was compared with the tree on 2026-12-09
+  The list of exceptions (now in `AGENTS.md`) was compared with the tree on 2026-12-09
   at `e153947e` by searching the tracked Lean files for each option: 62
   `linter.iris.style.nameCheck` (61 in generated modules and the library's
   `type_of___builtin_ffsll`; Mathlib's check only as a line of the printer),
@@ -878,9 +877,9 @@ Claims:
   `e153947e` on 2026-12-09 with their verdict lines recorded in
   [UPSTREAM-REPORTS.md](UPSTREAM-REPORTS.md#the-run-of-2026-12-09): all
   green, the statement comparison after two rows of its record were brought
-  up to date (section 2). Left: the owner approves
-  the revision, destination and claims. Label the release as an independent
-  AI-generated port.
+  up to date (section 2). The release `v0.0.1` is labelled, in its tag's
+  message, as an independent AI-built port. **Open:** the clone without
+  credentials, once the repository is public (owner action 4).
   [Setup](SETUP.md) · [Tree tutorial](../examples/tree-model/README.md)
 
 ## 5. Make the checks guard the claims
