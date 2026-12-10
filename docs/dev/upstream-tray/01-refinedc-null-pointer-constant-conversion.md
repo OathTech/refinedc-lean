@@ -90,73 +90,20 @@ value to have the pointer's size; we did not run this.
 ## Suggested fix
 
 Give the pointer goal type at the four arms when the expression has integer type, so that the existing conversion
-emits the cast. Against `2e89846b`:
+emits the cast.
 
-```diff
---- a/frontend/ail_to_coq.ml
-+++ b/frontend/ail_to_coq.ml
-@@ -330,4 +330,15 @@
-   op_type_opt loc (c_type_of_type_cat tc)
- 
-+(* Goal type for an expression converted as if by assignment (return value,
-+   assigned value, argument). A pointer slot only gets one for an expression
-+   of integer type, i.e., a null pointer constant such as [0]. *)
-+let conv_goal_ty : Coq_ast.op_type option -> ail_expr
-+    -> Coq_ast.op_type option = fun slot_ty e ->
-+  match (slot_ty, op_type_tc_opt (loc_of e) (tc_of e)) with
-+  | (Some(OpInt(_)), _             ) -> slot_ty
-+  | (Some(OpBool)  , _             ) -> slot_ty
-+  | (Some(OpPtr(_)), Some(OpInt(_))) -> slot_ty
-+  | (_             , _             ) -> None
-+
- let rec align_of : c_type -> int = fun c_ty ->
-   let Ctype.(Ctype(annots, c_ty)) = c_ty in
-@@ -754,8 +765,6 @@
-         let fn i e =
-           let (_, ty, _) = List.nth args i in
--          match op_type_opt Cerb_location.unknown ty with
--          | Some(OpInt(_)) as goal_ty -> translate_expr false goal_ty e
--          | Some(OpBool)   as goal_ty -> translate_expr false goal_ty e
--          | _                         -> translate_expr false None e
-+          let slot_ty = op_type_opt Cerb_location.unknown ty in
-+          translate_expr false (conv_goal_ty slot_ty e) e
-         in
-         List.mapi fn es
-@@ -878,8 +887,6 @@
-         let fn i e =
-           let ty = List.nth arg_tys i in
--          match op_type_opt Cerb_location.unknown ty with
--          | Some(OpInt(_)) as goal_ty -> translate_expr false goal_ty e
--          | Some(OpBool)   as goal_ty -> translate_expr false goal_ty e
--          | _                         -> translate_expr false None e
-+          let slot_ty = op_type_opt Cerb_location.unknown ty in
-+          translate_expr false (conv_goal_ty slot_ty e) e
-         in
-         List.mapi fn es
-@@ -1086,11 +1093,5 @@
-       | AilSreturn(e)       ->
-           let blocks = snd (trans extra_attrs swstk ks stmts blocks) in
--          let goal_ty =
--            match ret_ty with
--            | Some(OpInt(_)) -> ret_ty
--            | Some(OpBool)   -> ret_ty
--            | _              -> None
--          in
--          let e = translate_expr false goal_ty e in
-+          let e = translate_expr false (conv_goal_ty ret_ty e) e in
-           (locate (Return(e)), blocks)
-       (* All the other constructors. *)
-@@ -1125,9 +1126,5 @@
-                 let ot = op_type_of_tc (loc_of e) (tc_of e) in
-                 let goal_ty =
--                  let ty_opt = op_type_tc_opt (loc_of e) (tc_of e) in
--                  match ty_opt with
--                  | Some(OpInt(_)) -> ty_opt
--                  | Some(OpBool)   -> ty_opt
--                  | _              -> None
-+                  conv_goal_ty (op_type_tc_opt (loc_of e) (tc_of e)) e2
-                 in
-                 let e2 = translate_expr false goal_ty e2 in
+The complete change, as a patch against `2e89846b` that applies with `git apply`, is in
+[01-refinedc-null-pointer-constant-conversion.patch](01-refinedc-null-pointer-constant-conversion.patch)
+(17 insertions, 20 deletions in `frontend/ail_to_coq.ml`). It adds one helper and uses it at the four arms:
+
+```ocaml
+let conv_goal_ty : Coq_ast.op_type option -> ail_expr
+    -> Coq_ast.op_type option = fun slot_ty e ->
+  match (slot_ty, op_type_tc_opt (loc_of e) (tc_of e)) with
+  | (Some(OpInt(_)), _             ) -> slot_ty
+  | (Some(OpBool)  , _             ) -> slot_ty
+  | (Some(OpPtr(_)), Some(OpInt(_))) -> slot_ty
+  | (_             , _             ) -> None
 ```
 
 With this patch the reproducer and the assignment and call variants above emit
