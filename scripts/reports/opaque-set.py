@@ -10,7 +10,7 @@ its own) and `RefinedC/Typing/Opacity.lean` (the rest of Caesium's, RefinedC.Iri
 typeclass_instances` each. An upstream definition missing from the map, or a map entry upstream no longer lists, is
 drift: reported and exit 1 (a re-pin shows here). Run: `python3 -I scripts/reports/opaque-set.py` (check) or `--write`
 (regenerate the modules and the registry `scripts/reports/opaque-set.registry.tsv`; without it both are checked against the
-probes). Needs the switch's coqc and the built theories (CLAUDE.md, Building); without them a red
+probes). Needs the switch's coqc and the built theories; without them a red
 message and exit 2. Scratch under .tmp/opaque-set/, ephemeral."""
 import os, re, subprocess, sys
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

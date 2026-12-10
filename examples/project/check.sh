@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A check of this example for the developers of the repository: translate every source, compare with the committed
-# modules, build, and see the one deliberate false contract fail. What a user types is in README.md; nothing here is
+# modules, build, and see the one expected stop. What a user types is in README.md; nothing here is
 # needed to use the example.
 #   examples/project/check.sh
 set -uo pipefail
@@ -16,7 +16,7 @@ if [[ -n "$(git status --porcelain -- ExampleProject)" ]]; then
   git status --short -- ExampleProject; echo "RED: the committed modules are not what the translator prints (above)"; red=1
 fi
 cap lake build || { echo "RED: a proof that should build does not (above)"; red=1; }
-# The deliberate false contract: the function compares pointers into an array it was given no ownership of.
+# The expected stop: the function compares pointers into an array whose ownership is missing from its contract.
 if cap lake build ExampleProject.src.array_compare_without_owner.generated_proof_without_owner > /dev/null 2>&1; then
   echo "RED: without_owner was not rejected"; red=1
 fi

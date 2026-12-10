@@ -10,7 +10,7 @@ import tempfile
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--frontend", action="store_true", help="also acquire the frontend's LemLib")
+    parser.add_argument("--frontend", action="store_true", help="also acquire the frontend's dependencies (cerberus-lean, LemLib)")
     parser.add_argument("--check", action="store_true", help="verify existing clones without acquiring")
     parser.add_argument("--source", action="append", default=[], metavar="NAME=URL_OR_PATH",
                         help="explicit acquisition source for a dependency in the selected manifests")

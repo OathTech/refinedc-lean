@@ -30,7 +30,7 @@ REFRESH=0; SOURCES=()
 LIBXML2="${LIBXML2:-$REPO/deps/libxml2}"   # the external libxml2 tree a recipe's `inc=$LIBXML2/…` line names
 for a in "$@"; do case "$a" in --refresh) REFRESH=1;; *) SOURCES+=("$a");; esac; done
 RCL="$REPO/frontend/.lake/build/bin/refinedc-frontend"
-CORPUS="$REPO/RefinedCExamples"          # the corpus: a RefinedC project (its rc-project.toml) and the Lake package of its generated modules
+CORPUS="$REPO/RefinedCExamples"          # the corpus: a RefinedC project (its rc-project.toml) and the library of its generated modules
 OUT="$REPO/.tmp/consumer-input"; mkdir -p "$OUT"
 [[ -x "$RCL" ]] || { echo "corpus-drift: missing $RCL (cd frontend && lake build)" >&2; exit 2; }
 [[ -f "$CORPUS/rc-project.toml" ]] || { echo "corpus-drift: missing $CORPUS/rc-project.toml (the corpus's project file)" >&2; exit 2; }

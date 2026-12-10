@@ -187,7 +187,7 @@ def read_record():
             rows[(section, m.group(1))] = m.group(3)
     return rows
 
-# The memory cap: `capped` when the box provides it (CLAUDE.md "Building"), the bare command elsewhere.
+# The memory cap: `capped` when the box provides it, the bare command elsewhere.
 CAP = ["capped"] if shutil.which("capped") else []
 
 FIRST = 3  # Check.lean: line 1 `import`, line 2 `set_option`, line 3 check 0

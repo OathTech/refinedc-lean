@@ -6,7 +6,7 @@
 #   2. cerberus-lean's test suite and upstream's 57 sources, with the counts per class in <records>/report.md.
 # Known differences are recorded in scripts/upstream/differential-filed.tsv; the tool says which classes are not there.
 # Cost: step 2 takes about an hour and about 56 GiB of free memory at the default six jobs (8G each). It needs the
-# pinned driver and its tests (.cerberus-ws), upstream's sources (deps/refinedc) and the built frontend. Records are
+# pinned driver and its tests (.lake/packages/CerberusLean), upstream's sources (deps/refinedc) and the built frontend. Records are
 # kept under $W3_RECORDS, else .tmp/w3-records, and reused while the binaries are the same; --fresh recomputes them.
 # Exit 1 when a witness is not as expected, a run cannot be classified (FAIL), records are incomplete, or a
 # disagreement class has no row in the filed table. A filed driver crash is printed as a finding and does not fail.

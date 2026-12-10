@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # THE SWEEP (a measurement, a speedbump, never a gate). Every printed proof module the consumer carries
 # (RefinedCExamples/**/generated_proof_*.lean) is run
-# as printed through the library (`lake env lean -DautoImplicit=false` in RefinedCExamples/, each process through
+# as printed through the library (`lake env lean -DautoImplicit=false` at the repository root, each process through
 # `capped` when the box provides it), its first stop harvested (the first error line, the `Location:` and the first
 # goal's head after it), and classified against scripts/reports/corpus-sweep-classes.tsv — one row per stop class pointing
 # at its obligation row (the ordered table: the first matching pattern wins). The figures are printed with their
