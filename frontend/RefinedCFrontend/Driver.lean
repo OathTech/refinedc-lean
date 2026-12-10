@@ -325,7 +325,10 @@ def preprocess (tool : Tool) (s : Settings) (cwd scratch : FilePath) (source : S
   IO.FS.writeFile poison s!"#pragma GCC poison {targetMacros}\n"
   let second ← cc cwd (recipe ++ #["-Wundef", "-Wno-error=undef"] ++ plain ++ #["-imacros", poison.toString,
     "-isystem", tool.libcInclude.toString] ++ includes ++ defines ++ #[source])
-  let findings := (second.stderr.splitOn "\n").filter fun line => line != "" && !ignoredDiagnostic line
+  let lines := (second.stderr.splitOn "\n").filter (· != "")
+  -- GCC's note on a poisoned macro is two lines; the first, the include line of the poison file, goes with the second
+  let noteHead := fun (line, next) => line.startsWith "In file included from " && next.endsWith "note: poisoned here"
+  let findings := ((lines.zip (lines.drop 1 ++ [""])).filter fun p => !noteHead p && !ignoredDiagnostic p.1).map (·.1)
   let undef := findings.any fun line => (line.splitOn "[-Wundef]").length > 1
   if second.exitCode == 0 && !undef then return some first.stdout
   for line in findings do IO.eprintln line

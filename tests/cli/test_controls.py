@@ -7,6 +7,7 @@ Needs a built checkout and the built frontend; `scripts/check-frontend.sh` runs 
 """
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -132,6 +133,9 @@ REFUSED = [
     ("jump into a scope past the declaration", (),
      FIVE + "{ int i = 0;\nagain: if (i == 1) goto in;\n  { int x = 5; i = 1; goto again; in: return x; } }\n"),
     ("loop-local named by rc::inv_vars", (), FIVE + LOOP),
+    ("loop-local of a do loop annotated rc::block", (), FIVE + re.sub(r"rc::inv_vars\(.*\)", "rc::block", LOOP)),
+    ("loop-local of an rc::block loop entered by a jump", (),
+     FIVE + "{ int i = 0; goto in;\n[[rc::block]]\nwhile (1) { in: ; int x; if (i == 0) x = 5; else return x; i = 1; }\n  return 5; }\n"),
     ("cast removing const", (),
      BOUNDS + '[[rc::returns("{8} @ int<i32>")]]\nint f(void) { const int n = 7; int *p = (int *)&n; *p = 8; return n; }\n'),
     # evaluation
