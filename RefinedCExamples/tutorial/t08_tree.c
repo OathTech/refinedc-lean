@@ -7,9 +7,9 @@
    is upstream's t08_tree_extra.v in Lean (the `rc::import` below; its NOT PORTED list names the two lemmas that have no
    Lean proof here, `tree_rel_tree_max` and `tree_rel_remove`, so `sremove`'s `rc::lemmas` names a lemma the tree lacks
    and stops at the name); the `rc::tactics` holes are the author's text in Lean's tactic syntax on the port's fronts
-   (`all:` is `liAllGoals`, `try` is `liTry`, `apply:`/`apply` are `liApply`, `by` adds `liAllGoals done`) — where a
-   step has no front in the port its upstream name stands: stdpp's `set_solver` (`sinit`), `etrans; [done|]; symmetry`
-   (`smember`), so those proof modules stop at the name; upstream's one item on `remove` is dropped, the port's
+   (`all:` is `liAllGoals`, `try` is `liTry`, `apply:`/`apply` are `liApply`, `by` adds `liAllGoals done`); stdpp's
+   `set_solver` (`sinit`) is the port's counterpart and closes; `etrans; [done|]; symmetry` (`smember`) has no front
+   in the port, so its upstream name stands and that proof module stops at the name; upstream's one item on `remove` is dropped, the port's
    proof having no goal left for it. The header talloc.h (its holes in Lean likewise) sits beside
    this file. The C and the annotation grammar are unchanged. */
 #include <stdbool.h>

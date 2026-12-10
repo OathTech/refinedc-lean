@@ -5,15 +5,15 @@
    `StronglySorted (· < ·)`, stdpp's singleton `{[k:=ty]}` as `<[k := ty]> ∅`, `(…)%nat`/`(…)%Z` dropped — the pure
    holes' arithmetic at upstream's carrier (L-zscope: `s ≤ n`, `i < s`, `s ≤ length l` are `Z.le`/`Z.lt` over `Z.of_nat`
    in the oracle, so `(s : Int) ≤ n`, `(i : Int) < s`, `(s : Int) ≤ l.length`; `n = length l`, the lengths' equations
-   and `(ORDER-1-n)%nat` at `Nat`); of the seventeen `rc::tactics` items, three are transcribed (`destruct (decide …)`
-   as `split_ifs`; the two `rewrite list_insert_id` items over the side file's lemma) and fourteen name the upstream
+   and `(ORDER-1-n)%nat` at `Nat`); of the seventeen `rc::tactics` items, five are transcribed (among them `destruct (decide …)`
+   as `by_cases` and the two `rewrite list_insert_id` items over the side file's lemma) and twelve name the upstream
    run's generated hypotheses (`H14`, `H7`, `x0`, `y0`) or ssreflect's combinators, which have no Lean counterpart, and
    are stand-ins (upstream's lemma applied, then `solve_goal`; or `solve_goal`), each marked FIXME (four upstream's own
-   FIXMEs, ten the copy's); the side files beside this copy are upstream's btree_extra.v and btree_learn.v in Lean (the
+   FIXMEs, eight the copy's); the side files beside this copy are upstream's btree_extra.v and btree_learn.v in Lean (the
    `rc::import`s), the header btree.h its Lean copy (its `rc::import btree_extra` repeated here: the leg scans the
    source's own import lines for the side files to copy, as the spinlock copy does for its header's). The holes'
    combinators and primitives are the port's fronts (`liApply`, `liRw`, `liUnfold`, `liTry`); the residual the host's
-   `split_ifs` (upstream's `destruct (decide …)`) and `cases y` (upstream's `destruct y`), primitives the port has no
+   `by_cases` (upstream's `destruct (decide …)`) and `cases y` (upstream's `destruct y`), primitives the port has no
    front for — not under any `try`, so a failure stops either way. The C and the annotation grammar are unchanged.
    */
 #include <refinedc.h>

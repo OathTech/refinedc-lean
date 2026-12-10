@@ -7,10 +7,10 @@
    of a Coq-term hole is the port's `@@`; the `rc::tactics` holes are the author's text in Lean's tactic syntax on the
    port's fronts (`all:` is `liAllGoals`, `try` is `liTry`, `by` adds `liAllGoals done` (left out on `init` and `node`, where it never runs), `lia` is `liLia`, `apply
    Z.le_neq` is `liApply Int.lt_iff_le_and_ne`, core's lemma of that statement, `(a || b)` is `liFirst | a | b`) — where
-   a step has no front in the port its upstream name stands: stdpp's `set_solver` and `set_unfold` (the counterparts'
-   parked `set_unfold` family, RefinedC/Tactics/STATUS.md), the ssreflect `move:`/`clear -` and the four stdpp
-   difference lemmas of `remove`'s second hole, so those proof modules stop at the name (`set_unfold_trigger` is the
-   port's front, failing closed on the parked counterpart when reached). The headers talloc.h (its holes in Lean
+   a step has no front in the port its upstream name stands: the ssreflect `move:`/`clear -` and the four stdpp
+   difference lemmas of `remove`'s second hole, so that proof module stops at the name. stdpp's `set_solver` and
+   `set_unfold` have counterparts (RefinedC/Tactics/STATUS.md); the other open proofs stop as
+   scripts/reports/corpus-open-stops.tsv records. The headers talloc.h (its holes in Lean
    likewise) sits beside this file. The C and the annotation grammar are unchanged.
    */
 #include <stdbool.h>

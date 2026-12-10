@@ -2,7 +2,7 @@
    example project: the lock the paper example uses. Its two side files sit beside it —
    spinlock_def.lean (upstream's spinlock_def.v: the `spinlock` type and its typing instances) and spinlock_proof.lean
    (upstream's spinlock_proof.v: the manual proof of sl_init, named by the `rc::manual_proof` below). The C and the annotation grammar are upstream's; the annotations' holes are
-   rewritten in Lean syntax by hand (README.md names the substitutions). */
+   rewritten in Lean syntax by hand (docs/SETUP.md, "Coming from RefinedC", names the substitutions). */
 #include <stdbool.h>
 #include <spinlock.h>
 

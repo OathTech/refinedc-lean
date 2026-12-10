@@ -3,7 +3,7 @@
 /* Copied from upstream's examples/include/spinlock.h (RefinedC 2e89846b, BSD: docs/licenses/RefinedC-BSD.txt) for the Lean port's
    example project: the specifications of the lock `src/spinlock.c` implements. Its `rc::context` names the
    typing package's `LockG` class, `own_state` is the typing package's `OwnState`. The C and the annotation grammar are upstream's; the annotations' holes are
-   rewritten in Lean syntax by hand (README.md names the substitutions). */
+   rewritten in Lean syntax by hand (docs/SETUP.md, "Coming from RefinedC", names the substitutions). */
 #include <stddef.h>
 #include <stdatomic.h>
 

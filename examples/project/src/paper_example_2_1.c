@@ -5,7 +5,7 @@
    out as `if … then … else`, its `byte_layout` coercion is a Lean `Coe Nat layout` instance. The `rc::import
    spinlock_def` below stands in the source as the corpus copy carries it; in the upstream the line is in
    `include/spinlock.h` — `refinedc-frontend` reads a header's line as well, so either placement imports the side file. The C and the annotation grammar are upstream's; the annotations' holes are
-   rewritten in Lean syntax by hand (README.md names the substitutions). */
+   rewritten in Lean syntax by hand (docs/SETUP.md, "Coming from RefinedC", names the substitutions). */
 // Example of Section 2.1.
 
 #include <stddef.h>
