@@ -11,7 +11,7 @@ translation below on the result, writing the modules into the user's package (`D
 The translation itself is `main.ml`'s `run` ("refinedc check") over a Cabs JSON and the preprocessed text, selected
 by `--cpp`. The driver calls it, and so do the comparisons with upstream (`scripts/upstream`):
 
-    refinedc-frontend --runtime DIR --root ROOT --source REL.c --cpp FILE.i --coq-root refinedc --out OUTDIR [--lean] [--compat [--no-extra-analysis]] [--heartbeats "f N reason"]… [--recdepth "f N reason"]… [--rc-include DIR] FILE.json
+    refinedc-frontend --runtime DIR --root ROOT --source REL.c --cpp FILE.i --coq-root refinedc --out OUTDIR [--side-root ROOT] [--labeled-locs FILE] [--lenient-locs] [--lean] [--compat [--no-extra-analysis]] [--budget-origin TEXT] [--heartbeats "f N reason"]… [--recdepth "f N reason"]… [--notice TEXT]… [--rc-include DIR] [--label-root DIR=LABEL]… [--side-dir DIR] [--coverage FILE] FILE.json
 
 `--compat` selects the upstream-compatible translation: it translates what it accepts as upstream does (evaluation
 order, block-scoped locals, a cast that removes `const`), except two corrections that apply in both modes (D1 and D2
@@ -57,8 +57,8 @@ passes the project file's `notice` lines whose path prefix holds the source, e.g
 other terms than the project. Comment lines only: no declaration changes.
 
 `--heartbeats "<f> <N> <reason>"` (the Lean back-end only; repeatable): the source's recipe names a heartbeat figure for
-the function `f` — its `recipe.env` line `heartbeats=<f> <N> <reason>`, read by `scripts/upstream/check-frontend-lean.sh`
-and `scripts/reports/corpus-drift.sh` — and the printer emits `set_option maxHeartbeats <N> in` immediately before
+the function `f` — its `recipe.env` line `heartbeats=<source>.c:<f> <N> <reason>`, read by
+`scripts/reports/corpus-drift.sh` — and the printer emits `set_option maxHeartbeats <N> in` immediately before
 `theorem type_<f>` with the reason as a one-line comment (`LeanPp.ppProof`, LEAN-PRINTER.md L-heartbeats). The one
 budget mechanism (a declaration-scoped raise with its reason where a
 legitimate proof needs it, no other budget machinery); the global default is never raised.
@@ -89,7 +89,8 @@ structure Args where
   noAnalysis : Bool := false
   /-- `--heartbeats "f N reason"`: the per-function figures of the source's recipe (the Lean back-end). -/
   heartbeats : List (String × Nat × String × String) := []
-  /-- Declaration-scoped maxRecDepth, with a reason, as for heartbeats. -/
+  /-- Declaration-scoped maxRecDepth, with a reason, as for heartbeats. Both budget flags emit declaration-local
+  options; neither changes C or Coq output. -/
   recdepth : List (String × Nat × String × String) := []
   /-- `--budget-origin TEXT`: where the figures that follow on the command line are recorded; printed in the comment
   beside each (`rc-project.toml`, `the command line`). The default is the corpus's. -/
@@ -161,9 +162,9 @@ partial def parseArgs : List String → Args → Except String Args
   | [j], a => pure { a with json := j }
   | x :: _, _ => .error s!"unexpected argument: {x}"
 
-/-- Both budget flags emit declaration-local options; neither changes C or Coq output. -/
+/-- The usage line of the translation alone (`translateMain`). -/
 def usage : String :=
-  "usage: refinedc-frontend --runtime DIR --root ROOT --source REL.c --cpp FILE.i [--coq-root refinedc] [--side-root original] --out OUTDIR [--labeled-locs FILE] [--lenient-locs] [--lean] [--compat [--no-extra-analysis]] [--heartbeats \"f N reason\"]... [--recdepth \"f N reason\"]... [--notice TEXT]... [--rc-include DIR] FILE.json"
+  "usage: refinedc-frontend --runtime DIR --root ROOT --source REL.c --cpp FILE.i [--coq-root refinedc] [--side-root original] --out OUTDIR [--labeled-locs FILE] [--lenient-locs] [--lean] [--compat [--no-extra-analysis]] [--budget-origin TEXT] [--heartbeats \"f N reason\"]... [--recdepth \"f N reason\"]... [--notice TEXT]... [--rc-include DIR] [--label-root DIR=LABEL]... [--side-dir DIR] [--coverage FILE] FILE.json"
 
 /-- Print `msg` to stderr and exit: 1 for `Panic.panic`/`panic_no_pos`, 125 for an uncaught OCaml exception
 (Cmdliner's `Cmd.Exit.internal_error`). -/

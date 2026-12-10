@@ -356,7 +356,7 @@ def ownSideFiles (cpp : String) (root module : String) : List String := Id.run d
       | _ => pure ()
   found
 
-/-- The row of a function in the listing: its status and what it means. `none` for a row that is not printed. -/
+/-- The row of a function in the listing: its status and what it means. -/
 def coverageRow (module fn body contract : String) : String × String :=
   match body, contract with
   | "translated", "theorem-stated" => ("theorem", s!"{module}.generated_proof_{fn}.type_{fn}")

@@ -269,7 +269,7 @@ def frontend (runtime : String) (jsonContent : String) (skipBodies : List String
   let coreImpl := loadCoreImpl implFile
   let coreEvalStuff : Fmap String sym × fun_map Unit × impl := (ailnames, stdFunMap, coreImpl)
   let supply : Nat := 0
-  -- The desugarer's configuration at the pin (cerberus-lean 03c8b4451, the merge-base bump onto upstream 334a1563b:
+  -- The desugarer's configuration (first at cerberus-lean 03c8b4451; the pin is in `frontend/lakefile.lean`; the merge-base bump onto upstream 334a1563b:
   -- `Cabs_to_ail.desugar` takes a `desug_config`): the defaults the pipeline RefinedC's `cerb_wrapper` runs through
   -- computes with no switch set (`mk_elab_config`: Normal_callconv, the PNVI/CHERI/CN/strict-arithmetic readers off,
   -- branching on an unspecified value elaborated as UB) — the port's frontend run is upstream RefinedC's, plumbing only.

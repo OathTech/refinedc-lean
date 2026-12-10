@@ -1046,7 +1046,7 @@ partial def translateExpr (lval : Bool) (goalTy : Option OpType) (e : AilExpr)
   | .AilEatomic e1 => r ← translate e1
   | .AilEgcc_statement _ _ => panic loc "Not implemented GCC statement expr."
   | .AilEinvalid _ _ => panic loc "Not implemented invalid expr."
-  -- GNU labels as values (upstream Cerberus c8c085d47, in the semantics pin 03c8b4451): a constructor RefinedC's
+  -- GNU labels as values (upstream Cerberus c8c085d47; first at cerberus-lean 03c8b4451, the pin is in `frontend/lakefile.lean`): a constructor RefinedC's
   -- Cerberus does not have, so `ail_to_coq.ml` has no arm; the port refuses it as it refuses the other unported nodes.
   | .AilElabel_addressGNU _ => notImpl loc "expr label_address (GNU labels as values)"
   modify fun st => { st with encl := savedEncl }
