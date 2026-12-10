@@ -67,9 +67,9 @@ again for this revision.
    release tree as one initial commit on `main`, the default
    branch, with the annotated tag `v0.0.1` (pre-alpha), whose message carries
    the verdict line of item 1 (section 4). The development history and its
-   branches are not published. **Open:** once the repository is public, a
-   clone made without credentials confirms that the pinned
-   dependency repositories are fetchable.
+   branches are not published. Done on 2026-12-10, by an outside reader's
+   run: on a machine without credentials the public repository cloned and
+   the pinned dependency repositories were fetched.
 
 **Work that blocks.**
 
@@ -675,7 +675,9 @@ Claims:
   revisions (`frontend/lake-manifest.json`). In the rehearsal of
   2026-12-09 Lake fetched the pinned `cerberus-lean` revision without
   credentials; this repository's own address still refused an anonymous
-  request then.
+  request then. The repository is public since 2026-12-10, and on that day
+  an outside reader's run cloned it and fetched the pinned dependencies on
+  a machine without credentials.
   [USER 2026-12-09, replacing the decision of 2026-12-02 for full history]
   Publication is with a fresh history: the release tree is one initial
   commit on `main`, the default branch, with the annotated tag `v0.0.1`
@@ -878,8 +880,8 @@ Claims:
   [UPSTREAM-REPORTS.md](UPSTREAM-REPORTS.md#the-run-of-2026-12-09): all
   green, the statement comparison after two rows of its record were brought
   up to date (section 2). The release `v0.0.1` is labelled, in its tag's
-  message, as an independent AI-built port. **Open:** the clone without
-  credentials, once the repository is public (owner action 4).
+  message, as an independent AI-built port. The clone without credentials
+  was made on 2026-12-10, by an outside reader's run (owner action 4).
   [Setup](SETUP.md) · [Tree tutorial](../examples/tree-model/README.md)
 
 ## 5. Make the checks guard the claims

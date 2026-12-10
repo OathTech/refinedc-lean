@@ -11,9 +11,10 @@ it links, as a user would. If reaching a goal needed something a user would
 not have (the internal notes under `docs/dev/`, the tool's source, a question
 to the authors), that is a finding: record it.
 
-Before publication the library cannot be fetched from its public address, so
-a project of your own requires the copy you were given by path, as the setup
-guide's section on your own project describes. Everything you run should be a
+The repository is public since 2026-12-10. The runs recorded so far were
+made before that, when the library could not be fetched from its public
+address, so a project of your own required the copy you were given by path, as
+the setup guide's section on your own project describes. Everything you run should be a
 Lake command; needing a script of the repository is a finding.
 
 ## Goals
@@ -45,7 +46,8 @@ Lake command; needing a script of the repository is a finding.
    says it should.
 10. **Run the kernel check on your own project.** Reached when Lake's check
     accepts the project and you can say what that covers and what it does
-    not. Before publication the form that runs is
+    not. With the library taken by path, as in the runs made before
+    publication, the form that runs is
     `lake check --inadvisably-no-sandbox`, which Lake itself calls not
     trustworthy: Lake sandboxes `lake check`, which it can do on Linux only
     (on macOS it stops and says so), and the sandbox hides a library taken
@@ -69,6 +71,10 @@ Records of past runs are in [history/](history/), one file per run, named
 `REHEARSAL-<date>-<system>.md`.
 
 ## After publication
+
+The repository is public since 2026-12-10. On that day an outside reader's
+run cloned it and fetched the pinned dependencies on a machine without
+credentials; the repetition below is not recorded as done.
 
 Repeat goals 1, 2 and 4 from a clone of the public repository made without
 credentials, with the project requiring the library from its public address;

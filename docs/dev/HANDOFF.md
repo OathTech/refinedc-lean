@@ -1,7 +1,8 @@
 # Downstream handoff
 
-This record identifies the original authenticated handoff. For a new installation
-use the [setup guide](../SETUP.md). The [alpha punch list](../PUBLIC-ALPHA.md) tracks
+This record identifies the original authenticated handoff, made while the
+repository was private; it is public since 2026-12-10. For a new installation
+use the [setup guide](../SETUP.md). The [alpha punch list](../PUBLIC-ALPHA.md) records
 the choice of a public destination and the anonymous installation rehearsal.
 
 The remote, then private, is `git@github.com:OathTech/refinedc-lean.git`. The published
