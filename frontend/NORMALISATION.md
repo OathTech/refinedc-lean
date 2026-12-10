@@ -211,7 +211,7 @@ pointer and fails its precondition (RefinedC's frontend dies with an uncaught `F
 arm verbatim, panicked in the same helper). The `Add` arm tests the left operand and is right. The port now tests the
 left operand in the `Sub` arm too (`AilToCoq.lean`, the `.Sub0` case): pointer `-=` integer has the pointer's type,
 pointer `-` pointer `ptrdiff_t`, as C17 6.5.16.2 and 6.5.6 give. Witness `tests/acceptance/a22_ptr_compound_sub.c`
-(from libxml2 2.9.14 `parserInternals.c:357`, found by the fragment census). Not yet reported to RefinedC; it is listed in `docs/dev/UPSTREAM-TRAY.md`.
+(from libxml2 2.9.14 `parserInternals.c:357`, found by the fragment census). Applies in both modes. Not yet reported to RefinedC; it is listed in `docs/dev/UPSTREAM-TRAY.md`.
 
 ### D2 — a null pointer constant spelled as an integer in a pointer slot, ratified 2026-10-27
 
@@ -226,9 +226,8 @@ result op-types differ) is never reached for a pointer slot, and the conversion 
 constant that converts to the null pointer. `return 0;` in a pointer-returning function therefore lowers to
 `Return (i2v 0 i32)`, `p = 0;` stores the integer, `f(0)` passes it: four bytes where a pointer is expected (the initialiser
 arm, `:1421`, and the conditional arm, `:575–576`, pass the full op-type and convert). On RefinedC's own side the gap
-fails closed (no typing rule puts `0 @ int i32` into a pointer type); for the link to the pinned driver it is a wrong
-program — Core returns the null pointer, Caesium an integer — found by the simulation worker (`w4-shared-heap-simulation`
-61a2f223) and reproduced with RefinedC's own built frontend.
+fails closed (no typing rule puts `0 @ int i32` into a pointer type). Found by the simulation worker
+(`w4-shared-heap-simulation` 61a2f223) and reproduced with RefinedC's own built frontend. Applies in both modes.
 
 The port (`AilToCoq.lean`, `nullConstGoal` at the four arms) supplies the slot's `OpPtr` goal when the expression's
 op-type is `OpInt _`, nothing else: `translateExpr`'s end conversion then emits `UnOp (CastOp PtrOp) (IntOp it) e` — the
@@ -249,7 +248,7 @@ pointer). The Lean back-end prints the cast as the corpus's explicit ones (`UnOp
 L-dollar). The 57-source comparison is unchanged (57 identical at this policy's commit: none of the 57 has an
 integer-typed expression at a pointer slot — the 19 literal-zero returns are all in `int` functions), the printed corpus
 under `RefinedCExamples/` unchanged by construction (the consumer's and the derivations' drift checks). Not yet
-reported to RefinedC: a filing draft exists, the tray's row and `docs/dev/upstream-tray/01-refinedc-null-pointer-constant-conversion.md`.
+reported to RefinedC: the draft is `docs/dev/upstream-tray/01-refinedc-null-pointer-constant-conversion.md`, checked 2026-12-10.
 
 ## Inputs refused to preserve the C program or contract
 
@@ -325,7 +324,8 @@ upstream's: evaluation order, block-scoped locals and `const` are translated
 as RefinedC translates them, RefinedC's two extra analyses (`frontend/warn.ml`)
 run as it has them and print warnings, `--no-extra-analysis` turns them off,
 and where RefinedC's frontend has a bug this port fixes the input is refused
-instead of translated differently. The default mode is not bound to upstream:
+instead of translated differently, except two corrections that apply in both
+modes: D1 and D2 above have no `compat` guard. The default mode is not bound to upstream:
 it does not prove what its analyses can tell is false for C, so the findings
 below are refusals there. [AGENT 2026-11-28] Whether a finding of the default
 mode refuses or warns is one definition, `ExtraAnalysis.defaultModeRefuses`.

@@ -13,10 +13,12 @@ by `--cpp`. The driver calls it, and so do the comparisons with upstream (`scrip
 
     refinedc-frontend --runtime DIR --root ROOT --source REL.c --cpp FILE.i --coq-root refinedc --out OUTDIR [--lean] [--compat [--no-extra-analysis]] [--heartbeats "f N reason"]… [--recdepth "f N reason"]… [--rc-include DIR] FILE.json
 
-`--compat` selects the upstream-compatible translation: where upstream's frontend has a bug this port fixes, refuse
-instead of translating differently (unary `+`, `-`, `~` on an operand narrower than `int`), translate what upstream
-translates (evaluation order, block-scoped locals, a cast that removes `const`), and run upstream's two extra
-analyses as `warn.ml` has them, as warnings; `--no-extra-analysis` turns those two off, as upstream's option does.
+`--compat` selects the upstream-compatible translation: it translates what it accepts as upstream does (evaluation
+order, block-scoped locals, a cast that removes `const`), except two corrections that apply in both modes (D1 and D2
+of NORMALISATION.md: `p -= n` on a pointer, and an integer null pointer constant in a pointer slot); where upstream's
+frontend has another bug this port fixes, it refuses instead of translating differently (unary `+`, `-`, `~` on an
+operand narrower than `int`); and it runs upstream's two extra analyses as `warn.ml` has them, as warnings;
+`--no-extra-analysis` turns those two off, as upstream's option does.
 Without `--compat` the default mode translates the fix and refuses what its stricter analyses find
 (`ExtraAnalysis`); `--no-extra-analysis` is then a usage error. The Coq back-end (no `--lean`) exists for comparison
 with upstream's output and is always in the upstream-compatible mode. The library root a project's modules import

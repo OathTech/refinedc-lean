@@ -484,7 +484,7 @@ library root together; the Caesium model is the same in both modes.
 
 | | default | `--compat` |
 | --- | --- | --- |
-| Translation | refuses what the model gets wrong; translates the promotion of a unary operand | upstream RefinedC's, with upstream's warnings |
+| Translation | refuses what the model gets wrong; translates the promotion of a unary operand | upstream RefinedC's except two corrections, with upstream's warnings |
 | Generated modules import | `RefinedC`: the port and the extensions | `RefinedC.Compat`: the port alone |
 | Extensions | on | off; a source names one with `rc::import` |
 
@@ -534,7 +534,11 @@ and "a function call potentially introduces non-determinism", at a binary
 operator whose operands may interfere. A warning does not stop the
 translation or change the exit status; the translator's last line counts them.
 `--no-extra-analysis` turns the two analyses off, as upstream's option does.
-Where upstream's frontend has a bug this port fixes, the mode refuses instead
+Two corrections apply in both modes: a null pointer constant written as an
+integer (`return 0;`, `p = 0;`, `f(0)` where a pointer is expected) is
+converted to the pointer type, where upstream emits the bare integer, and
+`p -= n` on a pointer is translated, where upstream's frontend dies. Where
+upstream's frontend has another bug this port fixes, the mode refuses instead
 of translating differently: unary `+`, `-` and `~` on an operand narrower
 than `int` are refused (cast the operand to `int`). Its generated
 specification modules import `RefinedC.Compat`, so its proofs use upstream's
@@ -610,7 +614,9 @@ RefinedC's. What differs:
 - **Two modes, one switch.** The default mode refuses programs where the
   model differs from C, translates the integer promotion of a unary
   operator's operand and has the Lean extensions on. `--compat` (or `compat = true` in
-  `rc-project.toml`) translates what it accepts as upstream does, with
+  `rc-project.toml`) translates what it accepts as upstream does, except two
+  corrections that apply in both modes (a null pointer constant written as an
+  integer is converted to the pointer type; `p -= n` on a pointer is translated), with
   the warnings of upstream's two analyses, accepts `--no-extra-analysis`, and proves with the
   port without its extensions ([Two modes](#two-modes)).
 - **Side files are in the generated directory, as upstream's are.**

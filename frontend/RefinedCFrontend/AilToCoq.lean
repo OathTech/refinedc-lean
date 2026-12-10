@@ -26,9 +26,9 @@ import RefinedCFrontend.OCaml.Hashtbl
 
 The translation of typed Ail to the Coq AST: the same functions and the same case analysis, and in the
 upstream-compatible mode (`--compat`) the same rejection sites with the same messages, apart from the inputs that
-`frontend/NORMALISATION.md` lists as refused. The default mode departs from upstream where that file says (D1, D2, the
-promotion of unary operands, the `const` refusals, the stricter analyses), and both modes reject cerberus-lean's `Byte`
-ctype (below). The OCaml's globals (`coq_locs`, `rc_locs`, `local_vars`, `used_globals`,
+`frontend/NORMALISATION.md` lists as refused. Two corrections apply in both modes (D1 and D2 of that file). The default
+mode departs further from upstream where that file says (the promotion of unary operands, the `const` refusals, the
+stricter analyses), and both modes reject cerberus-lean's `Byte` ctype (below). The OCaml's globals (`coq_locs`, `rc_locs`, `local_vars`, `used_globals`,
 `used_functions`, `hints`, the block/assert counters, `global_fun_decls`, `global_tag_defs`) are the state of the
 monad `M`; `panic`/`not_impl`/`forbidden` and `assert false` are its errors. Discarded RefinedC annotations are errors in both output modes.
 THE EVALUATION ORDER IS TRANSCRIBED: every `register_loc`/`noloc` consumes the next `loc_N` key of the printed
@@ -113,8 +113,8 @@ structure State where
   /-- line-map findings (a position with no or several preimages), reported by the caller -/
   findings : Array String := #[]
   /-- The upstream-compatible mode (`--compat`, and always with the Coq back-end): where RefinedC's frontend has a bug
-  this port fixes, refuse instead of translating differently, and run RefinedC's extra analyses as it has them
-  (warnings). Otherwise the default mode: the fix is translated and the stricter analyses refuse. -/
+  this port fixes, refuse instead of translating differently (except the corrections D1 and D2, which both modes
+  translate), and run RefinedC's extra analyses as it has them (warnings). Otherwise the default mode: the fix is translated and the stricter analyses refuse. -/
   compat : Bool := false
   /-- `--no-extra-analysis` (the upstream-compatible mode only): RefinedC's two analyses do not run. -/
   noAnalysis : Bool := false

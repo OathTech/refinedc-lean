@@ -88,7 +88,10 @@ which upstream RefinedC has too. The frontend has two modes
 ([setup](docs/SETUP.md#two-modes)). The default mode refuses the programs its
 analyses detect, so that a theorem is not about behaviour C does not give. The
 upstream-compatible mode (`--compat`) translates what it accepts as upstream
-RefinedC does and prints upstream's two analysis warnings; it refuses some
+RefinedC does, except two corrections that apply in both modes (a null
+pointer constant written as an integer is converted to the pointer type, and
+`p -= n` on a pointer is translated), and prints upstream's two analysis
+warnings; it refuses some
 inputs that upstream accepts and adds warnings of its own
 ([setup](docs/SETUP.md#two-modes)). Upstream documents the first two
 differences below itself, and its warnings are about them (`refinedc check
