@@ -1,14 +1,12 @@
 # Documentation
 
+Start with these three:
+
 | Document | What it tells you |
 | --- | --- |
 | [SETUP.md](SETUP.md) | How to build the library and the C frontend, check a first function in a project of your own, and inspect which C program was checked. |
 | [WRITING-LEAN.md](WRITING-LEAN.md) | How to write a type, a typing rule, a function, its specification and its proof by hand in Lean, around one checked file. |
 | [PUBLIC-ALPHA.md](PUBLIC-ALPHA.md) | Known limits and open items: known wrong results, limits and missing pieces. Read it before relying on a result. |
-| [UPSTREAM-REPORTS.md](UPSTREAM-REPORTS.md) | The upstream RefinedC revision this port follows, and how to run the comparisons with it. |
-| [upstream-baseline.md](upstream-baseline.md) | Upstream RefinedC's own outcome on each of its example sources, with this port's outcome beside it as first measured. |
-| [PACKAGING-DESIGN.md](PACKAGING-DESIGN.md) | A dated record (2026-11-25) of the packaging design: who uses the project, and why it is one Lake package that a project requires. The user flow it describes was replaced on 2026-12-03; the note at its top says so, and the current flow is in SETUP.md. |
-| [licenses/](licenses/) | The texts of the licences of third-party material. [NOTICE.md](../NOTICE.md) says which applies where. |
 
 Documentation that sits with what it describes:
 
@@ -25,5 +23,12 @@ Documentation that sits with what it describes:
 | How C is translated, and where the translation departs from upstream's frontend | [frontend/NORMALISATION.md](../frontend/NORMALISATION.md), [frontend/SYNTAX-MAP.md](../frontend/SYNTAX-MAP.md), [frontend/LEAN-PRINTER.md](../frontend/LEAN-PRINTER.md) |
 | The scripts | [scripts](../scripts/README.md) |
 
-Development records and plans (charters, review findings, investigations and
-history) are in [dev/](dev/README.md). They are not user documentation.
+Comparison with upstream RefinedC, and licences:
+
+| Document | What it tells you |
+| --- | --- |
+| [UPSTREAM-REPORTS.md](UPSTREAM-REPORTS.md) | The upstream RefinedC revision this port follows, and how to run the comparisons with it. |
+| [upstream-baseline.md](upstream-baseline.md) | Upstream RefinedC's own outcome on each of its example sources, with this port's outcome beside it as first measured. |
+| [licenses/](licenses/) | The texts of the licences of third-party material. [NOTICE.md](../NOTICE.md) says which applies where. |
+
+Developer material (plans, findings about upstream projects and development records) is in [dev/](dev/README.md).

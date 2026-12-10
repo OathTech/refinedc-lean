@@ -4,7 +4,7 @@ The suite compares small, shared C bodies and meaningful contracts, including
 features already demonstrated by upstream tutorials. A case is a particular
 source form, contract and proof route. A failed attempt does not establish that
 no proof or alternative encoding exists.
-The [upstream workflow review](../../docs/dev/FEATURE-SUITE-UPSTREAM-REVIEW.md) led to a further 33 minimal
+The [upstream workflow review](../../docs/dev/history/FEATURE-SUITE-UPSTREAM-REVIEW.md) led to a further 33 minimal
 cases covering ownership reconstruction, model-guided inference, custom macros
 and symbolic bitfields. These now include both successful routes and isolated
 failures. The suite still makes no claim of exhaustive coverage over all programs.
@@ -396,4 +396,4 @@ The runner and all author-written proof support contain no new axioms, admitted
 proofs, native proof shortcuts or resource-option increases.
 The repository trust gate had passed for the preceding `main` landing at
 `79cc084`. The feature-suite landing used the focused body-theorem audits above.
-The [review record](../../docs/dev/FEATURE-SUITE-REVIEW.md) holds independent review findings and their dispositions.
+The [review record](../../docs/dev/history/FEATURE-SUITE-REVIEW.md) holds independent review findings and their dispositions.

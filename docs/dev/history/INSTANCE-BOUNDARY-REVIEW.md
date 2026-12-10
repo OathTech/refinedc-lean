@@ -1,7 +1,7 @@
 # Instance-boundary implementation review
 
 This review records the earlier candidate and its dependency pin. The later
-[project-local interface](../MATHLIB-INTEGRATION.md#current-project-local-interface)
+[project-local interface](MATHLIB-INTEGRATION.md#current-project-local-interface)
 restores unmodified upstream Iris, superseding the publication prerequisite
 mentioned below. Its validation and review are recorded separately there.
 

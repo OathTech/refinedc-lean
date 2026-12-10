@@ -262,7 +262,7 @@ published.
 | `examples/` | A complete user project (`project/`, the place to start), tutorials and the libxml2 case study. |
 | `tests/` | The feature suite, the translator's controls and upstream RefinedC's output for the examples. |
 | `scripts/` | Developer scripts: the trust check (`check.sh`), the gate for frontend changes (`check-frontend.sh`) and the reports (`report.sh`). Nothing a user needs. |
-| `docs/` | Setup, the release punch list, the comparisons with upstream and the packaging design. Development records and plans are in `docs/dev/`. |
+| `docs/` | Setup, the release punch list and the comparisons with upstream. Development records and plans are in `docs/dev/`. |
 
 Each directory with something to add to has a README saying how.
 

@@ -1,6 +1,6 @@
 # Mathlib integration investigation
 
-The validated candidate is [landed on local main](history/LANDING-MULTISET.md).
+The validated candidate is [landed on local main](LANDING-MULTISET.md).
 
 The authorized multiset increment starts with Mathlib `v4.35.0`, resolved by
 Lake to `56a005855ea17e0b0958f73ec801ae140b0a1679`, alongside Iris
@@ -12,7 +12,7 @@ retain their existing commits. The dependency is declared in
 Lake updates. This report records the compatibility interface and historical integration checkpoints.
 See [MULTISET-RESULT](MULTISET-RESULT.md) for the current deliverable and validation status.
 The wrapper-opacity adapter investigated below is superseded by the explicit
-[Lean-instance/Lithium-rule boundary](INSTANCE-BOUNDARY.md).
+[Lean-instance/Lithium-rule boundary](../INSTANCE-BOUNDARY.md).
 
 ## Current project-local interface
 
@@ -80,7 +80,7 @@ import the adapter and use `#print axioms RefinedC.Caesium.LeanSupport.Forall2.i
 
 The full non-blocking corpus report was not repeated for this correction; its
 previous RED run and focused expected-diagnostic resolution remain recorded in
-[INSTANCE-BOUNDARY](INSTANCE-BOUNDARY.md). No remote acquisition, publication or
+[INSTANCE-BOUNDARY](../INSTANCE-BOUNDARY.md). No remote acquisition, publication or
 merge is claimed. The historical checkpoints below describe the earlier
 investigation, not an additional dependency or publication requirement.
 
@@ -310,7 +310,7 @@ opaque, corresponding to upstream RefinedC multiset operations already listed as
 it still failed in block `#1`. None of those additional entries is installed.
 
 One bounded phase diagnostic, using the recipe in
-[the earlier diagnostic report](history/SMALL-CONSUMER-OBSTRUCTIONS.md#validation-at-the-investigation-checkpoint-and-reproduction)
+[the earlier diagnostic report](SMALL-CONSUMER-OBSTRUCTIONS.md#validation-at-the-investigation-checkpoint-and-reproduction)
 on a scratch copy of this proof, reports 91 reasoning steps in block `#0` and
 1,122 in block `#1` before timeout. Approximate block `#1` heartbeats are 18,886
 for invariant maintenance, 152 for let introduction, 116,686 for dispatch/search

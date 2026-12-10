@@ -34,7 +34,7 @@ Each item is marked **Open**, **Fixed** or **Decision** (the owner's call).
 *Reproduced* means the behaviour was observed through the public tool.
 *Reported* means a review found it by reading code and nobody has run it.
 Identifiers such as B3 or D1 name the item of the
-[remediation plan](dev/RELEASE-REMEDIATION.md) that holds the detail, and the
+[remediation plan](dev/history/RELEASE-REMEDIATION.md) that holds the detail, and the
 [evidence record](dev/RELEASE-EVIDENCE.md) holds witnesses and reproductions.
 A figure with a date is the record of a run on that date and was not measured
 again for this revision.
@@ -159,7 +159,7 @@ again for this revision.
 
 False results found on 2026-11-27 by writing 108 small programs against the
 candidate, each reproduced with a minimal program, and where each stands under
-the owner's rules of 2026-11-28 (`dev/RELEASE-REMEDIATION.md`). The frontend
+the owner's rules of 2026-11-28 (`dev/history/RELEASE-REMEDIATION.md`). The frontend
 has two modes ([setup](SETUP.md#two-modes)): the default mode does not prove
 what its analyses can tell is false for C, and the upstream-compatible mode
 (`compat = true` in `rc-project.toml`, or `--compat`) translates what it
@@ -923,7 +923,7 @@ Claims:
   check is the user's own `lake check`. The bash checker
   (`scripts/refinedc-lean`, with `init`, `check`, `clean`, `cpp`) is deleted.
   The translator is light UX, not an adversarially robust tool.
-  ([packaging design](PACKAGING-DESIGN.md))
+  ([packaging design](dev/history/PACKAGING-DESIGN.md))
 - **Fixed, with a remainder. No script replays on Lake's behalf (A9).**
   `examples/libxml2/check.sh` is a pin check, one translator run and two negative
   controls, followed by `lake build` and `lake check`

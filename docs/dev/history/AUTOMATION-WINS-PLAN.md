@@ -2,7 +2,7 @@
 
 [USER 2026-11-25] Chartered: correct real errors in the current automation and
 add small features to it, from the ranked list of a read-only assessment made
-the same day. This is separate from the [engine redesign](ENGINE-REDESIGN-CHARTER.md).
+the same day. This is separate from the [engine redesign](../ENGINE-REDESIGN-CHARTER.md).
 
 The assessment built nothing. Every "would close N functions" below is a
 prediction from reading the sources and the 14 November sweep; step 1 measures
@@ -83,7 +83,7 @@ trace parity with Coq; native compilation of the engine.
 
 After each step: what was measured, the theorems gained by route, anything
 lost, and the commands that reproduce it. Update the figures in
-[PUBLIC-ALPHA.md](../PUBLIC-ALPHA.md), [upstream-baseline.md](../upstream-baseline.md)
+[PUBLIC-ALPHA.md](../../PUBLIC-ALPHA.md), [upstream-baseline.md](../../upstream-baseline.md)
 and `AGENTS.md` only from a measured result.
 
 ## Solver counterparts, measured 2026-11-26

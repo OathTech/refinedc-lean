@@ -11,7 +11,7 @@ the reasoning behind the longer-term plan.
 | Capability | Evidence and limits |
 | --- | --- |
 | Source proofs | A consumer can translate annotated C, supply Lean side modules, and build, replay and audit the generated proofs with Lake (`lake build`, `lake check`); the translator replays nothing. The external tree tutorial exercises all three stages on a recursive model. [Consumer setup](../SETUP.md#your-own-project) · [Tree tutorial](../../examples/tree-model/README.md) |
-| Automation | The public assembly combines RefinedC-style rules and ordered search with identified Lean support. The ordered allocator uses Mathlib multisets. Ground-bound normalization closed six arithmetic proofs at their existing budgets. [Consumer assembly](../../RefinedC/README.md) · [Allocator](MULTISET-RESULT.md) · [Arithmetic results](history/GROUND-BOUNDS.md) |
+| Automation | The public assembly combines RefinedC-style rules and ordered search with identified Lean support. The ordered allocator uses Mathlib multisets. Ground-bound normalization closed six arithmetic proofs at their existing budgets. [Consumer assembly](../../RefinedC/README.md) · [Allocator](history/MULTISET-RESULT.md) · [Arithmetic results](history/GROUND-BOUNDS.md) |
 | Upstream examples | At `15f27db` the accepted roots had counterparts for 247 of 296 upstream function-body theorems, including all twenty scheduler bodies. Since the layout fixes reviewed as `4572443` those stored proofs replay, but the C frontend refuses the scheduler’s folded sizes. [Scheduler proofs and source status](SCHEDULER-CHARTER.md#checked-scheduler-bodies-and-call-chains) |
 | What still stops | The paired feature suite records which source constructs and proof routes succeed on either prover. The historical corpus sweep classifies missing bodies and distinguishes a failed proof from a missing specification or source. [Feature assessment](../../tests/features/COVERAGE.md) · [Dated corpus refresh](history/CORPUS-REFRESH.md) |
 
@@ -41,7 +41,7 @@ the reasoning behind the longer-term plan.
    features need separate selection, correspondence obligations and evidence.
    Driver certification belongs downstream. The libxml2 workload can expose
    missing general features, and its verification claims have their own
-   denominator. [Working practices](../../AGENTS.md) · [Dependency handoff](HANDOFF.md)
+   denominator. [Working practices](../../AGENTS.md) · [Dependency handoff](history/HANDOFF.md)
 
 ## Possible extensions raised by the libxml2 client
 

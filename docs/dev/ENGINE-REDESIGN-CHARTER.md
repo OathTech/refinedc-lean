@@ -4,7 +4,7 @@
 follow RefinedC's implementation. It is to be idiomatic Lean, support the
 cases RefinedC supports, and be principled and extensible. It runs on its own
 integration branch and worktree, beside the
-[small corrections](AUTOMATION-WINS-PLAN.md) to the current engine.
+[small corrections](history/AUTOMATION-WINS-PLAN.md) to the current engine.
 
 ## Why
 
@@ -100,7 +100,7 @@ backtracking throughout, or if the stepper needs a rule statement changed.
 
 A per-root table of time, heartbeats and term size, and a committed record of
 each open proof's first stop. Both come from steps 1 and 2 of the
-[small corrections plan](AUTOMATION-WINS-PLAN.md).
+[small corrections plan](history/AUTOMATION-WINS-PLAN.md).
 
 ## Open for the owner
 

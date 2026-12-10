@@ -3,7 +3,7 @@
 This records the finding on the original candidate. The subsequent
 [instance boundary](../INSTANCE-BOUNDARY.md) implements its authorized correction;
 that document carries the current validation and review status.
-The later [project-local Iris interface](../MATHLIB-INTEGRATION.md#current-project-local-interface)
+The later [project-local Iris interface](MATHLIB-INTEGRATION.md#current-project-local-interface)
 also supersedes this candidate's dependency-publication prerequisite.
 
 Reviewed candidate `2186d9b` against main `ad78247`, using an independent

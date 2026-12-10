@@ -15,7 +15,7 @@ in 949 seconds: required builds, enforcing axiom audits and fresh kernel replay.
 `86e60e5` adds only the validation record. The instance-boundary and local Iris
 interface reviews have no outstanding findings. Their scope and evidence are
 in [INSTANCE-BOUNDARY](../INSTANCE-BOUNDARY.md) and
-[MATHLIB-INTEGRATION](../MATHLIB-INTEGRATION.md#validation-and-independent-review).
+[MATHLIB-INTEGRATION](MATHLIB-INTEGRATION.md#validation-and-independent-review).
 
 The earlier non-blocking corpus report returned RED on a changed timeout
 diagnostic. Its expectation-only correction passed the focused comparison and

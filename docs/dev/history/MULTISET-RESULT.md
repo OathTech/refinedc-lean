@@ -7,10 +7,10 @@ chunks. This closes one upstream theorem; it does not prove a general allocator
 or implement Rocq's `multiset_solver` algorithm.
 
 **Landed on local `main` after owner approval of `86e60e5`.** The
-[landing record](history/LANDING-MULTISET.md) summarizes the result and validation. The
-[composition review](history/MULTISET-COMPOSITION-REVIEW.md) found that importing this
+[landing record](LANDING-MULTISET.md) summarizes the result and validation. The
+[composition review](MULTISET-COMPOSITION-REVIEW.md) found that importing this
 model broke ordinary nested-collection search. The owner-authorized
-[instance boundary](INSTANCE-BOUNDARY.md) replaces wrapper exceptions with
+[instance boundary](../INSTANCE-BOUNDARY.md) replaces wrapper exceptions with
 explicit rule registration and native matching for ordinary Lean instances.
 Its regressions, full trust gate and independent implementation review pass.
 The candidate now restores unmodified upstream Iris and supplies a
@@ -32,7 +32,7 @@ Lithium clients do not import this model implicitly. `LeanSupport.MathlibImports
 exports the mathematical API without Lithium registrations. The
 [integration report](MATHLIB-INTEGRATION.md) records the earlier wrapper-opacity
 adapter and superseded Iris patch; the project-local interface replaces the
-dependency patch, and the [instance boundary](INSTANCE-BOUNDARY.md) replaces
+dependency patch, and the [instance boundary](../INSTANCE-BOUNDARY.md) replaces
 the opacity adapter. The boundary
 changes candidate admission, matching and cross-boundary ordering while retaining
 the search loop, typing rules, counterparts and semantic policies.
@@ -77,7 +77,7 @@ changes to the engine that executes the typing rules.
 
 ## Validation and reproduction
 
-After [ordinary setup](../SETUP.md), run from the repository root:
+After [ordinary setup](../../SETUP.md), run from the repository root:
 
 ```bash
 scripts/reports/corpus-drift.sh --refresh examples/paper_example_2_2.c
@@ -160,7 +160,7 @@ The author completed `scripts/check.sh` at code candidate `2084a7e` (tree
 package builds, enforcing axiom censuses and fresh kernel replays passed. The
 allocator headline theorem uses only the standard trio. The 821 distinct pinned
 frontend warning lines were replayed three times (2,463 emitted lines), confined
-to generated frontend Lean and LemLib; see [UPSTREAM-FINDINGS](history/UPSTREAM-FINDINGS.md).
+to generated frontend Lean and LemLib; see [UPSTREAM-FINDINGS](UPSTREAM-FINDINGS.md).
 No new project warning remains. Earlier stopped validation runs are not passes.
 
 The final focused corpus report is **GREEN**. The complete `scripts/report.sh`
@@ -188,8 +188,8 @@ prerequisite is superseded by the project-local correction.
 
 ## Landing boundary and next work
 
-The [composition regression](history/MULTISET-COMPOSITION-REVIEW.md) is corrected by
-the reviewed [instance boundary](INSTANCE-BOUNDARY.md). The candidate restores
+The [composition regression](MULTISET-COMPOSITION-REVIEW.md) is corrected by
+the reviewed [instance boundary](../INSTANCE-BOUNDARY.md). The candidate restores
 upstream Iris `8293092f` using the independently reviewed project-local interface
 described in the [integration report](MATHLIB-INTEGRATION.md). Candidate `afe5765`
 passes the complete trust gate. It does not require publishing an
@@ -197,7 +197,7 @@ Iris patch. The owner-approved candidate is on local `main`; publication still
 requires separate owner signoff.
 
 After this milestone, the roadmap's next capability candidate is the
-[scheduler](SCHEDULER-CHARTER.md): explicit model parameters and representative
+[scheduler](../SCHEDULER-CHARTER.md): explicit model parameters and representative
 complete proofs, before expanding to its twenty obligations. That charter still
 requires owner approval. This allocator result supplies reusable mathematics and
 evidence that the existing reasoning architecture handles the example; it does

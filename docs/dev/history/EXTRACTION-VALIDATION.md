@@ -110,7 +110,7 @@ differentials and frozen automation diagnostics were not selected.
   timed nonresults and inherited whitespace findings remain open; see
   REMEDIATION.md. It is excluded from the default gate.
 - At extraction, the downstream dependency cutover was a separate task. It
-  subsequently landed. See the [downstream handoff](../HANDOFF.md).
+  subsequently landed. See the [downstream handoff](HANDOFF.md).
   This handoff did not modify the parent, merge the remediation branch or publish
   any additional commits.
 

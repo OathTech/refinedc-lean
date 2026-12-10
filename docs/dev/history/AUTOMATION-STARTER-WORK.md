@@ -17,7 +17,7 @@ S0's consumer CLI fixes are landed. S2 separates ground arithmetic, membership,
 pointer reification, model equations and kernel checking. S3 checks three
 external tree functions using ordinary instances and explicit side lemmas.
 Do not repeat them as prerequisites:
-[bug pass](STARTER-BUG-PASS.md), [frontier](../AUTOMATION-FRONTIER.md),
+[bug pass](STARTER-BUG-PASS.md), [frontier](AUTOMATION-FRONTIER.md),
 [external model](../../../examples/tree-model/README.md).
 
 Two unchanged whole-module probes in the architecture cycle informed the risk

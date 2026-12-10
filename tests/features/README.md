@@ -8,7 +8,7 @@ not identify which feature is responsible.
 
 Start with the [measured coverage assessment](COVERAGE.md), then use
 [cases.tsv](cases.tsv) to find the precise source, contract and paired outcome.
-The [upstream review](../../docs/dev/FEATURE-SUITE-UPSTREAM-REVIEW.md) motivated the ownership, model and
+The [upstream review](../../docs/dev/history/FEATURE-SUITE-UPSTREAM-REVIEW.md) motivated the ownership, model and
 extension examples in `src/workflows`. The assessment distinguishes their
 successful routes, omission comparisons and remaining failures.
 

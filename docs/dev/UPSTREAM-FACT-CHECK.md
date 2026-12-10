@@ -219,7 +219,7 @@ decision, and are left for a follow-up.
   - `AilToCoq.lean:36,178` name an older cerberus-lean pin;
   - the usage text says "RefinedC's two extra analyses" for upstream's.
 - **Wording of records.**
-  - `docs/dev/RELEASE-REMEDIATION.md:244–245` ("upstream's Caesium,
+  - `docs/dev/history/RELEASE-REMEDIATION.md:244–245` ("upstream's Caesium,
     perfected", "what Caesium gets wrong") and
     `docs/dev/history/REFINEDC-ASSESSMENT.md:183` ("a donor bug") read badly to
     an upstream author. They record decisions and are not reworded here.
@@ -336,7 +336,7 @@ W46–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 | W2 | Add upstream's copyright line to the root licence | `LICENSE:3` |
 | W3 | Package metadata: `description`, `homepage`, `license` saying "independent Lean 4 port of RefinedC" | `lakefile.toml`, `frontend/lakefile.lean` |
 | W4 | Confirm or revert the relabelling of upstream's generated Coq (GPL-2.0-only, Apache-2.0) made on this branch | `NOTICE.md`, `tests/upstream-reference/README.md` |
-| W5 | Whether the wording of two decision records is revised: "upstream's Caesium, perfected", "what Caesium gets wrong", "`RefinedC.Compat` is the port of upstream alone", "a donor bug" | `docs/dev/RELEASE-REMEDIATION.md:244–247`, `docs/dev/history/REFINEDC-ASSESSMENT.md:183` |
+| W5 | Whether the wording of two decision records is revised: "upstream's Caesium, perfected", "what Caesium gets wrong", "`RefinedC.Compat` is the port of upstream alone", "a donor bug" | `docs/dev/history/RELEASE-REMEDIATION.md:244–247`, `docs/dev/history/REFINEDC-ASSESSMENT.md:183` |
 | W6 | Rename the status word `upstream-bug-fixed` (A1 is an upstream TODO) and the file `differential-filed.tsv` ("filed" means recorded here) | `scripts/upstream/census-caesium.py:10,299`, `scripts/upstream/differential-filed.tsv`, the ledgers that use the word |
 | W7 | Ship upstream's `linux/LICENSE` (the kernel's file) in place of the FSF text, or say which text it is | `docs/licenses/GPL-2.0.txt`, `NOTICE.md` |
 
@@ -402,13 +402,13 @@ W46–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 | W43 | Layout rows ("false contract" for packed, atomic alignment, `float`/`long double` size): say false for GCC's LP64 ABI and cite Cerberus's `TODO:hack` (`ocaml_implementation.ml:206–212, 247–253`) and RefinedC's `FIXME` (`ail_to_coq.ml:348`) | `docs/dev/UPSTREAM-TRAY.md`, `docs/dev/RELEASE-EVIDENCE.md:234–241` |
 | W44 | "Cerberus `03c8b4451`…" and other hashes and D-numbers that are cerberus-lean's; "Cerberus's build needs Bash 4" | `docs/dev/RELEASE-EVIDENCE.md:5–8,83,86–87,216,223–224,235,240,275`, `docs/dev/history/REHEARSAL-2026-12-03-MACOS.md:92` |
 | W45 | "Native RefinedC also lost all eight" misplaced `rc::ensures`: add that the positions are ones upstream's `ANNOTATIONS.md:94–101` does not document | `docs/dev/RELEASE-EVIDENCE.md:33–34`, the tray's row |
-| W46 | A1 described as what upstream "gets wrong" without its TODO | `docs/dev/RELEASE-REMEDIATION.md:244` (with W5) |
+| W46 | A1 described as what upstream "gets wrong" without its TODO | `docs/dev/history/RELEASE-REMEDIATION.md:244` (with W5) |
 | W47 | "the pinned Cerberus driver defines programs that ISO C leaves undefined (…reads of uninitialised objects)": both are documented switch defaults of Cerberus, and an uninitialised read is undefined in ISO C only in some cases | `docs/dev/CERBERUS-ALIGNMENT-CHARTER.md:15–17` |
 | W48 | Draft 01: "an empty `rc-project.toml` with `no_build = true` suffices" is false (upstream requires `coq_root` and an include setting); the quoted OCaml drops a line | `docs/dev/upstream-tray/01-refinedc-null-pointer-constant-conversion.md:14,43–54` |
 | W49 | Draft 03: "Lean's own invariant: `sorryAx` from recovery is never silent" has no source | `docs/dev/upstream-tray/03-lean4-section-variable-silent-sorry.md:56–57` |
-| W50 | Stale parity figures in the present tense: "247 of 296" twice, "206/296" (now 257 built, 205 by the counterpart of upstream's script) | `docs/dev/ENGINE-REDESIGN-CHARTER.md:15`, `docs/dev/AUTOMATION-WINS-PLAN.md:13`, `docs/dev/TACTICS-STATUS-RECORD.md:223` |
+| W50 | Stale parity figures in the present tense: "247 of 296" twice, "206/296" (now 257 built, 205 by the counterpart of upstream's script) | `docs/dev/ENGINE-REDESIGN-CHARTER.md:15`, `docs/dev/history/AUTOMATION-WINS-PLAN.md:13`, `docs/dev/history/TACTICS-STATUS-RECORD.md:223` |
 | W51 | "the only `optionalO` rule": there are several, one of them `optionalO`-to-`optionalO` | `docs/dev/AUTOMATION-ROADMAP.md:56–59` |
-| W52 | The owner's earlier Coq libxml2 work called "upstream"; four axioms stated and six declarations tabulated | `docs/dev/TACTICS-STATUS-RECORD.md:99`, `docs/dev/history/SCHEDULER-DESIGN.md:26–36` |
+| W52 | The owner's earlier Coq libxml2 work called "upstream"; four axioms stated and six declarations tabulated | `docs/dev/history/TACTICS-STATUS-RECORD.md:99`, `docs/dev/history/SCHEDULER-DESIGN.md:26–36` |
 | W53 | Commit of Cerberus missing from two rows whose line numbers hold only at `b9aeedcb4` | `scripts/upstream/differential-filed.tsv:50–51` |
 | W54 | Worth reporting to RefinedC with the frontend findings: the comment on `≫` at `lang.v:326–328`, and `simpl_eq_1_sym` (`simpl_instances.v:295`) | the tray, when W1 is decided |
 
@@ -424,4 +424,4 @@ W46–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 | W60 | CAS rows cite `examples/spinlock.c` and do not use its `atomic_bool` route | `cases.tsv` rows `atomics.cas_*`, `bool_cas_*` |
 | W61 | "the x86-64 GCC target": upstream's Cerberus profile is `hafnium_aarch64-none-eabi`; the six figures are the same on both, so say "LP64 GCC targets" | `cases.tsv`, `COVERAGE.md:281` |
 | W62 | Add "deliberate, as upstream's comments say" to the negative-shift case (`lifting.v:564`), "as upstream documents" to the call-order case, and "an evident slip (`e4` for `e5`)" to the CAS failure order | `COVERAGE.md:62–64,233–235,255–260` |
-| W63 | A deleted test cited twice (`test_run.py`, removed in `fbac0cd4`); dated paragraphs out of order; a dangling link at line 16 | `docs/dev/FEATURE-SUITE-UPSTREAM-REVIEW.md:138`, `COVERAGE.md:16,346–347` |
+| W63 | A deleted test cited twice (`test_run.py`, removed in `fbac0cd4`); dated paragraphs out of order; a dangling link at line 16 | `docs/dev/history/FEATURE-SUITE-UPSTREAM-REVIEW.md:138`, `COVERAGE.md:16,346–347` |

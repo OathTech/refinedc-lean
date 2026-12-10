@@ -2,9 +2,9 @@
 
 This is the baseline diagnosis at the revision below. Its failure table and
 former S4 recommendation are not current status or authorization. See the
-[release roadmap](AUTOMATION-ROADMAP.md) for current sequencing and
-[the pointer repair](history/PTRS2-REPAIR.md) for the subsequent `ptrs2` correction.
-The later [ground-bound increment](history/GROUND-BOUNDS.md) closes both complete
+[release roadmap](../AUTOMATION-ROADMAP.md) for current sequencing and
+[the pointer repair](PTRS2-REPAIR.md) for the subsequent `ptrs2` correction.
+The later [ground-bound increment](GROUND-BOUNDS.md) closes both complete
 `tag_of` and `BIT` proofs. Its updated probe checks direct arithmetic success;
 the failure guards and literal controls described here belong to this baseline.
 

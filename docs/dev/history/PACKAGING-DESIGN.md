@@ -3,7 +3,7 @@
 > Note, 2026-12-03 [USER]. The user flow this record describes was replaced after the first rehearsal on a
 > MacBook: there is no checker script, no `init` and no `env.sh` on a user's path. A project is a package made by
 > `lake new` with one `require`, the translator is `lake exe refinedc-frontend`, and Cerberus is an ordinary Lake
-> requirement built by the frontend's lakefile. The current flow is in [SETUP.md](SETUP.md); the record below is
+> requirement built by the frontend's lakefile. The current flow is in [SETUP.md](../../SETUP.md); the record below is
 > kept as it was written.
 
 [USER 2026-11-25] RefinedC for Lean should be a good citizen of the Lean
@@ -108,7 +108,7 @@ everything:
   an expected-outcome table by hand (user 8).
 - Solver and search customisations are process-global references, so two
   extensions cannot be used together (user 6). That belongs to the
-  [engine redesign](dev/ENGINE-REDESIGN-CHARTER.md) and is noted here only
+  [engine redesign](../ENGINE-REDESIGN-CHARTER.md) and is noted here only
   because adoption depends on it.
 
 ## Recommended design

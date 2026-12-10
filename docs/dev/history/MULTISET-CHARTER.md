@@ -12,7 +12,7 @@ dependency/import compatibility and mathematical correspondence checks, then
 complete the allocator proof. Preserve the existing engine/carrier boundaries;
 new machinery or a changed source contract still requires discussion. The
 subsequently approved Iris namespace correction is now superseded by the
-project-local interface in the [integration report](../MATHLIB-INTEGRATION.md),
+project-local interface in the [integration report](MATHLIB-INTEGRATION.md),
 which retains the original upstream Iris pin.
 
 ## Outcome and architectural fit
@@ -41,8 +41,8 @@ donor operations by explicit correspondence, not by matching notation alone.
 The historical [baseline](../donor-baseline.md) says no carrier exists. That premise
 is stale: the [Lean C source](../../AilToCaesium/examples-lean/examples/paper_example_2_2.c)
 now uses Mathlib, and its generated specification builds. The complete proof now closes through the normal source annotation;
-[MULTISET-RESULT](../MULTISET-RESULT.md) tracks integration and acceptance. The
-[integration report](../MATHLIB-INTEGRATION.md) records the preceding failures and
+[MULTISET-RESULT](MULTISET-RESULT.md) tracks integration and acceptance. The
+[integration report](MATHLIB-INTEGRATION.md) records the preceding failures and
 bounded experiments. A broad
 port of Rocq's `multiset_solver` is not justified by a missing identifier.
 
@@ -147,11 +147,11 @@ The existing spinlock import/context and recursive-type generation must remain
 valid even though this body does not use locking. The initial corpus refresh
 rejected the specification before the body could run. The Mathlib checkpoint
 now builds that specification and measures the first-block instance-search loop
-and second-block timeout; see [the integration report](../MATHLIB-INTEGRATION.md).
-The subsequent [authorized diagnostic](../ALLOCATOR-DIAGNOSTIC.md) reaches all six
+and second-block timeout; see [the integration report](MATHLIB-INTEGRATION.md).
+The subsequent [authorized diagnostic](ALLOCATOR-DIAGNOSTIC.md) reaches all six
 residual pure goals and closes the complete scratch theorem at 300,000 and
 400,000 heartbeats. The subsequently approved production recipe uses 400,000 heartbeats on this
-declaration; the [result report](../MULTISET-RESULT.md) tracks the remaining acceptance work. An unexpected typing,
+declaration; the [result report](MULTISET-RESULT.md) tracks the remaining acceptance work. An unexpected typing,
 recursive-type or ownership failure is a real finding to diagnose before expanding
 the scope.
 

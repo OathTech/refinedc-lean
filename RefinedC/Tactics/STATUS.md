@@ -52,4 +52,4 @@ search; no test checks that. `lake check` replays the layer with the rest of
 the package.
 
 The measurements, witnesses and reviews behind these limits are in the
-[development record](../../docs/dev/TACTICS-STATUS-RECORD.md).
+[development record](../../docs/dev/history/TACTICS-STATUS-RECORD.md).

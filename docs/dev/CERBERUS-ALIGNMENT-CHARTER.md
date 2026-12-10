@@ -39,7 +39,7 @@ mode. The configuration field for the arithmetic right shift
 [USER 2026-11-26] no longer exists: B1 adds behaviour where upstream is
 stuck, so it needs no switch. A change that alters or removes what upstream
 deliberately defines is a new model and does not go into Caesium
-(`RELEASE-REMEDIATION.md`, "The model, the modes and the extensions").
+(`history/RELEASE-REMEDIATION.md`, "The model, the modes and the extensions").
 
 What does not exist: a `refinedc-cerb` mode or any of its members; a mode
 named in a theorem's statement or in a report.

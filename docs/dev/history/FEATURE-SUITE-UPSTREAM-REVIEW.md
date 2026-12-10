@@ -6,7 +6,7 @@ missing cases, misleading claims, proof-workflow correspondence and other issues
 The reviewer checked the published counts and found no inflated theorem totals.
 That review found useful breadth but shallow coverage of several defining
 RefinedC proof workflows. A subsequent 33-case expansion addresses those gaps;
-the current results are in [COVERAGE.md](../../tests/features/COVERAGE.md), with the follow-up review
+the current results are in [COVERAGE.md](../../../tests/features/COVERAGE.md), with the follow-up review
 recorded in [FEATURE-SUITE-REVIEW.md](FEATURE-SUITE-REVIEW.md). The findings below retain their original
 reasoning and update each disposition.
 

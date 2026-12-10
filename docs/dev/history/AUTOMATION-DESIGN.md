@@ -72,7 +72,7 @@ and identical tactic traces are non-goals for this release.
 
 The [standalone extraction](../EXTRACTION.md) passed independent pinned setup,
 trust checks and a false-specification control. [S0](STARTER-BUG-PASS.md) fixed
-the three consumer CLI bugs. [S2](../AUTOMATION-FRONTIER.md) isolates normalization,
+the three consumer CLI bugs. [S2](AUTOMATION-FRONTIER.md) isolates normalization,
 reification, membership/model and kernel-cost boundaries; no complete failing
 function was repaired. [S3](../../../examples/tree-model/README.md) checks three
 external-model functions with public instances and side lemmas.

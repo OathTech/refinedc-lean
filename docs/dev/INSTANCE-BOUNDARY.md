@@ -145,7 +145,7 @@ The inherited frontend dependency warnings remain visible as described in
 
 The [original finding](history/MULTISET-COMPOSITION-REVIEW.md) records the controls that
 exposed the defect. The subsequent
-[project-local Iris compatibility correction](MATHLIB-INTEGRATION.md#current-project-local-interface)
+[project-local Iris compatibility correction](history/MATHLIB-INTEGRATION.md#current-project-local-interface)
 removes the dependency-publication prerequisite. Its complete trust gate and
 independent review also pass on `afe5765`, as recorded in the integration report.
 No merge is authorized by this report.

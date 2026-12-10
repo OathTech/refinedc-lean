@@ -15,7 +15,7 @@ original repository. The adequacy statement's declarations were later renamed wi
 The independent checkout and private-remote consumer were validated at the
 commits in the [extraction results](history/EXTRACTION-VALIDATION.md). The downstream
 repository subsequently adopted this port as a pinned dependency. The
-[handoff](HANDOFF.md) records the revision and the separate remediation branch.
+[handoff](history/HANDOFF.md) records the revision and the separate remediation branch.
 
 Use the [setup guide](../SETUP.md) for current installation and the
 [public alpha punch list](../PUBLIC-ALPHA.md) for the current release criteria.
