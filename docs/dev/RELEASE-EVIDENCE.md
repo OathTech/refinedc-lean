@@ -162,18 +162,19 @@ The feature-suite runner also needs the [upstream source](../../tests/features/R
   int wide(void) { return WIDE; }
   ```
 
-  **Open.** Nothing refuses this yet. Two checks were written and withdrawn
-  after independent review. Scanning the source text for such conditions was
-  bypassed by ordinary preprocessor features (a helper macro undefined after
-  use, token pasting, a comment opener in a string). Asking the preprocessor
-  with `-Wundef` can be silenced from the unit itself
-  (`#pragma GCC system_header`, `#pragma GCC diagnostic ignored`) and its
-  flags are GCC-only. The same class includes macros describing the target
-  that `-undef` removes, such as `__INT_MAX__` and `__LP64__`. The intended
-  replacement compares outcomes: preprocess once as the tool does and once
-  with the limits and target macros given their true values, and refuse if
-  the results differ. The work in progress is on the branch
-  `wip/limit-conditions`.
+  **Refused now.** A second preprocessor pass with `-Wundef` refuses this
+  source, in both modes; the control is "#if on a limit macro" in
+  `tests/cli/test_controls.py`
+  ([rule, exemptions and limits](../../frontend/NORMALISATION.md#model-differences-and-refusals-in-force)).
+  Two checks had been written and withdrawn after independent review.
+  Scanning the source text for such conditions was bypassed by ordinary
+  preprocessor features (a helper macro undefined after use, token pasting, a
+  comment opener in a string). Asking the preprocessor with `-Wundef`, the
+  check now in force, can be silenced from the unit itself
+  (`#pragma GCC diagnostic ignored`); that is stated and not defended
+  against. The same class includes macros describing the target that `-undef`
+  removes, such as `__INT_MAX__` and `__LP64__`; the same pass refuses any
+  test of one.
 - **A local capturing a file-scope name.** The translator keeps one
   function-wide table of locals, filled a block at a time, and treats an
   identifier as global exactly when it is absent. On main at `412dc02` this
