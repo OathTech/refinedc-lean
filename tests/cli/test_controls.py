@@ -197,6 +197,16 @@ class Refusals(unittest.TestCase):
                     self.assertEqual(result.returncode, 1, result.stdout)
                     self.assertEqual(list((project / "proofs/unit").glob("generated_*.lean")), [], name)
 
+    def test_a_refusal_does_not_stop_the_next_source(self):
+        # the refused source has no module directory yet; the source after it is still translated
+        with tempfile.TemporaryDirectory(dir=REPO / ".tmp") as tmp:
+            project = write_unbuilt_project(Path(tmp))
+            (project / "first.c").write_text("int sample( {\n")
+            (project / "unit.c").write_text(SAMPLE)
+            result = run([str(TRANSLATOR), "first.c", "unit.c"], project)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertTrue((project / "proofs/unit/generated_spec.lean").exists(), result.stdout)
+
     def test_each_mode_imports_its_library(self):
         with tempfile.TemporaryDirectory(dir=REPO / ".tmp") as tmp:
             project = write_unbuilt_project(Path(tmp))

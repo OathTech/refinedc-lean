@@ -91,6 +91,14 @@ def dropChars (s : String) (n : Nat) : String := String.ofList (s.toList.drop n)
 
 def absolute (base : FilePath) (p : String) : FilePath := if p.startsWith "/" then ⟨p⟩ else base / p
 
+/-- A budget's text is `f N reason`: a function, a positive figure and a reason. Anything else is a wrong argument. -/
+def checkBudget (context text : String) : IO Unit := do
+  let wellFormed := match (text.splitOn " ").filter (· != "") with
+    | _ :: n :: _ :: _ => n.toNat?.any (· > 0)
+    | _ => false
+  unless wellFormed do
+    die s!"{context}: expected \"<function> <N> <reason>\" with a positive figure N and a reason, got: {text}"
+
 partial def parseArgs (cwd : FilePath) : List String → Settings → IO Settings
   | [], s => pure s
   | "-I" :: d :: rest, s => parseArgs cwd rest { s with includes := s.includes.push (absolute cwd d) }
@@ -98,9 +106,11 @@ partial def parseArgs (cwd : FilePath) : List String → Settings → IO Setting
   | "--compat" :: rest, s => parseArgs cwd rest { s with compat := true }
   | "--no-extra-analysis" :: rest, s => parseArgs cwd rest { s with noAnalysis := true }
   | "--no-rc-include" :: rest, s => parseArgs cwd rest { s with rcInclude := false }
-  | "--heartbeats" :: v :: rest, s =>
+  | "--heartbeats" :: v :: rest, s => do
+    checkBudget "--heartbeats" v
     parseArgs cwd rest { s with budgets := s.budgets.push ⟨"--heartbeats", none, v, s.budgetOrigin⟩ }
-  | "--recdepth" :: v :: rest, s =>
+  | "--recdepth" :: v :: rest, s => do
+    checkBudget "--recdepth" v
     parseArgs cwd rest { s with budgets := s.budgets.push ⟨"--recdepth", none, v, s.budgetOrigin⟩ }
   | "--budget-origin" :: v :: rest, s => parseArgs cwd rest { s with budgetOrigin := v }
   | "--module-root" :: v :: rest, s =>
@@ -173,7 +183,9 @@ def readProject (dir : FilePath) (s : Settings) : IO Settings := do
         let mut fromFile := #[]
         for line in ← tomlStrings path key.toString value do
           match line.splitOn ":" with
-          | source :: rest@(_ :: _) => fromFile := fromFile.push ⟨flag, some source, ":".intercalate rest, "rc-project.toml"⟩
+          | source :: rest@(_ :: _) =>
+            checkBudget s!"{path}: [lean] {key} entry for {source}" (":".intercalate rest)
+            fromFile := fromFile.push ⟨flag, some source, ":".intercalate rest, "rc-project.toml"⟩
           | _ => die s!"{path}: [lean] {key} entry \"{line}\": expected \"<source>.c:<function> <N> <reason>\""
         -- the project file's figures come before the command line's
         s := { s with budgets := fromFile ++ s.budgets }
@@ -404,7 +416,8 @@ def translate (tool : Tool) (cwd : FilePath) (settings : Settings) (file : Strin
   removeGenerated
   let refuse (stage why : String) : IO (Option (Nat × Nat × Nat)) := do
     removeGenerated
-    if (← out.isDir) && (← out.readDir).isEmpty then IO.FS.removeDir out
+    if ← out.isDir then
+      if (← out.readDir).isEmpty then IO.FS.removeDir out
     IO.eprintln s!"refinedc-frontend: \"{projectRel}\" is refused by {stage}{why}; no module is written for it."
     pure none
   -- 1. the preprocessor (-Werror: a warning is a refusal, as upstream's)
