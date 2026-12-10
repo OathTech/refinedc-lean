@@ -26,5 +26,5 @@ and its "How this was checked" section says when and how each was done:
 6. **Readable without this repository.** A summary first; no names, numbers or history of this project; one plain
    sentence saying who reports and that the port and the report were prepared with an AI system.
 
-Draft 01 passed checks 1 to 4 and 6 on 2026-12-10; check 5 is to be done when it is sent. Draft 03 has not
+Draft 01 passed the checks and was reported on 2026-12-10. Draft 03 has not
 been taken through the list.

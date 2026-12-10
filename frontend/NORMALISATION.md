@@ -246,8 +246,8 @@ upstream RefinedC writes `i2v 0 i32`; the spec identical): `tests/acceptance/a23
 pointer). The Lean back-end prints the cast as the corpus's explicit ones (`UnOp (CastOp <| PtrOp) (IntOp i32) …`,
 L-dollar). The 57-source comparison is unchanged (57 identical at this policy's commit: none of the 57 has an
 integer-typed expression at a pointer slot — the 19 literal-zero returns are all in `int` functions), the printed corpus
-under `RefinedCExamples/` unchanged by construction (the consumer's and the derivations' drift checks). Not yet
-reported to RefinedC: the draft is `docs/dev/upstream-tray/01-refinedc-null-pointer-constant-conversion.md`, checked 2026-12-10.
+under `RefinedCExamples/` unchanged by construction (the consumer's and the derivations' drift checks). Reported
+to RefinedC on 2026-12-10: `docs/dev/upstream-tray/01-refinedc-null-pointer-constant-conversion.md`.
 
 ## Inputs refused to preserve the C program or contract
 

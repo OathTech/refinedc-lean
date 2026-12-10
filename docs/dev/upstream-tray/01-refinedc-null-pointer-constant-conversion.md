@@ -5,7 +5,7 @@ parameter), the frontend emits the `i32` integer `i2v 0 i32` with no cast. C req
 converted to the pointer type there, and the frontend does emit that conversion for `return (T *)0;` and for an
 initialiser `T *p = 0;`.
 
-Observed on RefinedC `2e89846b` (`frontend/ail_to_coq.ml`). A draft report, not yet submitted.
+Observed on RefinedC `2e89846b` (`frontend/ail_to_coq.ml`). Reported 2026-12-10.
 
 ## Reproduction
 
