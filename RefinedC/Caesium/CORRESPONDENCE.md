@@ -13,7 +13,7 @@ Policy A1 (signed remainder), ratified on 2026-11-01, strengthens remainder
 with quotient representability. The affected rows below record the change
 (status `upstream-bug-fixed`: upstream's own source marks the missing side
 condition as a TODO, `lang.v:313–316`; nothing has been reported to RefinedC); [the policy](CORRESPONDENCE.md#alignment-policy-a1-signed-remainder)
-and [upstream filing draft](../../docs/dev/upstream-tray/04-refinedc-signed-remainder-definedness.md)
+and [the record of the departure](../../docs/dev/upstream-tray/04-refinedc-signed-remainder-definedness.md)
 name the witness and source-proof cost.
 
 [Source: RefinedC `theories/caesium` at 2e89846b (BSD). The census

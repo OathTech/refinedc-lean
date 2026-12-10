@@ -1,8 +1,8 @@
 # RefinedC: signed remainder is defined when its quotient is not representable
 
-A draft report, not submitted. Checked against RefinedC `2e89846b`. Upstream's source already marks the
-case: the comment at `theories/caesium/lang.v:313–316` is a TODO for it, with thanks to William Mansky.
-This port's Caesium requires the representable quotient (its departure A1).
+Kept as the record of this port's departure A1 (its Caesium requires the representable quotient). It is not to be
+reported: upstream marks the case itself, in the TODO comment at `theories/caesium/lang.v:313–316`, with thanks to
+William Mansky. Checked against RefinedC `2e89846b`.
 
 ## Reproducer and observed difference
 

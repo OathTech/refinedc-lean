@@ -12,7 +12,7 @@ repository. Tests cited as `Tests/<Module>.lean` are under `RefinedCTest/`.
 Policy A1 (signed remainder), ratified on 2026-11-01, strengthens remainder
 with quotient representability. The affected rows below record the upstream bug
 fix; [the policy](../Caesium/CORRESPONDENCE.md#alignment-policy-a1-signed-remainder)
-and [upstream filing draft](../../docs/dev/upstream-tray/04-refinedc-signed-remainder-definedness.md)
+and [the record of the departure](../../docs/dev/upstream-tray/04-refinedc-signed-remainder-definedness.md)
 name the witness and source-proof cost.
 
 Policy B1 preserves `type_arithop_int_int` and `type_shr_int_int_inst`,
