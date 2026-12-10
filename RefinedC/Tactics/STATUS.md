@@ -11,15 +11,14 @@ with nothing registered fails closed. `import RefinedC` imports this layer.
 Each counterpart's contract is its docstring. Where a counterpart cannot do
 what Coq's tactic does, it refuses with an error rather than doing something
 else; the refusals are listed below. The tests are in
-`RefinedCTest/Tactics/`, one module per module here.
+`RefinedCTest/Tactics/`.
 
 ## What may change
 
 A counterpart of a tactic that upstream's proofs or annotations call may be
 added or extended when the change is measured against the table of open
 proofs, `scripts/reports/corpus-open-stops.tsv`: say which proofs it closes
-and that none stops building. [AGENTS.md](../../AGENTS.md) and
-[CLAUDE.md](../../CLAUDE.md) hold the rule.
+and that none stops building. [AGENTS.md](../../AGENTS.md) holds the rule.
 
 ## Counterparts and their known limits
 

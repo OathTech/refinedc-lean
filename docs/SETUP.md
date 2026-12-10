@@ -54,7 +54,9 @@ To work on the library itself, see [Build the library](#build-the-library). If y
   built with there.
 
   The switch must be current (`eval $(opam env --switch=cerberus)`) in the shell that builds the translator for
-  the first time. When a tool or the switch is missing, that build stops and names what it did not find. Later
+  the first time. That build checks for `make`, `cc`, `ocamlfind`, `dune`, `menhir`, `lem` and an active opam
+  switch, and stops and names what it did not find; it does not check for Bash at `/bin/bash` or for
+  `sha256sum`/`shasum`. Later
   runs need none of it until the Cerberus revision changes.
 - **`lake check` in its sandbox needs Linux** with `bwrap` (bubblewrap); see [What `lake check` says](#what-lake-check-says).
 
@@ -490,9 +492,9 @@ library root together; the Caesium model is the same in both modes.
 
 The upstream example corpus (`RefinedCExamples/`) is translated with `compat = true`.
 
-Caesium differs from C in three ways a proof does not see: expressions are
+Caesium differs from C in four ways a proof does not see: expressions are
 evaluated left to right, a block's variable lives until its function returns,
-and `const` is not modelled. Upstream RefinedC translates such programs and
+`const` is not modelled, and `_Noreturn` is not modelled. Upstream RefinedC translates such programs and
 warns about some of them.
 
 The **default mode** does not prove what is false for C where it can tell. It
@@ -509,7 +511,8 @@ refuses, with the location:
   annotations carry the variable's value into the next iteration
   (`rc::inv_vars` names it, or the loop is annotated `rc::block` and is a
   `do` loop or is entered by a jump into its body);
-- a cast that removes `const` from the pointed-to type.
+- a cast that removes `const` from the pointed-to type;
+- a function defined `_Noreturn` or `[[noreturn]]`.
 
 These analyses are approximations in both directions. They refuse some
 programs whose result does not depend on the order (two calls to functions
@@ -671,9 +674,10 @@ fails after creation, the worktree remains in place and the helper reports
 failure.
 
 When the invoking checkout has the C frontend built at the pin the new branch
-uses, the helper copies that too and runs the new worktree's own
-`scripts/setup-lean-deps.py --frontend --check` on the copy, so C translation and the
-harness work at once. The OCaml switch is not copied, because a switch cannot
+uses, the helper checks that checkout's frontend dependencies with
+`scripts/setup-lean-deps.py --frontend --check`, clones them into the new
+worktree with the worktree's own `scripts/setup-lean-deps.py --frontend`, and
+copies the build, so C translation and the harness work at once. The OCaml switch is not copied, because a switch cannot
 be moved. It is needed only to rebuild the frontend, which happens when the
 pin changes: install it then as [Requirements](#requirements) says. Otherwise
 the helper says why the frontend was not copied, and the worktree builds its

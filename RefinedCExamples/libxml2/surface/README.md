@@ -39,7 +39,7 @@ measurement in `recipe.env`:
 | `xmlDictHashName` | 7,700,000 | about 6,300,000 | 6,000,000 | 320 s |
 | `xmlBufShrink` | 6,800,000 | about 5,500,000 | 5,300,000 | 290 s |
 
-The heartbeat figures were measured on 2026-12-01; each budget is about 27%
+The heartbeat figures were measured on 2026-12-01; each budget is 27 to 28%
 above the highest figure at which the proof stopped. The times are of one
 proof run alone, measured on 2026-11-27 and not since (Lean 4.35.0): `xmlDictHashName` and `xmlBufShrink` take about five
 minutes each.

@@ -12,8 +12,9 @@ Developer scripts of this repository. A user of the tool needs none of them: tra
 | The reports | `scripts/report.sh`: the script is the list, and `--only NAME` runs one (repeatable). By default: registration shapes, the upstream order table (when upstream's sources are at `deps/refinedc`), the per-proof table of the examples and the example project. `--upstream` adds the Caesium source inventory and the statement comparison, which need upstream RefinedC's sources and compiled theories. `--differentials` adds the frontend byte comparison, the acceptance witnesses, the printer against the syntax map and the syntax map against Coq, which need a built upstream and the built frontend ([what each needs and shows](../docs/UPSTREAM-REPORTS.md)). |
 
 The top level holds what a developer runs, plus `env.sh` (sourced by every
-script: the pinned Lean on `PATH` and the `cap` wrapper) and `CaesiumRun.lean` (the source of the package's `caesium-run` executable, which
-runs a Caesium program with the executable stepper). What the entry points
+script: the pinned Lean on `PATH` and the `cap` wrapper) and `CaesiumRun.lean` (the source of the package's `caesium-run` executable, whose
+one mode, `--selftest`, runs hand-written Caesium programs with the executable
+stepper; translated programs are run by `caesium-harness` in `frontend/`). What the entry points
 call is in two directories:
 
 - [`reports/`](reports/): what `report.sh` runs by default, and related tools

@@ -10,17 +10,17 @@ the reasoning behind the longer-term plan.
 
 | Capability | Evidence and limits |
 | --- | --- |
-| Source proofs | A consumer can translate annotated C, supply Lean side modules, audit theorem axioms and replay generated proofs. The external tree tutorial exercises all three stages on a recursive model. [Consumer setup](../SETUP.md#your-own-project) · [Tree tutorial](../../examples/tree-model/README.md) |
+| Source proofs | A consumer can translate annotated C, supply Lean side modules, and build, replay and audit the generated proofs with Lake (`lake build`, `lake check`); the translator replays nothing. The external tree tutorial exercises all three stages on a recursive model. [Consumer setup](../SETUP.md#your-own-project) · [Tree tutorial](../../examples/tree-model/README.md) |
 | Automation | The public assembly combines RefinedC-style rules and ordered search with identified Lean support. The ordered allocator uses Mathlib multisets. Ground-bound normalization closed six arithmetic proofs at their existing budgets. [Consumer assembly](../../RefinedC/README.md) · [Allocator](MULTISET-RESULT.md) · [Arithmetic results](history/GROUND-BOUNDS.md) |
 | Upstream examples | At `15f27db` the accepted roots had counterparts for 247 of 296 upstream function-body theorems, including all twenty scheduler bodies. Since the layout fixes reviewed as `4572443` those stored proofs replay, but the C frontend refuses the scheduler’s folded sizes. [Scheduler proofs and source status](SCHEDULER-CHARTER.md#checked-scheduler-bodies-and-call-chains) |
 | What still stops | The paired feature suite records which source constructs and proof routes succeed on either prover. The historical corpus sweep classifies missing bodies and distinguishes a failed proof from a missing specification or source. [Feature assessment](../../tests/features/COVERAGE.md) · [Dated corpus refresh](history/CORPUS-REFRESH.md) |
 
 ## Next delivery sequence
 
-1. **Make the alpha usable and sound on its stated inputs.** Integrate the annotation and layout corrections and
-   close or refuse the false plain-`char` theorem. Give consumers a way to require the theorem
-   they intended. Rehearse from a fresh checkout, report source refusals and
-   qualify comparisons. Owner decisions, checks and distribution work are
+1. **Make the alpha usable and sound on its stated inputs.** Done for the pre-alpha: the annotation and layout
+   corrections are integrated and the false plain-`char` theorem is closed (plain `char` is fixed). There is no
+   `--require` option: the translator lists, for each function, whether a theorem is stated. The rehearsal from a
+   fresh checkout has run, and source refusals are reported. What remains open is
    tracked in the [public alpha punch list](../PUBLIC-ALPHA.md).
 2. **Advance whole upstream proof families.** The tree and tree-set tutorials
    exercise recursive models, constructor views and reusable side proofs.

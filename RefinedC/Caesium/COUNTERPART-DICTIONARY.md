@@ -2,8 +2,8 @@
 
 [Upstream's design is kept. Upstream's
 dependencies — Coq's standard library (`Corelib`/`Stdlib`), stdpp, and the helpers of `lithium/base.v` the statements
-mention — are not ported; they map to Lean core and to iris-lean's `Iris.Std` (the pinned revision of `RefinedC/Iris/`'s
-manifest). The dependency's operation NAMES stay as `abbrev`s or notations over the Lean core / iris-lean operations
+mention — are not ported; they map to Lean core and to iris-lean's `Iris.Std` (the revision pinned in the root
+`lake-manifest.json`). The dependency's operation NAMES stay as `abbrev`s or notations over the Lean core / iris-lean operations
 (`RefinedC/Caesium/base.lean`), so the port's statements read as upstream's; no dependency class, decider or datatype is
 ported. A local definition exists only where the counterpart is missing or differs observably, and this file names the
 reason beside it. The port's own items are the ledger's (`RefinedC/Caesium/CORRESPONDENCE.md`); this file has no statuses.

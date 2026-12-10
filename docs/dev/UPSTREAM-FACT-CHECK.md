@@ -112,7 +112,8 @@ only; each was elaborated by itself and gave no diagnostic (below).
 files, `tests/upstream-reference/README.md`)
 - `NOTICE.md` pointed to `scripts/semantics-pin.env`, which does not exist, and
   to `.lake/packages` for the frontend's dependencies. Now
-  `frontend/lake-manifest.json` and `frontend/.lake/packages`.
+  `frontend/lake-manifest.json` and `frontend/.lake/packages` (corrected
+  again on 2026-12-10: the root's `.lake/packages`).
 - **A relabelling, confirmed by the owner [USER 2026-12-09].** Upstream's generated Coq under
   `tests/upstream-reference/linux/` and `examples/mpool/` was labelled
   BSD-3-Clause while the Lean generated from the same sources is labelled

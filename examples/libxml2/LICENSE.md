@@ -3,7 +3,7 @@
 This case study is written for this repository (BSD-3-Clause, the root
 `LICENSE`) and is checked against a libxml2 source tree that is not part of
 the repository: `check.sh` reads libxml2 v2.15.4 (`96498992`) from a checkout
-you provide (`deps/libxml2`, or `LIBXML2_TREE`).
+you provide (`deps/libxml2`).
 
 | Files | Terms | How this is known |
 |---|---|---|

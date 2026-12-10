@@ -44,7 +44,7 @@ its plan must address the side-condition layer, not only the search.
 
 How rules are registered, indexed, prioritised and guarded; the control flow
 of a proof step; how side conditions are solved; the proof script the printer
-emits. The freeze on engine design in `AGENTS.md` and `CLAUDE.md` does not
+emits. The freeze on engine design in `AGENTS.md` does not
 apply to the new package; it still applies to the existing ones.
 
 ## Goals

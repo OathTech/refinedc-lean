@@ -17,7 +17,7 @@ Each item says what, why it matters, and what would make it the next thing to do
    through an integer. A new, explicitly separate model that follows Cerberus
    turns those refusals into proofs. Start: `docs/dev/CERBERUS-ALIGNMENT-CHARTER.md`;
    its instrument is the driver differential (`scripts/upstream/check-differential.sh`).
-   Next when the pre-alpha is out.
+   Not started; the pre-alpha is out.
 
 2. **Redesign of the proof-search engine.** `RefinedC/Search` is frozen apart from
    narrow fixes. The 38 open upstream proofs, the heartbeat budgets and most
@@ -48,7 +48,7 @@ Each item says what, why it matters, and what would make it the next thing to do
    where each open one stops. A Lean counterpart of an upstream tactic is added
    only when measured against that table. Next in batches, by stop class.
 
-7. **The remaining exceptions.** `CLAUDE.md` lists the suppressed checks that
+7. **The remaining exceptions.** `AGENTS.md` lists the suppressed checks that
    stand. The largest family is the name check on upstream names containing `__`
    (generated struct tags); a naming rule for generated tags would remove most of
    it. Next when the printer's naming is touched for another reason.

@@ -79,7 +79,7 @@ unresolved proof work.
 The implementation mismatch is recorded in
 [NORMALISATION](../../AilToCaesium/NORMALISATION.md),
 [HafniumImpl](../../AilToCaesium/AilToCaesium/HafniumImpl.lean), and
-[the upstream request](../upstream-tray/02-cerberus-lean-implementation-switch.md).
+[the upstream request](02-cerberus-lean-implementation-switch.md).
 The relevant witnesses are `a12_char_case` and `a13_char_array`. Read-only local
 inspection finds signed `Char0` in the pinned producer and unsigned `char` in
 this helper; the locally available newer upstream checkout still has that line.

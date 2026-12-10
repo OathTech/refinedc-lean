@@ -43,14 +43,18 @@ surrounding checkout, and one library, `proofs`, which builds every module under
 lake exe cache get                         # Mathlib's compiled cache
 lake exe refinedc-frontend src/packet.c    # writes proofs/src/packet/generated_*.lean
 lake build
-lake check                                 # see docs/SETUP.md for what it needs and what can be claimed
+lake check --inadvisably-no-sandbox        # see docs/SETUP.md for what it needs and what can be claimed
 ```
 
 The translator regenerates the code, specification and three body proofs.
 `lake build` builds every module under `proofs/`, the hand-written model
 (`proofs/src/packet/packet_model.lean`) and the client module
-(`proofs/PacketClient.lean`) included, and `lake check` replays all of it
-through the kernel and checks the axioms. To inspect the client assumptions and the
+(`proofs/PacketClient.lean`) included, and `lake check --inadvisably-no-sandbox`
+replays all of it through the kernel and checks the axioms. This package takes
+the library from the surrounding checkout by path, so the sandboxed
+`lake check` cannot find it
+([setup guide](../../docs/SETUP.md#what-lake-check-says)), and nothing is
+claimed from the run without the sandbox. To inspect the client assumptions and the
 model arguments in your own build, run `lake env lean --stdin` with this input.
 
 ```lean

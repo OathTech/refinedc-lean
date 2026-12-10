@@ -40,11 +40,14 @@ surrounding checkout, and one library, `proofs`, which builds every module under
 lake exe cache get                       # Mathlib's compiled cache
 lake exe refinedc-frontend src/tree.c    # writes proofs/src/tree/generated_*.lean
 lake build
-lake check                               # see docs/SETUP.md for what it needs and what can be claimed
+lake check --inadvisably-no-sandbox      # see docs/SETUP.md for what it needs and what can be claimed
 ```
 
-The translator lists three theorems, and `lake build` proves them. `lake check` then replays them through the
-kernel and accepts only `propext`, `Classical.choice` and `Quot.sound`. The library is named `proofs` because
+The translator lists three theorems, and `lake build` proves them. `lake check --inadvisably-no-sandbox` then
+replays them through the kernel and accepts only `propext`, `Classical.choice` and `Quot.sound`. This package takes
+the library from the surrounding checkout by path, so the sandboxed `lake check` cannot find it
+([setup guide](../../docs/SETUP.md#what-lake-check-says)), and nothing is claimed from the run without the sandbox.
+The library is named `proofs` because
 `tree.c` and `tree_model.lean` name the module root `proofs.src.tree`. To do the same in a package of your own,
 make it with `lake new`, add the requirement and the `globs` line ([setup guide](../../docs/SETUP.md#your-own-project)),
 and copy `src/tree.c` and `proofs/src/tree/tree_model.lean` to the same places.
@@ -120,6 +123,6 @@ LEAN
 lake env lean .tmp/ModelAxioms.lean
 ```
 
-The package builds every module under `proofs/`, the model module included, so `lake check` replays it with
+The package builds every module under `proofs/`, the model module included, so `lake check --inadvisably-no-sandbox` replays it with
 the C theorems. The equivalence and the two relation lemmas use no axioms; the four simplification instances
 use only `propext`.

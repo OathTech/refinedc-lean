@@ -31,5 +31,4 @@ Commit hashes of this repository that these documents cite (for example `2c24a08
 | [history/](history/README.md) | Earlier plans, landings and reviews. Many of their paths and package names predate the present layout. |
 
 The working practices for contributors and agents are in
-[AGENTS.md](../../AGENTS.md) and [CLAUDE.md](../../CLAUDE.md) at the repository
-root.
+[AGENTS.md](../../AGENTS.md) at the repository root.

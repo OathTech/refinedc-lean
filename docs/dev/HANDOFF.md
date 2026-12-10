@@ -4,7 +4,7 @@ This record identifies the original authenticated handoff. For a new installatio
 use the [setup guide](../SETUP.md). The [alpha punch list](../PUBLIC-ALPHA.md) tracks
 the choice of a public destination and the anonymous installation rehearsal.
 
-The private remote is `git@github.com:OathTech/refinedc-lean.git`. The published
+The remote, then private, is `git@github.com:OathTech/refinedc-lean.git`. The published
 extraction baseline is `44881224b37c20296126f2857d4d7d798708b993` on
 `extract/initial-port`. The earlier Coq verification of libxml2 was kept
 apart from the Lean baseline, never merged into it, and is not part of this

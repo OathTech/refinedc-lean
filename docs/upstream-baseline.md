@@ -236,7 +236,7 @@ sweep of 2026-10-28 on it: 57 of 72 scheduled modules closed, 55 upstream theore
 the 9 stopped and 6 not elaborating by their genuine stops, the command budget's seven named by the measurement — a budget is never a stop). "Not scheduled" names what a source outside the consumer
 needs first: every source needs a Lean-annotated copy (its annotations' holes rewritten in Lean syntax by hand, as the 16
 copies under `examples-lean/` were) and, where it has side files, their port; a capability known missing is named where
-one is known. A theorem count here is upstream theorems closed out of 296, never a refusal or trace count. The **kind** column is the three kinds of result on a source (`CLAUDE.md`, Process, `[USER 2026-10-30]`, 094c9f52): `1`, closed as upstream closes it (upstream's own side files ported like for like, or none); `2`, closed with additions (a
+one is known. A theorem count here is upstream theorems closed out of 296, never a refusal or trace count. The **kind** column is the three kinds of result on a source (`AGENTS.md`, "Checks and claims", `[USER 2026-10-30]`, 094c9f52): `1`, closed as upstream closes it (upstream's own side files ported like for like, or none); `2`, closed with additions (a
 lemma, hint or instance beyond upstream's, in a `<src>_addition.lean` beside the ported side file, the addition itself the
 witness of the limit it covers); `—`, nothing closed; a row with both kinds would read `1 (n), 2 (m)`. The figure of record
 counts kind 1; kind 2 is reported beside it, never summed into it. Rows naming additions are kind 2; the original baseline made no addition on
@@ -446,7 +446,7 @@ scripts/upstream/baseline.sh --only examples/lock,tutorial/t03_list   # a subset
 ```
 
 Prerequisites: the upstream built in its switch — the frontend (`deps/refinedc/_build/default/frontend/main.exe`) and the
-theories (`cd deps/refinedc && dune build theories`, by the user, CLAUDE.md); the script is red without them. The table
+theories (`cd deps/refinedc && dune build theories`, by the user); the script is red without them. The table
 is current at a landing when the records it renders come from a run on the pinned upstream: the script checks
 `deps/refinedc` is at the pin and stops otherwise.
 

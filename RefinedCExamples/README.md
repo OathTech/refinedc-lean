@@ -4,7 +4,9 @@ The C sources of upstream RefinedC's `examples/`, `tutorial/` and `linux/`
 directories, annotated for this port: the `rc::` annotations are RefinedC's,
 with Coq terms rewritten as Lean terms. Upstream's headers are in the
 `include/` directories beside the sources that use them
-(`linux/pkvm/include`, `examples/scheduler/include`); the headers the tool
+(`linux/pkvm/include`, `examples/scheduler/include`), and four are beside
+their sources (`examples/btree.h`, `tutorial/list.h`, `tutorial/talloc.h`,
+`tutorial/talloc_internal.h`); the headers the tool
 supplies are in `../RefinedC/include/`. `libxml2/surface/` holds four libxml2 functions and `extra/` two
 sources of this port (a deliberate stop and a side-file demonstration);
 neither is upstream material.
@@ -21,16 +23,21 @@ Each source has its generated Lean in the directory named after it. For
 the C source and regenerate.
 
 A proof module is built, and checked by `lake check`, when `../RefinedCExamples.lean` imports it; one that the
-root does not import is open. `PROOFS.tsv` lists both (below).
+root does not import is open, or is the one-line module of a function with no theorem (27: `rc::trust_me`, skipped
+or unannotated). `PROOFS.tsv` lists the built and the open ones (below), not those 27.
 
 A side file, hand-written Lean that a source imports with `rc::import`, lives
 in the same generated directory, as RefinedC's does. For example
 `tutorial/t08_tree/t08_tree_extra.lean` is the side file of
 `tutorial/t08_tree.c`. Regenerating leaves side files alone. A source's
-`<name>_extra.lean` ports upstream's side file. A lemma, hint or instance
+`<name>_extra.lean` ports upstream's side file. A new lemma, hint or instance
 beyond upstream's goes in `<name>_addition.lean` beside it, so that results
 obtained with additions can be told from results obtained as upstream obtains
-them.
+them. Three places hold additions under other names:
+`tutorial/quicksort_solution/list_proofs.lean`, `examples/btree/btree_extra.lean`
+and the scheduler's side files. `SchedulerClient.lean` and
+`SchedulerLink.lean`, at the top of this directory, are hand-written modules
+about the scheduler.
 
 This directory is the library `RefinedCExamples` of the repository's one Lake
 package. The module `RefinedCExamples.tutorial.t01_basic.generated_spec` is
@@ -91,8 +98,9 @@ stating one theorem.
 A proof is built, and replayed by `lake check`, when the root module
 `../RefinedCExamples.lean` imports it. Each imported
 `generated_proof_<f>.lean` proves `type_<f>` by the generated script. A proof
-module that the root does not import is open:
-`PROOFS.tsv` lists both, and
+module that the root does not import is open, or is the one-line module of a
+function with no theorem (27 of them): `PROOFS.tsv` lists the built and the
+open ones, and
 `scripts/reports/corpus-open-stops.tsv` gives the reason each open proof
 stops.
 

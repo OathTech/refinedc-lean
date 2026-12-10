@@ -16,7 +16,7 @@ beside `RefinedCFrontend`, and uses the `RefinedC.Caesium` layer of the
 
 The executables are `caesium-harness`, `caesium-map-sexp` and
 `caesium-map-lean`. Build them after the frontend setup of
-[the setup guide](../../docs/SETUP.md#c-frontend):
+[the setup guide](../../docs/SETUP.md#build-the-library):
 
 ```sh
 source scripts/env.sh
