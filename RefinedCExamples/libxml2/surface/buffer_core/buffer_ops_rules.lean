@@ -1,7 +1,7 @@
 import RefinedCExamples.libxml2.surface.buffer_core.buffer_model
 
 /- Ownership rules, c6abac5d; project application code, BSD-3-Clause.
-`storage_frac_agree` and `storage_close` were in buffer_create_rules.lean. -/
+`storage_frac_agree` and `storage_close` were in buffer_create_rules.lean (a file of the earlier development). -/
 open RefinedC.Caesium RefinedC.Iris RefinedC.Lithium RefinedC.Typing Iris Iris.BI Iris.ProofMode
 open RefinedCExamples.libxml2.surface.buffer_core.generated_code
 open RefinedCExamples.libxml2.surface.buffer_core.buffer_storage

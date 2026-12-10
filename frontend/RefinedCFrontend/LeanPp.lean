@@ -115,7 +115,7 @@ def usesMathlib (imports : List Import) : Bool :=
 /-- Iris and Mathlib's style linters reject a
 declaration name with `__`; the names are upstream's (`struct___cerbty_unnamed_tag_N`: Cerberus's symbol for an unnamed
 tag; `type_of___builtin_ffsll`: a builtin's), so the linter is turned off for that one declaration, with the reason
-(ledger L-namecheck; CLAUDE.md lists it). One rule for every back-end: called with the full printed name before every
+(ledger L-namecheck; AGENTS.md lists it). One rule for every back-end: called with the full printed name before every
 `def`, `theorem` and `instance` whose name derives from a source identifier (the code file's `struct_`, `union_`, `impl_`;
 the spec file's `type_of_`, a type's `_rec`, `_rec_le`, the type itself, `_unfold`, `_<k>_inst_generated`, a tagged
 union's `_tag`, `simpl_…_tag_…`, `_tunion_info`; the proof file's `type_`); a name without `__` prints nothing. -/

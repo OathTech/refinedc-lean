@@ -141,7 +141,7 @@ theorems passed their axiom census and fresh replay, and function counts remain
 33/34 upstream-source functions closed plus one separate owned alignment proof.
 Optional upstream inventories and differentials were not run.
 The inherited frontend dependency warnings remain visible as described in
-`CLAUDE.md`; this correction adds no suppression.
+`AGENTS.md`; this correction adds no suppression.
 
 The [original finding](history/MULTISET-COMPOSITION-REVIEW.md) records the controls that
 exposed the defect. The subsequent

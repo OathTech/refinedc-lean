@@ -14,7 +14,7 @@ set_option synthInstance.checkSynthOrder false in
 /-- array.v:116: `Global Instance array_alloc_alive` with upstream's class premise, stdpp's `TCExists` (the counterpart in
 `RefinedC/Lithium/base.lean`); cost 1. As for `struct_alloc_alive`, `AllocAlive`'s out-parameter `P` is determined inside
 the premise through the counterpart's predicate, which Lean's static synthesis-order check reads as an undetermined input,
-so the check is off for this one declaration (listed in `CLAUDE.md`). -/
+so the check is off for this one declaration (listed in `AGENTS.md`). -/
 @[li_instance] instance (priority := 1001 - 1) array_alloc_alive (ly : layout) (tys : List (RefinedType GF)) (β : OwnState) (P : IProp GF)
     [h : TCExists (fun ty => AllocAlive ty β P) tys] : AllocAlive (array ly tys) β P := by
   have hex : ∃ ty, ty ∈ tys ∧ AllocAlive ty β P := by

@@ -84,13 +84,13 @@ trace parity with Coq; native compilation of the engine.
 After each step: what was measured, the theorems gained by route, anything
 lost, and the commands that reproduce it. Update the figures in
 [PUBLIC-ALPHA.md](../PUBLIC-ALPHA.md), [upstream-baseline.md](../upstream-baseline.md)
-and `CLAUDE.md` only from a measured result.
+and `AGENTS.md` only from a measured result.
 
 ## Solver counterparts, measured 2026-11-26
 
 [USER 2026-11-26] A counterpart of a tactic that upstream's proofs or
 annotations call may be added when it is measured against the table of open
-proofs (`CLAUDE.md`). Four were tried. This replaces step 7's separately
+proofs (`AGENTS.md`). Four were tried. This replaces step 7's separately
 imported library and reverses step 8's "do not change which definitions
 `simpl` unfolds" for the project's own fixpoints. `etrans` and `nia` are
 untouched.

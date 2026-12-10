@@ -15,12 +15,12 @@ named `Notation x := y` abbreviations — and checked twice:
      elaborating `#check @<name>` lines under `lake env lean --json` (under the memory cap where the box provides it) from RefinedC/Caesium/ (one Lean process) AFTER
      `lake build RefinedC.Caesium` there (a no-op when fresh: `lake env lean` never rebuilds, so without it the check
      would read stale `.olean`s — the environment checked is the one the sources produce).
-     The check FAILS CLOSED (CLAUDE.md): every message Lean emits is mapped to its `#check`
+     The check FAILS CLOSED (AGENTS.md): every message Lean emits is mapped to its `#check`
      by line, and
      the census fails on a non-zero exit, on a message outside the checks (a failed `import`, a broken build), on a
      check without exactly one `information` result (an aborted elaboration), on output that is not a Lean message,
      on anything written to stderr, and on the memory cap's kill.
-This is a speedbump (CLAUDE.md): it checks names and statuses; statements are checked by the dictionary, the operator
+This is a speedbump (AGENTS.md): it checks names and statuses; statements are checked by the dictionary, the operator
 table and the transcription audit. Usage: scripts/upstream/census-caesium.py [--draft | --items | --selftest]; exit 0 iff the
 census passes.
   --items     print the extracted items (file, kind, parent, name, lean name) and stop

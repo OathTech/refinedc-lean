@@ -468,7 +468,7 @@ set_option synthInstance.checkSynthOrder false in
 /-- struct.v:253: `Global Instance struct_alloc_alive` with upstream's class premise, stdpp's `TCExists` (the counterpart
 in `RefinedC/Lithium/base.lean`); cost 1. `AllocAlive`'s out-parameter `P` is determined inside the premise, through the
 counterpart's predicate (Coq's `!` mode admits the evar there); Lean's static synthesis-order check reads that position as
-an undetermined input and rejects the instance, so the check is off for this one declaration (listed in `CLAUDE.md`);
+an undetermined input and rejects the instance, so the check is off for this one declaration (listed in `AGENTS.md`);
 resolution itself assigns `P` through the premise. -/
 @[li_instance] instance (priority := 1001 - 1) struct_alloc_alive (sl : struct_layout) (tys : List (RefinedType GF))
     (β : OwnState) (P : IProp GF) [h : TCExists (fun ty => AllocAlive ty β P) tys] :

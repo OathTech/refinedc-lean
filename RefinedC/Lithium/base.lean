@@ -263,7 +263,7 @@ and `| 20`. A counterpart for an upstream dependency (the dictionary in `CORRESP
 and Lean core and iris-lean have no counterpart; its `Hint Mode ! ! !` has none either (ordinary inputs). The
 constructors' premises are instance-implicit, as `Existing Instance` makes every premise a class subgoal; Lean's binder
 check wants a class at the premise's head, which the variable predicate `P` is not, so the check is off for this one
-declaration (listed in `CLAUDE.md`). -/
+declaration (listed in `AGENTS.md`). -/
 class inductive TCExists {A : Type} (P : A → Prop) : List A → Prop
   | TCExists_cons_hd (x : A) (l : List A) [P x] : TCExists P (x :: l)
   | TCExists_cons_tl (x : A) (l : List A) [TCExists P l] : TCExists P (x :: l)
@@ -288,7 +288,7 @@ constructors are `Existing Instance`s (costs 0 and 2), hint modes `! ! ! ! -` an
 unknown; the `!` mode — a known head, `LiHintMode.allows` — the engine checks, and the lists are ordinary inputs). A counterpart for an upstream dependency as `TCExists` is
 (iris-lean's `Iris.Std` has `TCForall` only): the type argument of `lithium/simpl_instances.v`'s
 `simpl_exist_TCForall2`. The constructor's premise `P x y` is instance-implicit as `TCExists`'s, the binder check off
-on this one declaration (listed in `CLAUDE.md`). -/
+on this one declaration (listed in `AGENTS.md`). -/
 class inductive TCForall2 {A : Type u} {B : Type v} (P : A → B → Prop) : List A → List B → Prop
   | TCForall2_nil : TCForall2 P [] []
   | TCForall2_cons (x : A) (y : B) (xs : List A) (ys : List B) [P x y] [TCForall2 P xs ys] :

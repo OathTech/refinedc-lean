@@ -35,7 +35,7 @@ Coq primitive or of a reduction strategy, a widening of a solver's fragment, a c
 difference on a proof that already closes. A limit the frozen code hits is recorded here with its witness, not fixed by
 growing the counterpart.
 
-`[USER 2026-11-26]` The freeze now covers the proof-search engine only (`CLAUDE.md`). A counterpart of a tactic that
+`[USER 2026-11-26]` The freeze now covers the proof-search engine only (`AGENTS.md`). A counterpart of a tactic that
 upstream's proofs or annotations call may be added or extended when it is measured against
 `scripts/reports/corpus-open-stops.tsv`: which proofs it closes, and that none stops building. Added on those terms:
 `set_solver` and `set_unfold` (`SetSolver.lean`), `multiset_solver` (in the opt-in `RefinedC/Lithium/Multiset.lean`)

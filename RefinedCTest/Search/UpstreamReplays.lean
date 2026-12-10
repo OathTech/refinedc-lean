@@ -8,9 +8,7 @@ import RefinedC.Lithium.bitfield
 `liExist_tests` (403–422), `liSideCond_tests` (480–499) and `liSep_tests` (769–899) run step by step on a goal of the
 upstream's shape, the final shape asserted as upstream's `lazymatch goal with … => idtac end` does. The upstream `Abort`s
 each test; here the script runs on a fresh metavariable the example never proves, so no proof is claimed (tests, never
-proofs). An upstream step that reaches a solvers' stub whose answer decides escalates under the standing rule and would end
-the replay there, the escalation asserted (`assert_stub_decides`) with the shape before it; with `done` ported,
-no replay below stops so.
+proofs). With `done` ported, no replay below stops at a solvers' stub.
 -/
 
 namespace RefinedC.Search.Tests
@@ -23,18 +21,6 @@ elab "assert_synth " ty:term : tactic => withMainContext do
 elab "assert_no_synth " ty:term : tactic => withMainContext do
   let ty ← Tactic.elabTerm ty none
   if (← liSynthInstance ty).isSome then throwError "assert_no_synth: an instance of {ty}"
-
-/-- An upstream step the port escalates on (the standing rule): `tac` must fail with the port's
-class 2, `liUnsupported`, whose message carries `frag`; the state is restored (`tryCatch`), and the replay ends there, the shape
-before it asserted by the caller. `tac` passing is a stale stop; any other failure is the replay's. -/
-elab "assert_stub_decides " frag:str tac:tactic : tactic => do
-  match ← tryCatch (do evalTactic tac; pure (none : Option Exception)) (fun e => pure (some e)) with
-  | none => throwError "assert_stub_decides: the step passed where the port's stub escalates; the stop is stale"
-  | some e =>
-    unless liIsUnsupported e do throwError "assert_stub_decides: not the stub's escalation: {e.toMessageData}"
-    let s ← e.toMessageData.toString
-    unless (s.splitOn frag.getString).length > 1 do
-      throwError "assert_stub_decides: the escalation does not name `{frag.getString}`: {s}"
 
 /-- Upstream's `Goal … Abort`: the script on a fresh goal of the statement's type, the example's own goal untouched. -/
 elab "upstream_replay " stmt:term " with " tac:tactic : tactic => do
