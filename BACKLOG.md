@@ -32,11 +32,10 @@ Each item says what, why it matters, and what would make it the next thing to do
    [USER] to leave it for the pre-alpha. Next when a case study outside the root
    package is to be presented as verified.
 
-4. **The libxml2 executable contract.** A contract a client can use, with the
-   library's functions proved against it, is being built on an integration
-   branch that is not published and that its own worker keeps rebased on
-   `main`; it replaces the present `examples/libxml2` and is not ready to be
-   public. Next when the owner says a piece of it is ready to land.
+4. **The libxml2 executable contract.** Work on a contract a client can use,
+   with the library's functions proved against it, is in progress and is not
+   published. It will replace the present `examples/libxml2` when it is
+   ready.
 
 5. **Show what a built theorem assumed.** The translator lists assumed contracts
    per source, but a built theorem is not linked to the contracts its proof relied
