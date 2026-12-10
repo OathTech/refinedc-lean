@@ -1,8 +1,8 @@
 /-
 caesium-run — the executable stepper for the port: runs Caesium programs by `RefinedC.Caesium.Exec`'s
 step function beside the relational `expr_step`/`stmt_step`/`runtime_step`.
-STATUS: the stepper exists (`RefinedC/Caesium/Exec.lean`); the programs it must run — the 57 `C_SRC` files under harness mains, from
-the C frontend's translation — do not exist yet. Until they do, this executable
+STATUS: the stepper exists (`RefinedC/Caesium/Exec.lean`); translated programs are run by `caesium-harness` in
+`frontend/`. This executable
 has one mode, `--selftest`, which runs hand-written Caesium programs (below) and checks their results; without it, it
 fails closed and loudly: it never reports a run it did not perform.
 -/

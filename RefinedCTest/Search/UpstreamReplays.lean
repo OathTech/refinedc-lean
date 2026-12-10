@@ -16,7 +16,7 @@ no replay below stops so.
 namespace RefinedC.Search.Tests
 open Lean Meta Elab Tactic RefinedC.Lithium RefinedC.Lithium.Tests _root_.Iris Iris.BI Iris.ProofMode
 
-/-- The parked `channel-tests.lean.txt`'s checks, revived on the hook (the engine registered). -/
+/-- Instance-presence checks on the hook (the engine registered). -/
 elab "assert_synth " ty:term : tactic => withMainContext do
   let ty ← Tactic.elabTerm ty none
   unless (← liSynthInstance ty).isSome do throwError "assert_synth: no instance of {ty}"

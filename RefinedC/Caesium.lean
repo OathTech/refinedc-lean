@@ -36,8 +36,8 @@ what it is to be stuck, without Iris), `Exec.lean` (an executable stepper) and `
 stepper is a step of the relation). The integer operations of `base.lean` are checked against values computed by
 Coq in the generated test module `RefinedCTest/Caesium/OperatorTable.lean`.
 
-The semantics departs from upstream's in two places, both recorded in `CORRESPONDENCE.md`: the signed remainder, and
-the arithmetic right shift of a negative operand, which is a configuration setting.
+The semantics departs from upstream's in two places, both unconditional and recorded in `CORRESPONDENCE.md`: the
+signed remainder, and the arithmetic right shift of a negative operand.
 
 Opening the namespace brings in the language (`expr`, `stmt`, `function`, `state`, their constructors, the integer
 types `i32`, `u64`, …) and the scoped notations of generated code (`use{ot} e`, `e1 +{ot1, ot2} e2`, `<[ k := v ]> m`,

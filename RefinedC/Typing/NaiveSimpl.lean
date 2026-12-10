@@ -15,7 +15,7 @@ Lithium package transcribes Ltac (`RefinedC/Lithium/solvers.lean`'s `normalize_a
 the solver's `fast_done`, `normalize_goal_and`, `normalize_and_simpl_impl`, `solve_goal`, the search hook
 `liTypeclassesEauto`), no new counterpart. The file is not exported by `typing.v`: upstream's `mutable_map_extra.v` imports it (`From
 refinedc.typing Require Import naive_simpl typing`) for its `Ltac can_solve_hook ::= naive_solve`, the override the
-Lean side file registers on `can_solve_hook_ref` (`RefinedCExamples/examples/mutable_map_extra.lean`). The
+Lean side file registers on `can_solve_hook_ref` (`RefinedCExamples/examples/mutable_map/mutable_map_extra.lean`). The
 file's `normalize2`/`normalize3`/`normalize4` and `normalize_goal2`/`3`/`4` — its own experiments over `Normalize`,
 run by its aborted `Goal`s and by nothing else in the theories, the examples' side files or the oracle — and its
 `Hint Rewrite … : test_db` are not transcribed (`RefinedC/Typing/CORRESPONDENCE.md`, their rows `open` with that reason).

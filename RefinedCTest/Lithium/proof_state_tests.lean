@@ -6,8 +6,7 @@ import RefinedC.Lithium.opacity -- the generated opaque set, checked below
 /-!
 # Tests of the Ltac dictionary's counterparts
 
-Tests (never proofs): a failing `example` fails the build. A separate module, built by
-the library's glob and imported by no module but `interpreter_tests` (nothing here may reach an importer of the package),
+Tests (never proofs): a failing `example` fails the build. A test module, imported only by other test modules,
 because
 `proof_state.lean`'s `initialize`s (the failure exception, the hooks) are inert in their declaring module. The fixtures
 are section variables over `IProp GF`, as upstream's `liSep_tests` fixtures are (interpreter.v:769–794).

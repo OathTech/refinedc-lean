@@ -2,9 +2,9 @@ import RefinedC.Typing
 /-!
 # The consumer's side file for `t01_side.c`
 
-Imported by the printed modules of `t01_side.c` through its `//@rc::import t01_side_extra from RefinedCExamples.extra.t01_side`
-(the recipe copies this file beside them, as the corpus leg copies a source's side files): the definitions the
-specifications name, the side lemmas the proofs' `rc::tactics` items apply (upstream's `rc::lemmas` style), and the
+Imported by the printed modules of `t01_side.c` through its `//@rc::import t01_side_extra from RefinedCExamples.extra.t01_side`:
+the definitions the
+specifications name, the side lemmas the source's `rc::lemmas` annotation names, and the
 hook override upstream's side files set with `Ltac can_solve_hook ::= …` — here `initialize` on the port's hook ref,
 the consumer's registration, which holds for every module importing this file (the hooks' caveat, `RefinedC/Lithium/hooks.lean`).
 -/

@@ -8,8 +8,7 @@ FOLLOWED: RefinedC 2e89846b, typing/optional.v:102–474 (BSD). Full logical
 subsumption/copy rules, option-indexed type record and comparison rules.
 The operation predicate still quantifies over every possible witness, not only
 the selected branch. Comparisons use Optionable's selected semantic certificate.
-Trace/case wrappers are expanded, retaining case_destruct's existential Bool;
-search registrations and trace payload declarations are deferred.
+Trace/case wrappers are expanded, retaining case_destruct's existential Bool.
 -/
 namespace RefinedC.Typing
 open RefinedC.Caesium RefinedC.Iris RefinedC.Lithium _root_.Iris Iris.BI Iris.ProofMode

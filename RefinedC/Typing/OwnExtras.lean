@@ -8,7 +8,7 @@ import RefinedC.Iris.PointerCompare
 FOLLOWED: RefinedC 2e89846b, typing/own.v:43–55,73–111,131–134,154–191,310–358 (BSD).
 Ownership subsumption, pointer control and context rules retain the source
 minimum ownership state, generic modalities and additive resource premises.
-The source search seal place' is a transparent alias; search is deferred.
+The source search seal place' is a transparent alias.
 -/
 namespace RefinedC.Typing
 open RefinedC.Caesium RefinedC.Iris RefinedC.Lithium _root_.Iris Iris.BI Iris.ProofMode Iris.ProgramLogic

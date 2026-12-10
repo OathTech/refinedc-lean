@@ -12,7 +12,7 @@ extension points (`RefinedC/Lithium/tactics.lean`'s refs), one `initialize Refin
 <realisation>` per counterpart. Importing this module registers them for the process (the hooks' caveat: an
 `initialize` is inert in the module that declares it and runs in every importer). The port never imports it.
 
-Each move adds its lines here and its names to the ledger `Tests/Registration.lean`; a ref not set here holds its
+Each move adds its lines here; a ref not set here holds its
 class-2 default.
 -/
 

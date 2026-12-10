@@ -127,7 +127,7 @@ def next_start (i : Nat) (A : List Int) : Prop :=
   ∃ ni niprev, A[i]? = some ni ∧ A[i - 1]? = some niprev ∧ niprev < ni ∧ Sorted (fun a b : Int => a ≥ b) (drop i A)
 hint_opaque next_start : typeclass_instances
 
-/-- `challenge1_lemmas.v:312`: the position `j` ends it. -/
+/-- `challenge1_lemmas.v:290`: the position `j` ends it. -/
 def next_end (i j : Nat) (A : List Int) : Prop :=
   ∃ nj ni, A[j]? = some nj ∧ A[i - 1]? = some ni ∧ ni < nj ∧ i ≤ j ∧
     (∀ (u : Nat) nu, A[u]? = some nu → j < u → nu ≤ ni)

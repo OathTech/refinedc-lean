@@ -192,7 +192,7 @@ private theorem perm_set_swap {A : Type} (x y : A) : ∀ (l : List A) (i j : Nat
     simp only [List.set_cons_succ]
     exact (perm_set_swap x y l i j (fun h => hne (by omega)) (by simpa using hi) (by simpa using hj)).cons c
 
-/-- `:256`. -/
+/-- `:272`. -/
 theorem perm_insert_swap {A : Type} (l1 l2 : List A) (i j : Nat) (x y : A) :
     i < l1.length → l1[j]? = some y → List.Perm (<[i:=x]> l1) l2 → List.Perm (<[j:=x]> (<[i:=y]> l1)) l2 := by
   intro hlt hj hp
@@ -206,15 +206,15 @@ theorem perm_insert_swap {A : Type} (l1 l2 : List A) (i j : Nat) (x y : A) :
     rw [← h] at hp
     exact (perm_set_swap x l1[j] l1 i j hij hlt hjl).trans hp
 
-/-- `:291`. -/
+/-- `:307`. -/
 def sorted (l r : Int) (xs : List Int) : Prop :=
   ∀ (i j : Nat) (x y : Int), l ≤ i ∧ i < j ∧ j ≤ r → xs[i]? = some x → xs[j]? = some y → x ≤ y
 
-/-- `:295`. -/
+/-- `:311`. -/
 theorem sorted_nil (xs : List Int) (l r : Int) : r ≤ l → sorted l r xs := by
   intro h i j x y hij _ _; omega
 
-/-- `:300`. -/
+/-- `:317`. -/
 theorem sorted_combine (xs : List Int) (k : Nat) (key lo hi : Int) :
     xs[k]? = some key → partitioned lo.toNat k k hi.toNat key xs → sorted lo (k - 1) xs → sorted (k + 1) hi xs →
     sorted lo hi xs := by
@@ -270,7 +270,7 @@ private theorem range_forall_ie_perm {A : Type} (φ : A → Prop) (a b : Nat) (x
   rw [List.getElem?_take_of_lt hjlt, List.getElem?_drop] at hj
   exact hxs (a + j) x ⟨by omega, by omega⟩ hj
 
-/-- `:325`. -/
+/-- `:341`. -/
 theorem sorted_qsort (xs1 xs2 xs3 : List Int) (k : Nat) (key lo hi : Int) :
     xs1[k]? = some key → partitioned lo.toNat k k hi.toNat key xs1 → List.Perm xs2 xs1 → unchanged lo (k - 1) xs2 xs1 →
     sorted lo (k - 1) xs2 → List.Perm xs3 xs2 → unchanged (k + 1) hi xs3 xs2 → sorted (k + 1) hi xs3 → sorted lo hi xs3 := by

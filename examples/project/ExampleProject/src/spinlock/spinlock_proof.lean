@@ -5,7 +5,7 @@ import ExampleProject.src.spinlock.generated_spec
 /-!
 The manual proof `src/spinlock.c` names (`rc::manual_proof("ExampleProject.src.spinlock:spinlock_proof, type_sl_init")`): the
 upstream's `examples/proofs/spinlock/spinlock_proof.v` (RefinedC 2e89846b, BSD: docs/licenses/RefinedC-BSD.txt) in
-Lean, as the corpus copy `RefinedCExamples/examples/spinlock_proof.lean` transcribes it — the typing of
+Lean, as the corpus copy `RefinedCExamples/examples/spinlock/spinlock_proof.lean` transcribes it — the typing of
 `sl_init`, which allocates the lock token by hand (`imod alloc_lock_token`) between `split_blocks` and the automation
 and instantiates the existential lock id (`liInst (fun x => x.1ₗ = γ)`), then runs the generated tail. The lemma is
 declared in this module's namespace, as everything in a side file is: the annotation names the module and the lemma, and

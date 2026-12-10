@@ -316,7 +316,7 @@ theorem owner_auth_update (γ : GName) (E : CoPset) (i j k : Int) :
     iapply inv_alloc N E P
     iintro !>; iexact H
 
-/-- `spinlock_def.v:196`. -/
+/-- `spinlock_def.v:193`. -/
 def with_invariant (ty : RefinedType GF) (N : Namespace) (P : IProp GF) : RefinedType GF :=
   own_constrained (fun β : OwnState => match β with | .Own => P | .Shr => inv N P) ty
 
@@ -331,7 +331,7 @@ def hyp_spinlock_t_invariant (id : lock_id) (p1 p2 : loc) : IProp GF := iprop(
     ticket_range id next (LAST_TICKET + 1) ∗
     ((ticket id owner ∗ ⌜owner < next⌝) ∨ spinlock_token id []))
 
-/-- `spinlock_def.v:210`. -/
+/-- `spinlock_def.v:207`. -/
 @[li_instance] instance (priority := 1001 - 0) hyp_spinlock_t_timeless (id : lock_id) (o n : loc) :
     Timeless (hyp_spinlock_t_invariant (GF := GF) id o n) := by
   unfold hyp_spinlock_t_invariant; infer_instance
@@ -341,7 +341,7 @@ def hyp_spinlock_t (id : lock_id) : RefinedType GF :=
   ty_of_rty (tyexists (fun p1 : loc => ty_of_rty (tyexists (fun p2 : loc =>
     with_invariant (struct struct_hyp_spinlock [place p1, place p2]) lockN (hyp_spinlock_t_invariant id p1 p2)))))
 
-/-- `spinlock_def.v:220`. -/
+/-- `spinlock_def.v:217`. -/
 @[li_instance] instance (priority := 1001 - 0) with_lock_id_hyp_spinlock_t (id : lock_id) :
     WithLockId (hyp_spinlock_t (GF := GF) id) id.γ_lock := ⟨trivial⟩
 end type

@@ -10,7 +10,7 @@ class CoPsetFact (P : Prop) : Prop where
 open Lean Elab Tactic RefinedC.Lithium in
 /-- typing/base.v:8: the hint on `CoPsetFact ?P` — `change P; clear; eauto using coPset_disjoint_empty_r,
 coPset_disjoint_empty_r with solve_ndisj` — is unsupported capability: its body needs Coq's `eauto`
-(a parked counterpart, the `refined_solver@62` row) and Iris's `solve_ndisj` (the mask-disjointness solver, no counterpart
+(a counterpart this hint is not wired to, the `refined_solver@62` row) and Iris's `solve_ndisj` (the mask-disjointness solver, no counterpart
 in iris-lean); no theory poses a `CoPsetFact` goal (`typing/base.v` is its only mention), so the refusal is reached by
 no replay of the corpus. The closure condition: a rule posing `CoPsetFact P`, and the two counterparts. -/
 @[li_hint_extern 1 (CoPsetFact _) : typeclass_instances]

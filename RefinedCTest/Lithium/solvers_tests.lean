@@ -67,7 +67,7 @@ examples reach the `fast_done`/`symmetry`/`reflexivity`/`assumption` extension p
 examples reach the `fast_done`/`symmetry`/`reflexivity`/`assumption` extension points. -/
 
 /-! ## Unsupported capability at the solvers' surface -/
-/-! The bare `refined_solver` (its `eauto` counterpart parked) under `tryif` raises — the
+/-! The bare `refined_solver` (not wired to the `eauto` counterpart) under `tryif` raises — the
 else branch is never taken from a missing body; `set_unfold_trigger` under `try` likewise -/
 example : True := by
   run_tac do

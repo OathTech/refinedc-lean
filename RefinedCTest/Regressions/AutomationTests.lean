@@ -17,7 +17,7 @@ On the tutorial's `init_int` (`Generated.quotedInitInt`, the retained expanded l
 generated proof runs them, with the stub engine of `interpreter_tests` where a search is met (`prepare_parameters`'
 `liForall` asks `SimplForall`, finds nothing and introduces; `split_blocks`' `liWand` asks `SimplifyHyp` and
 `IntroPersistent`), to the goal upstream leaves before `liRStep`. The saved-state assertions are tests; the explicit kernel witness is a theorem.
-The derivations root imports this module for the build, axiom census and replay.
+`RefinedCTest/Regressions.lean` imports this module.
 -/
 namespace RefinedC.Typing.Tests
 open Lean Elab Meta Tactic RefinedC.Lithium RefinedC.Caesium RefinedC.Iris _root_.Iris Iris.BI Iris.ProofMode RefinedC.Typing

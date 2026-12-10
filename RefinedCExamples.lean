@@ -425,4 +425,4 @@ import RefinedCExamples.examples.quick_sort.generated_spec
 
 /-! The example proofs: upstream RefinedC's examples, tutorial and case studies, each C file beside the Lean
 modules generated from it. This module imports every module that is built and checked; a proof module that is
-not imported here is open. -/
+not imported here is open, or is the one-line module of a function with no theorem. -/

@@ -3,7 +3,7 @@ import RefinedC.Typing.ProgramJudgements
 FOLLOWED: RefinedC 2e89846b, typing/programs.v:459–601 (BSD).
 Strong read/write mask changes, wand/fancy-update laws and IsExcept0 instances.
 The masks, delayed resources and reconstruction continuations are unchanged.
-Coq proof-mode registrations are deferred; the logical laws are explicit.
+The logical laws are explicit.
 -/
 namespace RefinedC.Typing
 open RefinedC.Caesium RefinedC.Iris RefinedC.Lithium _root_.Iris Iris.BI Iris.ProofMode

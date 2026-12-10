@@ -1,4 +1,4 @@
-import RefinedC.Compat  -- the verifier's library: registers the proof search and the tactics (scripts/refinedc-lean)
+import RefinedC.Compat  -- the verifier's library: registers the proof search and the tactics
 import RefinedC.Typing
 import RefinedC.Typing.GeneratedContext
 import RefinedCExamples.examples.scheduler.src.fdsched.generated_code

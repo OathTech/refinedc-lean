@@ -29,7 +29,7 @@ upstream applies `simpl_lookup_fsm_map_and` there): `fsm_invariant_lookup`
 with a Lean proof through `list_find_Some_iff`, and on it `simpl_lookup_fsm_map_and` and its `_sym`, as upstream states
 them. REGISTERED: `Ltac can_solve_hook ::= naive_solve`
 (`:5`) — `typing/naive_simpl.v` ported as `RefinedC/Typing/NaiveSimpl.lean`, the override set on the port's hook ref at
-the end of this file as the consumer's side file sets its own (`RefinedCExamples/extra/t01_side_extra.lean`),
+the end of this file as the consumer's side file sets its own (`RefinedCExamples/extra/t01_side/t01_side_extra.lean`),
 holding for every module that imports this one (the hooks' caveat, `RefinedC/Lithium/hooks.lean`). The `Local` registrations
 (`Local Typeclasses Opaque fsm_invariant`/`probe_ref`, the `Local Instance`/`Local Existing Instance` of the `list_find`
 and `probe_ref` simplifications) are the section's own and unobservable from an importer; here those instances are
@@ -123,7 +123,7 @@ theorem slot_for_key_ref_length (key : Int) (n : Nat) (h : 0 < n) : slot_for_key
     SimplBoth (slot_for_key_ref key n < n) (0 < n) :=
   fun _ => ⟨⟨fun h => by unfold slot_for_key_ref at h; omega, fun h => slot_for_key_ref_length key n h⟩⟩
 
-/-- `:70`–`:86` (a `Local Instance` and its `_sym`, `Local Existing Instance`): stdpp's `list_find_Some'`/`list_find_None`
+/-- `:74`–`:86` (a `Local Instance` and its `_sym`, `Local Existing Instance`): stdpp's `list_find_Some'`/`list_find_None`
 over the port's `list_find`, proved here. -/
 theorem list_find_Some_iff {A : Type} (P : A → Prop) [DecidablePred P] (l : List A) (x : Nat × A) :
     list_find P l = some x ↔ l[x.1]? = some x.2 ∧ P x.2 ∧ ∀ y ∈ l.take x.1, ¬ P y := by
@@ -393,7 +393,7 @@ theorem probe_ref_lookup (key : Int) (l : List (item_ref GF)) (x : Nat × item_r
     refine ⟨h1, h2, h3, fun j hj y hy => ?_⟩
     exact h4 y ((mem_rotate_take_iff _ _ _ _ hl).mpr ⟨j, hj, hy⟩)
 
-/-- `:125`: `Local Instance simpl_both_probe_ref_Some key x l` (cost 0) and its `_sym` (`Local Existing Instance`). -/
+/-- `:113`: `Local Instance simpl_both_probe_ref_Some key x l` (cost 0) and its `_sym` (`Local Existing Instance`). -/
 @[local li_instance] local instance simpl_both_probe_ref_Some (key : Int) (x : Nat × item_ref GF) (l : List (item_ref GF)) :
     SimplBoth (probe_ref key l = some x) (l[x.1]? = some x.2 ∧ probe_ref_found key x.2 ∧ x.1 < l.length ∧
       ∀ y, y ∈ rotate_take (slot_for_key_ref key l.length) x.1 l → ¬ probe_ref_found key y) :=
@@ -443,7 +443,7 @@ theorem lookup_partial_alter (f : Option (RefinedType GF) → Option (RefinedTyp
   rw [Std.ExtTreeMap.getElem?_alter]
   simp only [Std.LawfulEqOrd.compare_eq_iff_eq]
 
-/-- `mutable_map_extra.v:149`: the `Empty` invariant survives the insertion of an item with key `key` at the position the
+/-- `mutable_map_extra.v:134`: the `Empty` invariant survives the insertion of an item with key `key` at the position the
 probe for `key` stops at — the statement upstream's, the proof Lean's through the probe's positions. -/
 theorem probe_ref_Empty_inv_upd (n : Nat) (key key' : Int) (items : List (item_ref GF)) (ir' ir : item_ref GF) :
     probe_ref_Empty_inv key' items →
@@ -545,7 +545,7 @@ theorem fsm_invariant_init (items : List (item_ref GF)) :
     subst this
     cases hk
 
-/-- `mutable_map_extra.v:187`: `fsm_invariant_partial_alter` — the statement upstream's, the proof Lean's. -/
+/-- `mutable_map_extra.v:180`: `fsm_invariant_partial_alter` — the statement upstream's, the proof Lean's. -/
 theorem fsm_invariant_partial_alter (key : Int) (mp : gmap Int (RefinedType GF)) (n : Nat) (items : List (item_ref GF))
     (ir ir' : item_ref GF) (f : Option (RefinedType GF) → Option (RefinedType GF)) :
     fsm_invariant mp items →
@@ -656,7 +656,7 @@ theorem fsm_invariant_partial_alter (key : Int) (mp : gmap Int (RefinedType GF))
           · exact hi_before j hj y (by rw [List.getElem?_set_ne (Ne.symm hpos)]; exact hy)
     · exact probe_ref_Empty_inv_upd n key key' items ir ir' (Hinv2 key') Hprobe Hkey'
 
-/-- `mutable_map_extra.v:225`: `fsm_invariant_insert`. -/
+/-- `mutable_map_extra.v:215`: `fsm_invariant_insert`. -/
 theorem fsm_invariant_insert (key : Int) (ty : RefinedType GF) (mp : gmap Int (RefinedType GF)) (n : Nat)
     (items : List (item_ref GF)) (ir : item_ref GF) :
     fsm_invariant mp items → probe_ref key items = some (n, ir) →
@@ -666,7 +666,7 @@ theorem fsm_invariant_insert (key : Int) (ty : RefinedType GF) (mp : gmap Int (R
   exact fsm_invariant_partial_alter key mp n items ir (.Entry key ty) (fun _ => some ty) Hinv Hprobe
     (fun h => by cases h) rfl rfl
 
-/-- `mutable_map_extra.v:232`: `fsm_invariant_alter` (stdpp's `alter (λ _, ty) key mp` as the port's `partial_alter
+/-- `mutable_map_extra.v:222`: `fsm_invariant_alter` (stdpp's `alter (λ _, ty) key mp` as the port's `partial_alter
 (Option.map fun _ => ty) key mp`, the dictionary's reading the source's holes use). -/
 theorem fsm_invariant_alter (key : Int) (ty : RefinedType GF) (mp : gmap Int (RefinedType GF)) (n : Nat)
     (items : List (item_ref GF)) (ir ir' : item_ref GF) :
@@ -683,7 +683,7 @@ theorem fsm_invariant_alter (key : Int) (ty : RefinedType GF) (mp : gmap Int (Re
   · cases ir <;> exact hfound
   · cases ir <;> rfl
 
-/-- `mutable_map_extra.v:243`: `fsm_invariant_delete`. -/
+/-- `mutable_map_extra.v:233`: `fsm_invariant_delete`. -/
 theorem fsm_invariant_delete (key : Int) (mp : gmap Int (RefinedType GF)) (n : Nat) (items : List (item_ref GF))
     (ir ir' : item_ref GF) :
     fsm_invariant mp items → probe_ref key items = some (n, ir) → item_ref_to_ty ir' = none →
@@ -717,7 +717,7 @@ theorem fsm_invariant_delete (key : Int) (mp : gmap Int (RefinedType GF)) (n : N
 /-- `:244`: `Global Instance simpl_lookup_fsm_map_and mp key items n ir o `{!TCFastDone (fsm_invariant mp items)}
 `{!TCFastDone (probe_ref key items = Some (n, ir))} : SimplBoth (mp !! key = o) (item_ref_to_ty ir = o)` — no cost stated:
 two premises and two missing binders (`items`, `n`: mentioned by the premises' types, not the conclusion), cost 4 by the
-engine's reading of Coq's computed cost (`RefinedC/Search/SPECIFICATION.md` 1.x, "the number of premises plus the
+engine's reading of Coq's computed cost (a specification note of the original development, "the number of premises plus the
 number of missing binders"). -/
 @[li_instance] instance (priority := 1001 - 4) simpl_lookup_fsm_map_and (mp : gmap Int (RefinedType GF)) (key : Int)
     (items : List (item_ref GF)) (n : Nat) (ir : item_ref GF) (o : Option (RefinedType GF))
@@ -735,13 +735,13 @@ same binders, cost 4 likewise. -/
   simpl_both_sym Eq (simpl_lookup_fsm_map_and mp key items n ir o)
 
 -- `mp2` is determined by the `TCFastDone` premise (upstream's `fast_done` instantiates it from the context).
-/-- `:246`: `SimplAndUnsafe (fsm_invariant mp1 items) (mp1 = mp2) | 50` under `IsEx mp1` and `TCFastDone (fsm_invariant mp2
+/-- `:251`: `SimplAndUnsafe (fsm_invariant mp1 items) (mp1 = mp2) | 50` under `IsEx mp1` and `TCFastDone (fsm_invariant mp2
 items)` (an explicit cost 50). -/
 @[li_instance] instance (priority := 1001 - 50) simpl_fsm_invariant_and (mp1 mp2 : gmap Int (RefinedType GF)) (items : List (item_ref GF))
     [IsEx mp1] [h : TCFastDone (fsm_invariant mp2 items)] : SimplAndUnsafe (fsm_invariant mp1 items) (mp1 = mp2) :=
   ⟨fun he => he ▸ h.tc_fast_done⟩
 
-/-- `:251`: `Global Instance simpl_and_fsm_invariant_alter key ty mp n items ir ir' : TCFastDone (probe_ref key items = Some
+/-- `:255`: `Global Instance simpl_and_fsm_invariant_alter key ty mp n items ir ir' : TCFastDone (probe_ref key items = Some
 (n, ir)) → SimplAndUnsafe (fsm_invariant (alter (λ _, ty) key mp) (<[n:=ir']> items)) (fsm_invariant mp items ∧ ir' =
 item_ref_set_ty ir ty)` — no cost stated: one premise and one missing binder (`ir`), cost 2 by the engine's reading. -/
 @[li_instance] instance (priority := 1001 - 2) simpl_and_fsm_invariant_alter (key : Int) (ty : RefinedType GF)
@@ -752,7 +752,7 @@ item_ref_set_ty ir ty)` — no cost stated: one premise and one missing binder (
   ⟨fun ⟨hinv, hir⟩ => fsm_invariant_alter key ty mp n items ir ir' hinv h.tc_fast_done hir⟩
 
 
-/-- `:259`: `fsm_copy_entries items i`. -/
+/-- `:263`: `fsm_copy_entries items i`. -/
 def fsm_copy_entries (items : List (item_ref GF)) (i : Nat) : gmap Int (RefinedType GF) :=
   list_to_map ((items.take i).reverse.flatMap fun im => match im with | .Entry key ty => [(key, ty)] | _ => [])
 

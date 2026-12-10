@@ -3,7 +3,7 @@ import ExampleProject.src.spinlock.generated_code
 /-!
 The side file `src/spinlock.c` imports (`//@rc::import spinlock_def from ExampleProject.src.spinlock`): upstream's
 `examples/proofs/spinlock/spinlock_def.v` (RefinedC 2e89846b, BSD: docs/licenses/RefinedC-BSD.txt) in Lean, as the
-corpus copy `RefinedCExamples/examples/spinlock_def.lean` transcribes it — the `spinlock` type over this
+corpus copy `RefinedCExamples/examples/spinlock/spinlock_def.lean` transcribes it — the `spinlock` type over this
 source's generated `struct_spinlock`, its `AllocAlive` instance, its subsumption rule registered as upstream's
 `[instance spinlock_subsume]`, its `WithLockId` instance; the proofs Lean's; `Global Typeclasses Opaque spinlock` the
 port's `hint_opaque`. Every instance at upstream's cost in the port's convention (`priority := 1001 - c`).

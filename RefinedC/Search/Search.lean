@@ -204,7 +204,7 @@ def searchFirst (db : Name) (goal : Expr) : TacticM (Option Expr) := withMainCon
 success kept; the port's uncatchable exceptions re-thrown, any other failure of `k'` a refusal; exhausted, the
 port's ordinary no-match (`liNoMatch`, class 1: Coq's `NoApplicableHint` is "Proof search failed" at level 0, which
 `first` passes over) on the restored state — a bare `throwError` here would be class 3 and
-`liFirst`'s fallback would never run (the hook contract's tests `Tests/Probes.lean`
+`liFirst`'s fallback would never run (the hook contract's tests `RefinedCTest/Search/Probes.lean`
 `F2Hook`). -/
 def searchEnum (db : Name) (goal : Expr) (k'' : Expr → TacticM Unit) : TacticM Unit := withMainContext do
   let k' := fun e => withFrame .cont (k'' e)   -- the continuation's time the port's, not the engine's (the profile)

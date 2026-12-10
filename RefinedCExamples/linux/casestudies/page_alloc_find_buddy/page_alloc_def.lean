@@ -54,7 +54,7 @@ theorem find_buddy_result_eq (page range_start_idx order npages : Int) (h : 0 �
   simp only [show (0 : Int) ≤ 4096 from by decide, true_or, ite_true, Int.sub_zero]
   omega
 
-/-- `page_alloc_def.v:62`. -/
+/-- `page_alloc_def.v:65`. -/
 theorem find_buddy_result' (page range_start_idx order npages n : Int) (h : 0 ≤ order) (h1 : 0 ≤ range_start_idx)
     (h2 : range_start_idx + npages ≤ n)
     (h3 : range_start_idx ≪ 12 ≤ Z.lxor (page ≪ 12) (4096 ≪ order)

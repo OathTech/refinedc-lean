@@ -72,7 +72,7 @@ def liBetaIotaGoalOn (hs : Array FVarId) (g : MVarId) : MetaM MVarId := g.withCo
   -- pair-typed parameter under a persistent premise (`examples/tagged_ptr.c`'s `tag`, `untag`, `untag2`: `r : loc × Int`
   -- with a function-pointer premise). The re-created
   -- hypotheses are normalised as before (the host's `cases` annotates their binders, which upstream's `case_eq`
-  -- never shows: `Tests/Structural.lean`'s `n = 0`)
+  -- never shows: `RefinedCTest/Tactics/Structural.lean`'s `n = 0`)
   let mut g ← liChangeTarget g (← liBetaIota (← instantiateMVars (← g.getType)) (keepMData := true))
   for h in hs do
     let ty ← instantiateMVars (← h.getType)

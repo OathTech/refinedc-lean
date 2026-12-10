@@ -8,7 +8,7 @@ upstream's file repeats `tutorial/proofs/t08_tree/t08_tree_extra.v` up to its co
 `Arguments Leaf {_}` and `inhabited_tree := populate Leaf` where the tutorial's are `leaf`/`node`; this port keeps the tutorial's
 names, which no annotation of `challenge2.c` names (unobservable here) — (`defs.v:5–147`: the `tree` inductive,
 `node_data` and its `SimplBoth` instances, the four functions, `tree_rel` and its lemmas), so that part is
-`RefinedCExamples/tutorial/t08_tree_extra.lean`'s text, with its NOT PORTED list (`tree_rel_tree_max`, `defs.v:115–131`,
+`RefinedCExamples/tutorial/t08_tree/t08_tree_extra.lean`'s text, with its NOT PORTED list (`tree_rel_tree_max`, `defs.v:115–131`,
 and `tree_rel_remove`, `:133–155`, named by no annotation of this source); then upstream's own items — `Arguments Nat.div :
 simpl never` as the port's `simpl_never` registration, the `list_tree_eq_aux` inductive (`n / 2` is core's `Nat` division, the
 dictionary's `` `div` ``), `list_tree_eq`, `tree_to_list`, the lemmas `list_tree_eq_aux_tree_to_list`, `tree_list_eq_annoying`,

@@ -595,11 +595,11 @@ where
 
 scoped elab (name := refined_solver_tac_tactic) "refined_solver " t:(colGt tactic) : tactic => withoutRecover (refined_solver (evalTactic t))
 
-/-- solvers.v:62: `Tactic Notation "refined_solver" := refined_solver eauto`: the `eauto` counterpart (Coq's `eauto` over
-the `core` database with evars, depth 5) is parked — no use in the corpus reaches it (the typing's `solve_goal` calls
-`refined_solver lia`) — so the bare front fails closed naming it. -/
+/-- solvers.v:62: `Tactic Notation "refined_solver" := refined_solver eauto`: the bare front is not wired to the `eauto`
+counterpart (Coq's `eauto` over the `core` database with evars, depth 5) — no use in the corpus reaches it (the
+typing's `solve_goal` calls `refined_solver lia`) — so it fails closed naming it. -/
 scoped elab (name := refined_solver_tactic) "refined_solver" : tactic => withoutRecover do
-  liNotPorted "refined_solver (solvers.v:62): its `eauto` counterpart is parked (no use in the corpus)"
+  liNotPorted "refined_solver (solvers.v:62): bare `refined_solver` (= `refined_solver eauto`) is not wired to the `eauto` counterpart"
 
 /-- `eauto` through its extension point `li_eauto_ref` (Coq's `eauto`, `auto.ml`: depth 5 over the `core` database
 with evars): the realisation `RefinedC/Tactics/NaiveSolver.lean`'s `eautoTactic` within its stated domain;
