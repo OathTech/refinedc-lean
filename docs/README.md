@@ -7,7 +7,7 @@
 | [PUBLIC-ALPHA.md](PUBLIC-ALPHA.md) | Known limits and open items: known wrong results, limits and missing pieces. Read it before relying on a result. |
 | [UPSTREAM-REPORTS.md](UPSTREAM-REPORTS.md) | The upstream RefinedC revision this port follows, and how to run the comparisons with it. |
 | [upstream-baseline.md](upstream-baseline.md) | Upstream RefinedC's own outcome on each of its example sources, with this port's outcome beside it as first measured. |
-| [PACKAGING-DESIGN.md](PACKAGING-DESIGN.md) | The design of the packaging: who uses the project, and why it is one Lake package that a project requires. |
+| [PACKAGING-DESIGN.md](PACKAGING-DESIGN.md) | A dated record (2026-11-25) of the packaging design: who uses the project, and why it is one Lake package that a project requires. The user flow it describes was replaced on 2026-12-03; the note at its top says so, and the current flow is in SETUP.md. |
 | [licenses/](licenses/) | The texts of the licences of third-party material. [NOTICE.md](../NOTICE.md) says which applies where. |
 
 Documentation that sits with what it describes:

@@ -220,11 +220,11 @@ while):
 [[require]]
 name = "RefinedCFrontend"
 git = "https://github.com/OathTech/refinedc-lean"
-rev = "v0.0.1"
+rev = "v0.0.2"
 subDir = "frontend"
 ```
 
-`rev` is a tag (a release's, such as `v0.0.1`) or a full commit hash of the public repository: Lake fetches it by that name, and a
+`rev` is a tag (a release's, such as `v0.0.2`) or a full commit hash of the public repository: Lake fetches it by that name, and a
 shortened hash is not found. Commit hashes that this repository's documents cite from its development history are not
 in the public repository and cannot be used here.
 
@@ -412,7 +412,8 @@ The extensions, with the line that names each in a compat source:
   mode promotes to `int`. A literal operand proves as it stands; for a
   parameter `b` add
   `[[rc::tactics("liAllGoals (liTry (cases b <;> decide))")]]`. (The
-  upstream-compatible translation refuses these operators on a `_Bool`.)
+  upstream-compatible translation refuses these operators on a `_Bool`, so
+  a compat source has no use for this line.)
 - `//@rc::import ArithShift from RefinedC.LeanSupport (for proofs only)`:
   the typing rule for `>>` on a possibly negative left operand: only the
   count bounds are asked for. Without it the rule is upstream's, which also
