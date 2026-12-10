@@ -23,7 +23,7 @@ Further publication requires explicit approval of the destination and refs.
 2. Continue development in that repository. Keep the archive's remediation work
    separate until individual results satisfy its documented promotion criteria.
 
-The downstream cutover landed in `cerberus-caesium` at `92969f694`.
+The downstream cutover landed in `cerberus-caesium`, which is not published, at `92969f694`.
 Its `scripts/refinedc-pin.env` pins this repository by URL and commit for
 the machine and source proofs. Driver simulation and certification are
 developed and tested downstream. Standalone setup, verification and release

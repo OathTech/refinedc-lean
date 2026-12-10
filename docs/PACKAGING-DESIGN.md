@@ -52,7 +52,8 @@ these contracts".
 solver lemma, in their own package. They need registration by attribute,
 scoped to importers, and they need to be able to depend on a layer without
 the layers above it (the machine without the type system, for example, which
-is what `cerberus-caesium` does).
+is what `cerberus-caesium`, a downstream repository that is not published,
+does).
 
 **7. An auditor.** They are given a repository and a claim. They need to
 check the proofs with Lean alone, without building our frontend, and

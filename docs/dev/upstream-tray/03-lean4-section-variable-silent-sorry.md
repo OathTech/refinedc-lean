@@ -1,9 +1,9 @@
 # Lean 4: an elaboration error in a re-elaborated section variable is replaced by `sorry` with no error message
 
-Against Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, the toolchain cerberus-caesium is pinned to). Found
+Against Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, the toolchain of cerberus-caesium, an earlier development that is not published). Found
 on 2026-10-31 while a helper of cerberus-caesium's link failed its axiom check: `lean` had exited 0 with the warning
 `declaration uses `sorry`` on a declaration whose source contains no `sorry`, and `#print axioms` reported `sorryAx`
-(cerberus-caesium's note `docs/2026-10-31_W4-lean-section-shadowing.md`).
+(recorded in a note of that development, which cannot be consulted from here).
 
 ## Input
 

@@ -133,7 +133,7 @@ used by that corpus.
 Decision `[AGENT 2026-10-21]` (the run-1 review's finding 2): a `refined_by` product is Lean's right-nested `×`
 (`Nat × Nat × Nat` is `Nat × (Nat × Nat)`, its projections `.1`, `.2.1`, `.2.2`) and the tuple holes pass through
 verbatim — `{(r, g, b)}` in Lean is the right-nested tuple, so upstream's left nesting (`(nat * nat) * nat`, `.1.1`,
-`.1.2`, `.2`) would need every tuple hole rewritten. The conflict named: a derivation of the downstream repository (`Corpus/GetBlue.lean`) spells
+`.1.2`, `.2`) would need every tuple hole rewritten. The conflict named: a derivation of the downstream repository, which is not published (`Corpus/GetBlue.lean`), spells
 `color`'s refinement upstream's way (`c.1.1 @@ int u8, c.1.2 @@ int u8, c.2 @@ int u8` over `(Nat × Nat) × Nat`), so
 two spellings of the one type exist until that file is next touched, when it adapts (a finding for W7, in the
 progress note). Rows S-prod and S-unit below are this decision's.

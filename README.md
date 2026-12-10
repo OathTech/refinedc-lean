@@ -245,8 +245,8 @@ It says nothing about a function that runs while another thread changes the
 state. The whole-program theorem ported from upstream is stated over a
 thread pool and concludes only that no thread gets stuck.
 Certification
-against the executing Cerberus driver is a separate development downstream in
-`cerberus-caesium`.
+against the executing Cerberus driver is a separate development that is not
+published.
 [Semantic correspondence](RefinedC/Caesium/CORRESPONDENCE.md) ·
 [Function adequacy](RefinedC/Adequacy/README.md) · [Feature coverage](tests/features/COVERAGE.md)
 

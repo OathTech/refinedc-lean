@@ -65,7 +65,7 @@ audited where the rows are, not re-laid out. Audited files so far: `axioms.v`, `
 `int.v`, `intptr.v`, `function.v`, `bytes.v`, `own.v`, `struct.v`, `optional.v`, `singleton.v`, `fixpoint.v`, `padded.v`, `exist.v`, `immovable.v`, `constrained.v`, `union.v`, `array.v`, `wand.v`, `globals.v`, `tyfold.v`, `atomic_bool.v`, `locked.v`, `tagged_ptr.v`, `bitfield.v` — every file but `automation.v` (item 3) and `adequacy.v`, which that audit left out; its rows are in its section below, and `Adequacy.lean` is its port.
 `function.v`'s items W5 placed in `RefinedC.Iris` (`introduce_typed_stmt`, the two records, `fn_ret_prop`, `typed_function`) sit in
 `RefinedC/Typing/FunctionTyping.lean` since run 4's checkpoint 21 (upstream's package, Lithium's modality in scope). The scalar
-slice that depended on them is not in this repository: it is part of the downstream `cerberus-caesium` repository. Upstream's literal `‖={E}=‖` occurs
+slice that depended on them is not in this repository: it is part of the downstream `cerberus-caesium` repository, which is not published. Upstream's literal `‖={E}=‖` occurs
 in the typing theories at `fn_ret_prop`, `type_call_fnptr` and one proof-mode instance (programs.v:1065, open with the
 automation); the first two carry it since that checkpoint.
 
@@ -145,7 +145,7 @@ by `Places`, with pointer/aggregate specializations in the corresponding modules
 
 The applications described from here to the end of the errno section (the `Corpus.*` derivations, their termination
 certificates, `Corpus.LoopCounter` and the quoted literals `Generated.*Source`) are not in this repository: they are
-modules of the downstream `cerberus-caesium` repository, which applies these typing rules to particular C functions.
+modules of the downstream `cerberus-caesium` repository (not published), which applies these typing rules to particular C functions.
 The paragraphs record which typing rules those applications exercise; the reproduction commands in them run only
 there.
 

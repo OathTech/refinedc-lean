@@ -1,8 +1,8 @@
 # Extraction origin and validation
 
-Selected source comes from OathTech/cerberus-caesium at
-`b7c5a1fe3ae148e4f90c036a72b6045a85fde4bf`. The original repository retains its
-development history. Origin headers and licences are preserved; historical
+Selected source comes from an earlier repository that is not published,
+cerberus-caesium, at `b7c5a1fe3ae148e4f90c036a72b6045a85fde4bf`. The original
+repository retains its development history. Origin headers and licences are preserved; historical
 references to omitted paths refer to that source revision.
 
 The standalone deliverable is annotated C to Lean source proofs over the aligned

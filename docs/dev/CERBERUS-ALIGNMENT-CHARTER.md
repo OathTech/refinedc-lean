@@ -103,8 +103,8 @@ of C; say so in its correspondence row.
   owner decides otherwise.
 - The freeze on the proof engine is unaffected. New typing rules are theorems
   registered from their own module.
-- `cerberus-caesium` consumes this repository's Caesium: note every change
-  that it will see.
+- `cerberus-caesium`, a downstream repository that is not published,
+  consumes this repository's Caesium: note every change that it will see.
 
 ## Direction recorded 2026-11-28
 

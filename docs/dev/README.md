@@ -27,7 +27,7 @@ Commit hashes of this repository that these documents cite (for example `2c24a08
 | [UPSTREAM-FACT-CHECK.md](UPSTREAM-FACT-CHECK.md) | The fact-check of 2026-12-09: what the repository says about RefinedC and the other projects it cites, what was corrected and what is open. |
 | [FEATURE-SUITE-REVIEW.md](FEATURE-SUITE-REVIEW.md), [FEATURE-SUITE-UPSTREAM-REVIEW.md](FEATURE-SUITE-UPSTREAM-REVIEW.md) | Review findings on the feature suite in `tests/features` and their dispositions. |
 | [TACTICS-STATUS-RECORD.md](TACTICS-STATUS-RECORD.md) | The measurements, witnesses and reviews behind the limits listed in `RefinedC/Tactics/STATUS.md`. |
-| [EXTRACTION.md](EXTRACTION.md), [HANDOFF.md](HANDOFF.md) | Where the source came from and the original handoff to the downstream repository. |
+| [EXTRACTION.md](EXTRACTION.md), [HANDOFF.md](HANDOFF.md) | Where the source came from and the original handoff to the downstream repository, which is not published. |
 | [history/](history/README.md) | Earlier plans, landings and reviews. Many of their paths and package names predate the present layout. |
 
 The working practices for contributors and agents are in
