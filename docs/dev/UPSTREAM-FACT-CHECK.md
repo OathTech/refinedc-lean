@@ -19,8 +19,9 @@ the `Admitted` and `Axiom` counts, the pins) were recounted and are right.
 What the authors would object to is of four other kinds, in this order:
 
 1. **Findings published before they are reported.** `docs/dev/UPSTREAM-TRAY.md`
-   lists defects of RefinedC, Cerberus and libxml2, none reported, and three
-   documents said "reported" or "filed" of them. Open, for the owner (below).
+   lists findings about RefinedC and Cerberus, none reported, and held notes
+   about libxml2 until 2026-12-09; three documents said "reported" or "filed"
+   of them. Open, for the owner (below).
 2. **Credit and independence.** Nothing said the port is independent of the
    RefinedC authors; the authors were named only as "Sammler et al."; several
    third parties one step behind RefinedC's copies were not credited. Corrected.
@@ -141,7 +142,7 @@ files, `tests/upstream-reference/README.md`)
 
 **The tray** (`docs/dev/UPSTREAM-TRAY.md`, `docs/dev/upstream-tray/`)
 - A dated status note at the head: nothing is reported; what upstream already
-  knows or has fixed; libxml2's policy.
+  knows or has fixed.
 - Row for the unary operators: RefinedC issue #34 (open since 2021-03-04)
   shows the same output. Row for name capture: related issue #47.
 - Rows for the compound literal and `relative_path` said "not run on native
@@ -152,22 +153,22 @@ files, `tests/upstream-reference/README.md`)
 ## Open, for the owner
 
 1. **The tray ships unreported findings.** The decision of 2026-12-02 keeps the
-   file as it is. Three facts are new since then:
-   - libxml2's `README.md` has a "Strict No LLM / No AI Policy" for issues,
-     patches and comments, and asks for security bugs as confidential issues.
-   - Two unreported libxml2 rows describe possible memory-safety defects.
-     Neither was confirmed here.
+   file as it is. Two facts are new since then:
+   - The file held notes about libxml2 from an earlier development. They were
+     removed from it on 2026-12-09. They have not been examined by a person,
+     nothing has been reported, and they are not characterised here.
+     libxml2's maintainers set their own rules for reports; any report will
+     be made by a person.
    - The punch list's "none is confirmed" no longer holds: some rows are
      already fixed or tracked upstream.
 
-   (The rows' identifiers and descriptions are left out of this report: the
-     rows were removed from the tree on 2026-12-09 and have not been examined
-     or reported.)
+   (This item was shortened on 2026-12-10: unexamined notes about libxml2
+     are not published, and a description of them is not either.)
 
    Recommendation: before the repository is public, tell the RefinedC authors
    about the frontend findings (a comment on #34 and one issue would cover most
-   of them), and either remove the libxml2 rows from the public tree or have a
-   person examine the two above first. About 150 of the tray's 260 rows are
+   of them), and keep the libxml2 notes out of the public tree until a person
+   has examined them. About 150 of the tray's 260 rows are
    notes of an earlier, unpublished development with no third-party finding, and
    their witnesses cannot be opened from this repository; cutting the tray to
    the findings would serve a reader better.
@@ -331,7 +332,7 @@ W46–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 
 | Id | What | Where |
 |---|---|---|
-| W1 | Whether the tray ships with unreported findings; tell RefinedC first; the libxml2 rows and libxml2's policy on LLM-written reports | `docs/dev/UPSTREAM-TRAY.md`, `docs/PUBLIC-ALPHA.md:643–650` |
+| W1 | Whether the tray ships with unreported findings; tell RefinedC first; the libxml2 rows and libxml2's rules for reports | `docs/dev/UPSTREAM-TRAY.md`, `docs/PUBLIC-ALPHA.md:643–650` |
 | W2 | Add upstream's copyright line to the root licence | `LICENSE:3` |
 | W3 | Package metadata: `description`, `homepage`, `license` saying "independent Lean 4 port of RefinedC" | `lakefile.toml`, `frontend/lakefile.lean` |
 | W4 | Confirm or revert the relabelling of upstream's generated Coq (GPL-2.0-only, Apache-2.0) made on this branch | `NOTICE.md`, `tests/upstream-reference/README.md` |
@@ -391,12 +392,12 @@ W46–W53, W63; `RELEASE-EVIDENCE.md` for W43 and W45; the specimens of W55.
 
 | Id | What | Where |
 |---|---|---|
-| W36 | One status for every row: "not reported upstream"; "recorded" for "filed" (7 rows say "filing unconfirmed", about 20 libxml2 rows use "filed" in other columns) | `docs/dev/UPSTREAM-TRAY.md` |
+| W36 | One status for every row: "not reported upstream"; "recorded" for "filed" (7 rows say "filing unconfirmed"; other rows use "filed" in other columns) | `docs/dev/UPSTREAM-TRAY.md` |
 | W37 | Cut the tray to third-party findings: about 150 of 260 rows are notes of the earlier development. Remove duplicates (negative enumerator twice, `p -= n` twice, the null constant three times, two pairs of unsigned-arithmetic rows). Move `01-…-analysis.md`, an internal dispatch, to `history/` | `docs/dev/UPSTREAM-TRAY.md`, `docs/dev/upstream-tray/` |
 | W38 | Three rows on non-wrapping unsigned arithmetic: upstream's documented typing restriction, not a finding | `docs/dev/UPSTREAM-TRAY.md` (the "nonwrapping unsigned arithmetic" rows) |
-| W39 | libxml2 rows to update against upstream's tracker (details withheld: the rows are no longer in the tree) | removed from `docs/dev/UPSTREAM-TRAY.md` on 2026-12-09 |
-| W40 | libxml2 rows that are not libxml2 defects, or that overclaim (details withheld) | removed from `docs/dev/UPSTREAM-TRAY.md` on 2026-12-09 |
-| W41 | Smaller errors in libxml2 rows (details withheld) | removed from `docs/dev/UPSTREAM-TRAY.md` on 2026-12-09 |
+| W39 | Notes about libxml2 (not characterised here: they are no longer in the tree and have not been examined by a person) | removed from `docs/dev/UPSTREAM-TRAY.md` on 2026-12-09 |
+| W40 | Notes about libxml2 (as W39) | removed from `docs/dev/UPSTREAM-TRAY.md` on 2026-12-09 |
+| W41 | Notes about libxml2 (as W39) | removed from `docs/dev/UPSTREAM-TRAY.md` on 2026-12-09 |
 | W42 | "Possible upstream RefinedC runtime flaw — CERB-ERRNO-PREPROCESSOR-GUARD": the header is Cerberus's runtime | `docs/dev/UPSTREAM-TRAY.md` |
 | W43 | Layout rows ("false contract" for packed, atomic alignment, `float`/`long double` size): say false for GCC's LP64 ABI and cite Cerberus's `TODO:hack` (`ocaml_implementation.ml:206–212, 247–253`) and RefinedC's `FIXME` (`ail_to_coq.ml:348`) | `docs/dev/UPSTREAM-TRAY.md`, `docs/dev/RELEASE-EVIDENCE.md:234–241` |
 | W44 | "Cerberus `03c8b4451`…" and other hashes and D-numbers that are cerberus-lean's; "Cerberus's build needs Bash 4" | `docs/dev/RELEASE-EVIDENCE.md:5–8,83,86–87,216,223–224,235,240,275`, `docs/dev/history/REHEARSAL-2026-12-03-MACOS.md:92` |

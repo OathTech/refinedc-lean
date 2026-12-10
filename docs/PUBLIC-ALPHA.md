@@ -659,10 +659,11 @@ Claims:
   already fixed upstream). Each row gives the upstream commit, what was
   observed in a line, the smallest reproducer or the file to read, and
   whether upstream already has an issue for it or marks it in its source.
-  The file was cut to these on 2026-12-09: findings about libxml2 from the
-  earlier development are not in it and have not been reported (libxml2 asks
-  for reports written by a person, and for security bugs as confidential
-  issues), and the notes of the earlier development that stated no
+  The file was cut to these on 2026-12-09: notes about libxml2 from the
+  earlier development were removed from it; they have not been examined by a
+  person, nothing has been reported and they are not characterised here
+  (libxml2's maintainers set their own rules for reports; any report will be
+  made by a person), and the notes of the earlier development that stated no
   third-party finding are gone from it. This replaces the decision of
   2026-12-02 to keep the file as it was. Open, and not blocking: the owner
   writes to the RefinedC authors, for which the file is the source, and the

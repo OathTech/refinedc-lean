@@ -28,8 +28,9 @@ than #62 (2023-05-01). Whoever reports a row should search again.
 
 The file was cut on 2026-12-09 [USER] to third-party findings (W1 and W36–W38 of the fact-check). Removed were the
 notes of an earlier, unpublished Coq development that stated no third-party finding, findings about cerberus-lean
-(this project's own fork of Cerberus), and repeated rows. Findings about libxml2 from the earlier development are not
-in this file and have not been reported. Non-wrapping unsigned arithmetic in the typing rules is upstream's
+(this project's own fork of Cerberus), and repeated rows. Notes about libxml2 from the earlier development were removed
+from this file on 2026-12-09; they have not been examined by a person, nothing has been reported, and they are not
+characterised here. Non-wrapping unsigned arithmetic in the typing rules is upstream's
 documented design (its `README.md`: unsigned addition "can overflow (which leads to undefined behaviour in
 RefinedC)"; the route is `examples/wrapping_add.c`) and is not listed as a finding.
 
